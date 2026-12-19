@@ -1,0 +1,20 @@
+export type Audience = "individual" | "business";
+
+export type Program = {
+  id: string;
+  name: string;
+  audience: Audience;
+  level: "national" | "prefecture" | "municipality";
+  purposes: string[];
+  summary: string;
+  amountText: string | null;
+  caution: string;
+  agency: string;
+  officialUrl: string;
+  window: string;
+  verifiedAt: string | null;
+};
+
+export type Offer = { id: string; purposes: string[]; label: string };
+export type Municipality = { pref: string; name: string; short: string };
+export type Purpose = { id: string; audience: Audience; label: string; icon: string; keywords: string[] };

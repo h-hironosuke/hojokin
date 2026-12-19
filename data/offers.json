@@ -1,0 +1,65 @@
+[
+ {
+  "id": "moving-quote",
+  "purposes": [
+   "moving"
+  ],
+  "label": "引っ越し費用の見積もりを比べる"
+ },
+ {
+  "id": "home-builder",
+  "purposes": [
+   "housing_new"
+  ],
+  "label": "住宅会社の資料を取り寄せる"
+ },
+ {
+  "id": "reform-quote",
+  "purposes": [
+   "reform"
+  ],
+  "label": "リフォーム・給湯器交換の見積もりを取る"
+ },
+ {
+  "id": "electric-work",
+  "purposes": [
+   "reform",
+   "energy"
+  ],
+  "label": "太陽光・蓄電池・電気工事の見積もりを取る"
+ },
+ {
+  "id": "care-facility",
+  "purposes": [
+   "care"
+  ],
+  "label": "条件に合う介護施設を紹介してもらう"
+ },
+ {
+  "id": "care-reform",
+  "purposes": [
+   "care"
+  ],
+  "label": "介護リフォームの見積もりを取る"
+ },
+ {
+  "id": "equipment-quote",
+  "purposes": [
+   "equipment",
+   "energy"
+  ],
+  "label": "設備・空調の導入見積もりを取る"
+ },
+ {
+  "id": "expert",
+  "purposes": [
+   "equipment",
+   "it",
+   "employment",
+   "startup",
+   "sales",
+   "energy"
+  ],
+  "label": "申請に詳しい専門家を紹介してもらう"
+ }
+]
