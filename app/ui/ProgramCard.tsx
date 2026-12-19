@@ -1,3 +1,4 @@
+import { amountFallback } from "@/lib/amount";
 import Link from "next/link";
 import { purposeById } from "@/lib/defs";
 import type { Program } from "@/lib/types";
@@ -16,8 +17,8 @@ export function areaLabel(p: Program) {
 }
 
 export function amountParts(p: Program) {
-  const [main, rate] = (p.amountText ?? "条件により変動").replace(/^補助率 /, "、補助率 ").split("、補助率 ").map((x) => x || "条件により変動");
-  return { main, rate };
+  const [main, rate] = (p.amountText ?? amountFallback(p)).replace(/^補助率 /, "、補助率 ").split("、補助率 ");
+  return { main: main || "費用の一部を補助", rate: rate ?? "" };
 }
 
 /** 一覧用の横長カード。押すとサイト内の詳細ページへ進む。 */

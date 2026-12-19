@@ -135,3 +135,17 @@ test("個人向けの地域制度: 政令市で出る。別の市には出さな
   const r = reply("福岡市に引っ越す");
   assert.ok(r.cards.some((p) => p.cities?.includes("福岡市")));
 });
+
+test("事業者の絞り込み質問: やりたいことと従業員数で候補が減る", () => {
+  let st = reply("事業者").state;
+  st = reply("東京都", st).state;
+  const a = reply("雇用・人材育成", st);
+  assert.ok(a.quick.includes("パート・有期を正社員にしたい"), "やりたいことを聞く");
+  const b = reply("パート・有期を正社員にしたい", a.state);
+  assert.ok(b.cards.length > 0 && b.cards.length < a.cards.length, "候補が減る");
+  assert.ok(b.cards.every((p) => /キャリアアップ|正社員化|正規雇用|無期/.test(`${p.name} ${p.summary ?? ""}`)), "答えに合うものだけ残る");
+  assert.equal(new Set(b.cards.map((p) => p.name)).size, b.cards.length, "同じ名前は1件にまとめる");
+  assert.ok(b.quick.includes("21人以上"), "次に従業員数を聞く");
+  const c = reply("21人以上", b.state);
+  assert.ok(c.cards.every((p) => !/持続化/.test(p.name)), "21人以上には持続化補助金を出さない");
+});
