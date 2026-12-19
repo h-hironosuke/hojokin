@@ -1,5 +1,5 @@
 import { offersFor, purposeById, purposes, purposesFor, searchPrograms } from "./catalog.ts";
-import { detectCities, detectPref } from "./region.ts";
+import { detectCities, detectPref, municipalities, prefNames } from "./region.ts";
 import type { Audience, Offer, Program } from "./types.ts";
 
 export type ChatState = {
@@ -22,7 +22,7 @@ export type ChatReply = {
   research?: { audience: Audience; pref: string; city?: string; purpose: string };
 };
 
-type Followup = { id: string; purposes: string[] | "business" | "individual"; question: string; options: string[]; note: (answer: string) => string };
+type Followup = { id: string; purposes: string[] | "business"; question: string; options: string[]; note: (answer: string) => string };
 
 const FOLLOWUPS: Followup[] = [
   {
@@ -53,7 +53,8 @@ const FOLLOWUPS: Followup[] = [
   },
   {
     id: "timing",
-    purposes: "individual",
+    // 契約や着工の時期が受給を左右する目的にだけ聞く。出産や医療には聞かない。
+    purposes: ["care", "moving", "housing_new", "reform"],
     question: "予定の時期はいつ頃ですか。",
     options: ["3か月以内", "半年以内", "1年以内", "未定"],
     note: (a) =>
@@ -63,50 +64,82 @@ const FOLLOWUPS: Followup[] = [
   },
 ];
 
+const NEXT = { steps: "申請の順番を知りたい", notify: "締切前に知らせてほしい", quote: "見積もり・紹介を頼みたい", other: "ほかの目的で探す" } as const;
+
+/** 外から届いた状態を、定義済みの値だけに正規化する。 */
+export function sanitizeState(raw: unknown): ChatState {
+  const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const s: ChatState = {};
+  if (r.audience === "individual" || r.audience === "business") s.audience = r.audience;
+  if (typeof r.pref === "string" && prefNames.includes(r.pref)) s.pref = r.pref;
+  if (s.pref && typeof r.city === "string" && municipalities.some((m) => m.pref === s.pref && m.name === r.city)) s.city = r.city;
+  const p = typeof r.purpose === "string" ? purposeById(r.purpose) : undefined;
+  if (p && (!s.audience || p.audience === s.audience)) {
+    s.purpose = p.id;
+    s.audience = p.audience;
+  }
+  s.answers = {};
+  if (r.answers && typeof r.answers === "object") {
+    for (const f of FOLLOWUPS) {
+      const a = (r.answers as Record<string, unknown>)[f.id];
+      if (typeof a === "string" && f.options.includes(a)) s.answers[f.id] = a;
+    }
+  }
+  if (typeof r.pending === "string" && FOLLOWUPS.some((f) => f.id === r.pending)) s.pending = r.pending;
+  if (typeof r.requested === "string" && r.requested.length <= 60) s.requested = r.requested;
+  return s;
+}
+
 function detectAudience(text: string): Audience | undefined {
-  if (/事業者|法人|会社|経営|店舗|自営|個人事業|社長|弊社|うちの店/.test(text)) return "business";
-  if (/個人|家庭|家族|自分/.test(text)) return "individual";
+  if (/事業者|法人|会社|経営|店|自営|個人事業|社長|弊社|開業|起業|創業|従業員/.test(text)) return "business";
+  if (/個人|家庭|家族|自分|自宅|親|子ども|こども/.test(text)) return "individual";
   return undefined;
 }
 
-function detectPurpose(text: string, audience?: Audience): string | undefined {
-  const pool = audience ? [...purposesFor(audience), ...purposes.filter((p) => p.audience !== audience)] : purposes;
-  let best: { id: string; score: number } | undefined;
-  for (const p of pool) {
-    let score = text.includes(p.label) ? 3 : 0;
-    for (const part of p.label.split("・")) if (text.includes(part)) score += 2;
-    for (const k of p.keywords) if (text.includes(k)) score += 1;
-    if (score > 0 && (!best || score > best.score)) best = { id: p.id, score };
-  }
-  return best?.id;
+/**
+ * 目的を読み取る。対象者が分かっていれば、その対象者の目的を優先する。
+ * 対象者がこの発言で明示された場合は、別の対象者の目的に切り替えない。
+ */
+function detectPurpose(text: string, audience: Audience | undefined, explicit: boolean): string | undefined {
+  const score = (pool: typeof purposes) => {
+    let best: { id: string; score: number } | undefined;
+    for (const p of pool) {
+      let n = text.includes(p.label) ? 3 : 0;
+      for (const part of p.label.split("・")) if (text.includes(part)) n += 2;
+      for (const k of p.keywords) if (text.includes(k)) n += 1;
+      if (n > 0 && (!best || n > best.score)) best = { id: p.id, score: n };
+    }
+    return best?.id;
+  };
+  if (!audience) return score(purposes);
+  return score(purposesFor(audience)) ?? (explicit ? undefined : score(purposes));
 }
 
 const nextFollowup = (s: ChatState) =>
-  FOLLOWUPS.find(
-    (f) =>
-      !(s.answers && f.id in s.answers) &&
-      (Array.isArray(f.purposes) ? f.purposes.includes(s.purpose!) : f.purposes === s.audience),
-  );
+  FOLLOWUPS.find((f) => !(s.answers && f.id in s.answers) && (Array.isArray(f.purposes) ? f.purposes.includes(s.purpose!) : f.purposes === s.audience));
 
 /** 営業型の応答を作る。目的が分かった時点から、毎ターン必ず制度カードを返す。 */
-export function reply(text: string, prev: ChatState = {}): ChatReply {
-  const s: ChatState = { ...prev, answers: { ...prev.answers } };
+export function reply(text: string, prev: unknown = {}): ChatReply {
+  const s = sanitizeState(prev);
   const msgs: string[] = [];
   const t = text.trim();
 
   // 1. 直前の質問への回答
   const pending = FOLLOWUPS.find((f) => f.id === s.pending);
   s.pending = undefined;
+  let answered = false;
   if (pending) {
     const a = pending.options.find((o) => t === o || t.includes(o));
     if (a) {
       s.answers![pending.id] = a;
       msgs.push(pending.note(a));
+      answered = true;
     }
   }
+  if (t === NEXT.other) s.purpose = undefined;
 
-  // 2. 入力の解釈（地域・対象者・目的）
-  const aud = detectAudience(t);
+  // 2. 入力の解釈（対象者・地域・目的）
+  const aud = answered ? undefined : detectAudience(t);
   if (aud && aud !== s.audience) {
     s.audience = aud;
     if (s.purpose && purposeById(s.purpose)?.audience !== aud) s.purpose = undefined;
@@ -116,24 +149,29 @@ export function reply(text: string, prev: ChatState = {}): ChatReply {
     s.pref = pref;
     s.city = undefined;
   }
-  const cities = detectCities(t, s.pref);
+  const cities = answered ? [] : detectCities(t, pref ?? (detectCities(t).length ? undefined : s.pref));
   let cityChoices: string[] = [];
   if (cities.length === 1) {
     s.pref = cities[0].pref;
     s.city = cities[0].name;
   } else if (cities.length > 1) {
-    cityChoices = cities.slice(0, 6).map((c) => `${c.pref}${c.name}`);
+    cityChoices = cities.slice(0, 12).map((c) => `${c.pref}${c.name}`);
   }
-  const purpose = detectPurpose(t, s.audience);
-  if (purpose) {
+  const purpose = answered ? undefined : detectPurpose(t, s.audience, !!aud);
+  if (purpose && purpose !== s.purpose) {
     s.purpose = purpose;
     s.audience = purposeById(purpose)!.audience;
+    s.requested = undefined;
   }
 
   const place = s.city ? `${s.pref}${s.city}` : s.pref;
 
   // 3. 目的が未定: 選択肢を出す
   if (!s.purpose) {
+    if (cityChoices.length) {
+      msgs.push("同じ名前の市区町村が複数あります。どちらですか。");
+      return { state: s, messages: msgs, cards: [], quick: cityChoices, offers: [], askContact: false };
+    }
     if (!s.audience) {
       msgs.push(place ? `${place}ですね。` : "使える補助金・助成金を一緒に探します。");
       msgs.push("どちらの立場で探しますか。");
@@ -153,25 +191,26 @@ export function reply(text: string, prev: ChatState = {}): ChatReply {
     out.quick = cityChoices;
     return out;
   }
-
   if (!place) {
     msgs.push(`「${label}」で、全国どこでも使える制度が${res.national.length}件あります。`);
-    msgs.push("お住まい（事業者は所在地）の都道府県か市区町村を教えてください。地域独自の制度も調べます。");
+    msgs.push(s.audience === "business" ? "事業所の都道府県か市区町村を教えてください。地域独自の制度も調べます。" : "お住まいの都道府県か市区町村を教えてください。地域独自の制度も調べます。");
     return out;
   }
 
+  // 地域と目的がそろった最初のターン: 件数を伝え、連絡先を聞く
   const key = `${place}|${s.purpose}`;
-  if (res.local.length === 0) {
-    if (s.requested !== key) {
-      s.requested = key;
+  const first = s.requested !== key;
+  if (first) {
+    s.requested = key;
+    out.askContact = true;
+    if (res.local.length === 0) {
       out.research = { audience: s.audience!, pref: s.pref!, city: s.city, purpose: s.purpose };
       msgs.push(`${place}で「${label}」に使える制度です。まず全国共通の${res.national.length}件を出します。`);
       msgs.push(`${place}独自の制度は、まだ調査が済んでいません。調査リストに登録しました。連絡先を残すと、見つかった時点で知らせます。`);
-      out.askContact = true;
+    } else {
+      msgs.push(`${place}で「${label}」に使える制度が${res.all.length}件あります。うち${res.local.length}件は地域の制度です。`);
+      msgs.push("連絡先を残すと、締切が近づいた制度を知らせます。");
     }
-  } else if (s.requested !== key) {
-    s.requested = key;
-    msgs.push(`${place}で「${label}」に使える制度が${res.all.length}件あります。`);
   }
 
   const f = nextFollowup(s);
@@ -179,10 +218,28 @@ export function reply(text: string, prev: ChatState = {}): ChatReply {
     s.pending = f.id;
     msgs.push(f.question);
     out.quick = f.options;
-  } else {
-    msgs.push(`窓口では次のように聞くと早く進みます。「${place}で${label}に使える補助金・助成金はありますか。申請は契約や着工の前に必要ですか。」`);
-    msgs.push("ほかの目的でも探せます。");
-    out.quick = purposesFor(s.audience!).filter((p) => p.id !== s.purpose).slice(0, 4).map((p) => p.label);
+    return out;
   }
+
+  // 5. 絞り込みが済んだ後: 次の行動を選ばせる。同じ文を繰り返さない。
+  const top = res.all.filter((p) => p.status !== "ended").slice(0, 3);
+  if (/順番|手順|流れ|どうやって|申請/.test(t)) {
+    msgs.push("申請は次の順で進めます。①対象になるか窓口で確認 ②見積もりや必要書類をそろえる ③申請 ④交付決定の後に契約・着工・購入 ⑤完了の報告と受け取り。多くの制度は、決定の前に契約すると対象外になります。");
+    msgs.push(top.map((p) => `「${p.name}」の窓口: ${p.window}`).join("\n"));
+  } else if (/締切|知らせ|通知|メール|連絡/.test(t)) {
+    msgs.push("下の欄にメールアドレスを入れてください。締切が近づいた制度と、この地域で新しく見つかった制度を知らせます。");
+    out.askContact = true;
+  } else if (/見積|紹介|業者|費用|相場/.test(t)) {
+    msgs.push(out.offers.length ? "下の「費用を確認する」から希望を選んでください。制度の多くは、申請の時点で見積書が必要です。" : "この目的は、紹介できる提携先がまだありません。窓口への相談を先に進めてください。");
+  } else if (/金額|いくら|もらえる|上限/.test(t)) {
+    msgs.push(top.map((p) => `「${p.name}」: ${p.amountText ?? "金額は条件で変わります"}`).join("\n"));
+    msgs.push("実際の金額は、所得・工事内容・事業規模で変わります。窓口で条件を確認してください。");
+  } else if (!first && !answered) {
+    const known = [`地域: ${place}`, `目的: ${label}`, ...Object.values(s.answers ?? {})].join(" / ");
+    msgs.push(`いま分かっていること: ${known}。該当する制度は${res.all.length}件です。次にやることを選んでください。`);
+  } else {
+    msgs.push("ここまでの条件で絞り込みました。次にやることを選んでください。");
+  }
+  out.quick = [NEXT.steps, NEXT.notify, ...(out.offers.length ? [NEXT.quote] : []), NEXT.other];
   return out;
 }

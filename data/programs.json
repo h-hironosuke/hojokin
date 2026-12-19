@@ -12,7 +12,7 @@
   "amountText": "工事費20万円までが対象。うち7〜9割を支給",
   "caution": "着工前の申請が必要。要支援・要介護の認定が条件。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html",
   "window": "市区町村の介護保険担当課、担当ケアマネジャー",
   "verifiedAt": null
  },
@@ -28,7 +28,7 @@
   "amountText": null,
   "caution": "上限額は所得区分で変わる。食費・居住費・日常生活費は対象外。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html",
   "window": "市区町村の介護保険担当課",
   "verifiedAt": null
  },
@@ -44,7 +44,7 @@
   "amountText": null,
   "caution": "所得と預貯金の要件がある。有料老人ホーム・グループホームは対象外。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html",
   "window": "市区町村の介護保険担当課",
   "verifiedAt": null
  },
@@ -61,7 +61,7 @@
   "amountText": null,
   "caution": "上限額は年齢と所得区分で変わる。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.mhlw.go.jp/bunya/shakaihosho/iryouseido01/info02d-29.html",
   "window": "加入している医療保険の窓口、市区町村",
   "verifiedAt": null
  },
@@ -77,7 +77,7 @@
   "amountText": null,
   "caution": "上限額は年齢と所得区分で変わる。事前に限度額適用認定を受けると窓口負担を抑えられる。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.mhlw.go.jp/bunya/iryouhoken/iryouhoken13/dl/100714a.pdf",
   "window": "加入している医療保険の窓口",
   "verifiedAt": null
  },
@@ -110,7 +110,7 @@
   "amountText": "原則50万円",
   "caution": "医療機関への直接支払制度を使うと窓口負担が差額だけになる。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://birth-navi.mhlw.go.jp/support/delivery",
   "window": "加入している医療保険の窓口",
   "verifiedAt": null
  },
@@ -126,7 +126,7 @@
   "amountText": "月1万〜3万円（年齢と第何子かで変わる）",
   "caution": "出生や転入から15日以内の申請が必要。",
   "agency": "こども家庭庁",
-  "officialUrl": "https://www.cfa.go.jp/",
+  "officialUrl": "https://www.cfa.go.jp/policies/kokoseido/jidouteate",
   "window": "市区町村の子育て担当課",
   "verifiedAt": null
  },
@@ -159,9 +159,9 @@
   ],
   "summary": "新婚世帯の住宅取得費・家賃・引っ越し費用を補助する。",
   "amountText": "上限30万円（夫婦とも29歳以下は60万円）",
-  "caution": "実施している市区町村のみ。年齢と所得の要件がある。",
+  "caution": "実施している市区町村のみ。夫婦とも39歳以下、世帯所得500万円未満などの要件がある。",
   "agency": "こども家庭庁",
-  "officialUrl": "https://www.cfa.go.jp/",
+  "officialUrl": "https://lifedesign-information.cfa.go.jp/support-system/",
   "window": "市区町村の担当課",
   "verifiedAt": null
  },
@@ -192,11 +192,12 @@
   ],
   "summary": "省エネ性能の高い新築、断熱改修、高効率給湯器の設置などを補助する。",
   "amountText": null,
-  "caution": "年度で事業名と金額が変わる。登録事業者経由で申請する。予算上限に達すると終了する。",
+  "caution": "2026年分は申請予約の受付を終了した。次年度の事業は発表後に掲載する。年度で事業名と金額が変わる。登録事業者経由で申請する。",
   "agency": "国土交通省・経済産業省・環境省",
   "officialUrl": "https://www.mlit.go.jp/",
   "window": "施工する住宅会社・工事業者",
-  "verifiedAt": null
+  "verifiedAt": null,
+  "status": "ended"
  },
  {
   "id": "jutaku-loan-genzei",
@@ -211,7 +212,7 @@
   "amountText": null,
   "caution": "住宅の省エネ性能や床面積の要件がある。初年度は確定申告が必要。",
   "agency": "国土交通省・国税庁",
-  "officialUrl": "https://www.nta.go.jp/",
+  "officialUrl": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000017.html",
   "window": "税務署",
   "verifiedAt": null
  },
@@ -244,13 +245,13 @@
   "amountText": null,
   "caution": "従業員数の要件がある（商業・サービス業は5人以下、製造業その他は20人以下）。公募回ごとに締切がある。",
   "agency": "中小企業庁",
-  "officialUrl": "https://mirasapo-plus.go.jp/",
+  "officialUrl": "https://mirasapo-plus.go.jp/tag/%E6%94%AF%E6%8F%B4%E5%88%B6%E5%BA%A6",
   "window": "商工会、商工会議所",
   "verifiedAt": null
  },
  {
   "id": "it-donyu",
-  "name": "IT導入補助金",
+  "name": "IT導入補助金（後継: デジタル化・AI導入補助金）",
   "audience": "business",
   "level": "national",
   "purposes": [
@@ -258,9 +259,9 @@
   ],
   "summary": "会計・受発注・決済などのITツールの導入費を補助する。",
   "amountText": null,
-  "caution": "年度で事業名と枠が変わる。登録された支援事業者とツールが対象。",
+  "caution": "年度で事業名と枠が変わる。申請前に今年度の名称と公募要領を確認する。登録された支援事業者とツールが対象。",
   "agency": "中小企業庁",
-  "officialUrl": "https://mirasapo-plus.go.jp/",
+  "officialUrl": "https://mirasapo-plus.go.jp/tag/%E6%94%AF%E6%8F%B4%E5%88%B6%E5%BA%A6",
   "window": "IT導入支援事業者",
   "verifiedAt": null
  },
@@ -276,7 +277,7 @@
   "amountText": null,
   "caution": "賃上げなどの要件がある。交付決定前の発注は対象外。",
   "agency": "中小企業庁",
-  "officialUrl": "https://mirasapo-plus.go.jp/",
+  "officialUrl": "https://mirasapo-plus.go.jp/tag/%E6%94%AF%E6%8F%B4%E5%88%B6%E5%BA%A6",
   "window": "認定経営革新等支援機関",
   "verifiedAt": null
  },
@@ -293,7 +294,7 @@
   "amountText": null,
   "caution": "カタログ型は登録製品が対象。交付決定前の発注は対象外。",
   "agency": "中小企業庁",
-  "officialUrl": "https://mirasapo-plus.go.jp/",
+  "officialUrl": "https://mirasapo-plus.go.jp/tag/%E6%94%AF%E6%8F%B4%E5%88%B6%E5%BA%A6",
   "window": "販売事業者、認定支援機関",
   "verifiedAt": null
  },
@@ -309,7 +310,7 @@
   "amountText": null,
   "caution": "年度で事業名と枠が変わる。",
   "agency": "中小企業庁",
-  "officialUrl": "https://mirasapo-plus.go.jp/",
+  "officialUrl": "https://mirasapo-plus.go.jp/tag/%E6%94%AF%E6%8F%B4%E5%88%B6%E5%BA%A6",
   "window": "事業承継・引継ぎ支援センター",
   "verifiedAt": null
  },
@@ -341,7 +342,7 @@
   "amountText": null,
   "caution": "取組の前にキャリアアップ計画の提出が必要。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/index_00057.html",
   "window": "労働局、ハローワーク",
   "verifiedAt": null
  },
@@ -357,7 +358,7 @@
   "amountText": null,
   "caution": "訓練開始前に計画届の提出が必要。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/index_00057.html",
   "window": "労働局",
   "verifiedAt": null
  },
@@ -374,7 +375,7 @@
   "amountText": null,
   "caution": "賃金引上げと設備導入の前に申請が必要。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/zigyonushi/index_00051.html",
   "window": "労働局",
   "verifiedAt": null
  },
@@ -390,7 +391,7 @@
   "amountText": null,
   "caution": "コースごとに就業規則の整備などの要件がある。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/index_00057.html",
   "window": "労働局",
   "verifiedAt": null
  },
@@ -406,7 +407,7 @@
   "amountText": null,
   "caution": "ハローワークなどの紹介による雇用が条件。",
   "agency": "厚生労働省",
-  "officialUrl": "https://www.mhlw.go.jp/",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/index_00057.html",
   "window": "ハローワーク",
   "verifiedAt": null
  },

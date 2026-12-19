@@ -33,28 +33,67 @@ function normRomaji(s: string) {
 const ROMAJI = PREFS.map(([k, r]) => [k, normRomaji(r)] as const).sort((a, b) => b[1].length - a[1].length);
 const SUFFIX = ["", "ken", "fu", "to", "do"];
 
-/** 文中から都道府県を1つ読み取る。漢字・ひらがな・ローマ字に対応。 */
-export function detectPref(text: string): string | undefined {
-  for (const [k] of PREFS) if (text.includes(k)) return k;
-  // 「京都」は「東京都」に含まれるため、県名の語幹は長い順に見る。東京都は上で確定済み。
-  const stems = PREFS.map(([k]) => k).sort((a, b) => b.length - a.length);
-  for (const k of stems) if (k !== "北海道" && text.includes(stem(k))) return k;
-  for (const [k, , h] of PREFS) if (text.includes(h)) return k;
-  for (const word of text.split(/[\s、,。]+/)) {
-    const r = normRomaji(word);
-    if (!r) continue;
-    for (const [k, rom] of ROMAJI) if (r.startsWith(rom) && SUFFIX.includes(r.slice(rom.length))) return k;
+// 県名の語幹やひらがなは、後ろが助詞・区切り・行政単位のときだけ地名とみなす（「さがしています」を佐賀にしない）。
+const AFTER = "(?:$|[\\s、。,.!！?？・]|県|府|都|市|内|で|に|の|へ|は|が|を|と|から|まで|在住|出身)";
+const STEM_RX = PREFS.filter(([k]) => k !== "北海道").map(([k, , h]) => [k, new RegExp(`${stem(k)}${AFTER}`), new RegExp(`(?:^|[^ぁ-ん])${h}(?:けん|ふ|と)?${AFTER}`)] as const);
+
+/** 文中の都道府県を、出現位置つきですべて返す。 */
+function findPrefs(text: string): { pref: string; index: number; end: number }[] {
+  const out: { pref: string; index: number; end: number }[] = [];
+  for (const [k, , h] of PREFS) {
+    const i = text.indexOf(k);
+    if (i >= 0) out.push({ pref: k, index: i, end: i + k.length });
+    else if (k === "北海道" && new RegExp(`(?:^|[^ぁ-ん])${h}${AFTER}`).test(text)) out.push({ pref: k, index: text.indexOf(h), end: text.indexOf(h) + h.length });
   }
-  return undefined;
+  for (const [k, kanji, kana] of STEM_RX) {
+    if (out.some((o) => o.pref === k)) continue;
+    const m = kanji.exec(text);
+    // 「東京都」の中の「京都」は数えない
+    if (m && !(k === "京都府" && text.slice(m.index - 1, m.index + 2) === "東京都")) {
+      out.push({ pref: k, index: m.index, end: m.index + stem(k).length });
+      continue;
+    }
+    const n = kana.exec(text);
+    if (n) out.push({ pref: k, index: n.index, end: n.index + n[0].length });
+  }
+  if (!out.length) {
+    for (const word of text.split(/[\s、,。]+/)) {
+      const r = normRomaji(word);
+      if (!r) continue;
+      for (const [k, rom] of ROMAJI) if (r.startsWith(rom) && SUFFIX.includes(r.slice(rom.length))) return [{ pref: k, index: text.indexOf(word), end: text.indexOf(word) + word.length }];
+    }
+  }
+  return out.sort((a, b) => a.index - b.index);
 }
 
-/** 文中から市区町村を読み取る。同名が複数の都道府県にある場合は候補をすべて返す。 */
+/** 文中から都道府県を1つ読み取る。漢字・ひらがな・ローマ字に対応。「AからBに」は転入先のBを採る。 */
+export function detectPref(text: string): string | undefined {
+  const found = findPrefs(text);
+  const dest = found.find((f) => !text.slice(f.end).replace(/^[都府県]/, "").startsWith("から"));
+  return (dest ?? found[0])?.pref;
+}
+
+const wardOf = (name: string) => (/市.+区$/.test(name) ? name.slice(name.indexOf("市") + 1) : undefined);
+
+/**
+ * 文中から市区町村を読み取る。同名が複数ある場合は候補をすべて返す。
+ * 「北区」のような区名だけの入力は、全国の同名の区を候補にする。
+ */
 export function detectCities(text: string, pref?: string): Municipality[] {
   const pool = pref ? municipalities.filter((m) => m.pref === pref) : municipalities;
-  const hits = pool.filter((m) => text.includes(m.name) || (m.short.length >= (pref ? 2 : 3) && text.includes(m.short)));
-  // 「奈良市」と「大和郡山市/郡山市」のような包含は長い名前を優先する
-  const maxLen = Math.max(0, ...hits.map((m) => m.short.length));
-  return hits.filter((m) => m.short.length === maxLen);
+  const scored = pool
+    .map((m) => {
+      if (text.includes(m.name)) return { m, len: m.name.length };
+      if (m.short !== m.name && m.short.length >= (pref ? 2 : 3) && text.includes(m.short)) return { m, len: m.short.length };
+      const ward = wardOf(m.name) ?? (m.name.endsWith("区") ? m.name : undefined);
+      if (ward && text.includes(ward)) return { m, len: ward.length };
+      if (m.name.length <= 2 && pref && text.includes(m.name)) return { m, len: m.name.length };
+      return undefined;
+    })
+    .filter((x) => x !== undefined);
+  // 「郡山市」より「大和郡山市」、「千葉市」より「千葉市中央区」を採る
+  const max = Math.max(0, ...scored.map((x) => x.len));
+  return scored.filter((x) => x.len === max).map((x) => x.m);
 }
 
 /** 入力補完。都道府県と市区町村を返す。 */

@@ -1,39 +1,53 @@
 import type { Program } from "@/lib/types";
 
-const LEVEL = { national: "国・全国", prefecture: "都道府県", municipality: "市区町村" } as const;
+const LEVEL = { national: "全国", prefecture: "都道府県", municipality: "市区町村" } as const;
+
+function daysLeft(deadline: string) {
+  const end = new Date(`${deadline}T23:59:59+09:00`).getTime();
+  return Math.max(0, Math.ceil((end - Date.now()) / 86400000));
+}
 
 export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
-  const area = p.level === "national" ? LEVEL.national : [p.prefs?.join("・"), p.areaDetail].filter(Boolean).join(" ") || LEVEL[p.level];
+  const city = p.cities?.length ? p.cities[0].replace(/^.+郡(?=.+[町村]$)/, "") + (p.cities.length > 1 ? "ほか" : "") : "";
+  const area = p.level === "national" ? LEVEL.national : city || (p.prefs?.length === 1 ? p.prefs[0] : p.prefs?.length ? `${p.prefs[0]}ほか` : LEVEL[p.level]);
+  const left = p.deadline ? daysLeft(p.deadline) : null;
+  const ended = p.status === "ended";
+  const [main, rate] = (p.amountText ?? "条件により変動").replace(/^補助率 /, "、補助率 ").split("、補助率 ").map((x) => x || "条件により変動");
   return (
-    <article className={`card${compact ? " compact" : ""}`}>
-      <div className="card-head">
-        <span className={`tag level-${p.level}`}>{area.length > 24 ? LEVEL[p.level] : area}</span>
-        {p.deadline && <span className="tag deadline">締切 {p.deadline.replaceAll("-", "/")}</span>}
-        {!p.verifiedAt && <span className="tag warn" title="公式情報との照合が済んでいません">内容は確認中</span>}
-      </div>
-      <h3>{p.name}</h3>
-      <p className="amount">{p.amountText ?? "金額は所得・年度・枠で変わる"}</p>
-      {!compact && p.summary && <p className="summary">{p.summary}</p>}
-      {!p.source && (
-        <p className="caution">
-          <b>注意</b>
-          {p.caution}
-        </p>
-      )}
-      <p className="meta">
-        {p.employees && (
-          <>
-            従業員数: {p.employees}
-            <br />
-          </>
+    <article className={`card level-${p.level}${compact ? " compact" : ""}${ended ? " ended" : ""}`}>
+      <div className="card-main">
+        <div className="card-tags">
+          <span className="tag area">{area}</span>
+          {ended && <span className="tag closed">受付終了</span>}
+          {!p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
+        </div>
+        <h3>{p.name}</h3>
+        {!compact && p.summary && <p className="summary">{p.summary}</p>}
+        {!p.source && !compact && <p className="caution">{p.caution}</p>}
+        {!compact && (
+          <p className="meta">
+            {p.employees && <span>従業員数: {p.employees}</span>}
+            <span>窓口: {p.window}</span>
+            <span>{p.source === "jgrants" ? `出典: Jグランツ（${p.fetchedAt}取得）` : `所管: ${p.agency}`}</span>
+          </p>
         )}
-        窓口: {p.window}
-        <br />
-        {p.source === "jgrants" ? `出典: Jグランツ（${p.verifiedAt} 取得）` : `所管: ${p.agency}`}{" "}
-        <a href={p.officialUrl} target="_blank" rel="noopener noreferrer">
-          {p.source === "jgrants" ? "公募ページ" : "公式サイト"}
+      </div>
+      <div className="card-side">
+        <p className="amount">
+          <span className="amount-label">支給・補助</span>
+          <strong>{main}</strong>
+          {rate && <small>補助率 {rate}</small>}
+        </p>
+        {left !== null && (
+          <p className={`deadline${left <= 14 ? " soon" : ""}`}>
+            締切 {p.deadline!.slice(5).replace("-", "/")}
+            <b>あと{left}日</b>
+          </p>
+        )}
+        <a className="card-link" href={p.officialUrl} target="_blank" rel="noopener noreferrer">
+          {p.source === "jgrants" ? "公募ページを見る" : "公式サイトを見る"}
         </a>
-      </p>
+      </div>
     </article>
   );
 }

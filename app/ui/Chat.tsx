@@ -1,19 +1,20 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { ChatReply, ChatState } from "@/lib/chat";
+import { Icon } from "./Icon";
 import { LeadForm } from "./LeadForm";
 import { Offers } from "./Offers";
 import { ProgramCard } from "./ProgramCard";
 
 type Turn = { from: "user"; text: string } | { from: "bot"; reply: Omit<ChatReply, "research"> };
 
-const MAX_CARDS = 4;
+const MAX_CARDS = 6;
 
 const FIRST: Turn = {
   from: "bot",
   reply: {
     state: {},
-    messages: ["使える補助金・助成金を一緒に探します。状況をそのまま書いてください。", "例: 「奈良県で親が老人ホームに入る」「大阪で飲食店を開業する」"],
+    messages: ["使える補助金・助成金を一緒に探します。状況をそのまま書いてください。地域はローマ字でも通じます。"],
     cards: [],
     quick: ["個人", "事業者"],
     offers: [],
@@ -21,7 +22,7 @@ const FIRST: Turn = {
   },
 };
 
-export function Chat() {
+export function Chat({ onOpenAll }: { onOpenAll: (s: ChatState) => void }) {
   const [turns, setTurns] = useState<Turn[]>([FIRST]);
   const [state, setState] = useState<ChatState>({});
   const [text, setText] = useState("");
@@ -30,7 +31,10 @@ export function Chat() {
   const logRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
+    const log = logRef.current;
+    const lastUser = log?.querySelector<HTMLElement>(".bubble.user:last-of-type");
+    // 新しい返信の先頭（直前の自分の発言）を上端に合わせる。最下部へ送ると質問文が画面外に流れる。
+    if (log && lastUser) log.scrollTo({ top: lastUser.offsetTop - log.offsetTop - 8, behavior: "smooth" });
   }, [turns]);
 
   async function send(message: string) {
@@ -56,6 +60,15 @@ export function Chat() {
   const last = turns.length - 1;
   return (
     <section className="chat" aria-label="相談して探す">
+      <header className="chat-head">
+        <span className="avatar" aria-hidden="true">
+          <Icon name="chat" size={18} />
+        </span>
+        <div>
+          <p className="chat-title">補助金の相談窓口</p>
+          <p className="chat-sub">状況を書くだけで、使える制度を案内します</p>
+        </div>
+      </header>
       <div className="chat-log" ref={logRef}>
         {turns.map((t, i) =>
           t.from === "user" ? (
@@ -64,21 +77,13 @@ export function Chat() {
             </p>
           ) : (
             <div key={i} className="bot">
-              {t.reply.messages.map((m, j) => (
+              {(t.reply.quick.length > 0 && t.reply.cards.length > 0 ? t.reply.messages.slice(0, -1) : t.reply.messages).map((m, j) => (
                 <p key={j} className="bubble">
                   {m}
                 </p>
               ))}
-              {t.reply.cards.length > 0 && (
-                <div className="chat-cards">
-                  {t.reply.cards.slice(0, MAX_CARDS).map((p) => (
-                    <ProgramCard key={p.id} p={p} compact />
-                  ))}
-                  {t.reply.cards.length > MAX_CARDS && <p className="hint">ほか{t.reply.cards.length - MAX_CARDS}件。「選んで探す」で全件を確認できます。</p>}
-                </div>
-              )}
-              {t.reply.askContact && <LeadForm kind="notify" ctx={t.reply.state} label="通知を受け取るメールアドレス" />}
-              {i === last && <Offers offers={t.reply.offers} ctx={t.reply.state} />}
+              {/* 質問と選択肢を先に置く。カードの下に置くと、スマホで質問が画面外に落ちる。 */}
+              {t.reply.quick.length > 0 && t.reply.cards.length > 0 && <p className="bubble question">{t.reply.messages[t.reply.messages.length - 1]}</p>}
               {i === last && t.reply.quick.length > 0 && (
                 <div className="quick">
                   {t.reply.quick.map((q) => (
@@ -88,6 +93,20 @@ export function Chat() {
                   ))}
                 </div>
               )}
+              {t.reply.cards.length > 0 && (
+                <div className="chat-cards">
+                  {t.reply.cards.slice(0, MAX_CARDS).map((p) => (
+                    <ProgramCard key={p.id} p={p} compact />
+                  ))}
+                </div>
+              )}
+              {t.reply.cards.length > 1 && (
+                <button type="button" className="open-all" onClick={() => onOpenAll(t.reply.state)}>
+                  全{t.reply.cards.length}件を一覧で見る
+                </button>
+              )}
+              {t.reply.askContact && <LeadForm kind="notify" ctx={t.reply.state} label="通知を受け取るメールアドレス" />}
+              {i === last && <Offers offers={t.reply.offers} ctx={t.reply.state} />}
             </div>
           ),
         )}
@@ -100,9 +119,9 @@ export function Chat() {
           send(text);
         }}
       >
-        <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="状況を入力（ローマ字でも可）" aria-label="メッセージ" maxLength={500} />
-        <button type="submit" disabled={busy || !text.trim()}>
-          送信
+        <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="例: 奈良県で親が老人ホームに入る" aria-label="メッセージ" maxLength={500} />
+        <button type="submit" disabled={busy || !text.trim()} aria-label="送信">
+          <Icon name="send" size={20} />
         </button>
       </form>
     </section>

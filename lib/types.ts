@@ -14,9 +14,12 @@ export type Program = {
   window: string;
   verifiedAt: string | null;
   /** 以下は収集データのみ */
+  status?: "ended";
   source?: "jgrants";
   prefs?: string[];
-  areaDetail?: string | null;
+  cities?: string[];
+  excludeCities?: string[];
+  fetchedAt?: string;
   deadline?: string | null;
   employees?: string | null;
 };

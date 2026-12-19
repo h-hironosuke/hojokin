@@ -7,6 +7,7 @@ export function LeadForm({ kind, offerId, ctx, label }: { kind: "notify" | "offe
   const [contact, setContact] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
+  const [website, setWebsite] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -16,7 +17,7 @@ export function LeadForm({ kind, offerId, ctx, label }: { kind: "notify" | "offe
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contact, kind, offerId, ...ctx }),
+        body: JSON.stringify({ contact, kind, offerId, website, audience: ctx.audience, pref: ctx.pref, city: ctx.city, purpose: ctx.purpose }),
       });
       if (!res.ok) throw new Error((await res.json()).error ?? "送信に失敗しました。");
       setStatus("done");
@@ -31,13 +32,16 @@ export function LeadForm({ kind, offerId, ctx, label }: { kind: "notify" | "offe
     <form className="lead" onSubmit={submit}>
       <label>
         <span>{label}</span>
-        <input type="email" required placeholder="メールアドレス" value={contact} onChange={(e) => setContact(e.target.value)} autoComplete="email" />
+        <span className="lead-row">
+          <input type="email" required placeholder="mail@example.com" value={contact} onChange={(e) => setContact(e.target.value)} autoComplete="email" />
+          <button type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "送信中" : "登録する"}
+          </button>
+        </span>
       </label>
-      <button type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "送信中" : "登録する"}
-      </button>
+      <input className="hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} />
       {error && <p className="error">{error}</p>}
-      <p className="fine">入力したメールアドレスは、この案内の連絡にだけ使います。</p>
+      <p className="fine">メールアドレスは、この案内の連絡にだけ使います。</p>
     </form>
   );
 }
