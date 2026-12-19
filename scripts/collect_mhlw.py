@@ -9,6 +9,8 @@ import hashlib
 import json
 import re
 import sys
+import urllib.parse
+import urllib.robotparser
 from datetime import datetime
 
 sys.path.insert(0, "scripts")
@@ -31,6 +33,27 @@ SKIP = re.compile(SKIP_RX.pattern + r"|パンフレット|申請書|リーフレ
 INDIV_RX = re.compile(r"教育訓練給付|求職者支援|職業訓練受講給付|育児休業給付|介護休業給付|高年齢雇用継続|再就職手当|就業促進")
 PURPOSE = [("it", r"IT|DX|デジタル"), ("equipment", r"設備|機械|生産性|業務改善"), ("startup", r"創業|起業")]
 MAX_PAGES = 90
+
+
+_robots = {}
+
+
+def get(url):
+    """robots.txt が許すページだけ取り、本文を返す。"""
+    host = urllib.parse.urlsplit(url).netloc
+    if host not in _robots:
+        rp = urllib.robotparser.RobotFileParser(f"https://{host}/robots.txt")
+        try:
+            rp.read()
+        except Exception:
+            rp = None
+        _robots[host] = rp
+    rp = _robots[host]
+    if rp is not None and not rp.can_fetch("hojokin-navi-crawler", url):
+        print("robots.txt により取得しない:", url)
+        return None
+    got = fetch(url)
+    return got[1] if got else None
 
 
 def title_of(page):
@@ -86,7 +109,7 @@ def main():
     found, seen = {}, set()
     queue = []
     for idx in INDEX:
-        page = fetch(idx)
+        page = get(idx)
         if not page:
             print("一覧に届かない:", idx)
             continue
@@ -97,7 +120,7 @@ def main():
                 queue.append((url, False))
     queue += [(u, True) for u in INDIVIDUAL]
     for url, indiv in queue[:MAX_PAGES]:
-        page = fetch(url)
+        page = get(url)
         if not page:
             continue
         it = item(url, page, today, indiv)
@@ -111,6 +134,7 @@ def main():
     if len(items) < max(10, len(old) * 0.6) and "--force" not in sys.argv:
         print(f"取得 {len(items)} 件は少なすぎるため上書きしない（前回 {len(old)} 件）")
         return
+    print("取得したページ", len(queue[:MAX_PAGES]))
     json.dump(items, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"厚労省 {len(items)} 件（個人 {sum(x['audience'] == 'individual' for x in items)}）")
 
