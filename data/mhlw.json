@@ -1,1 +1,725 @@
-[]
+[
+ {
+  "id": "mhlw-33f9ef60d8d6",
+  "name": "65歳超雇用推進助成金（65歳超継続雇用促進コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "高年齢者の雇用の推進を図るため、65歳以上への定年の引上げ、定年の定めの廃止又は継続雇用制度の導入、他社による継続雇用制度の導入のいずれかの措置を実施した事業主に対して助成するものです。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/newpage_52738.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-3c03a4ae115c",
+  "name": "65歳超雇用推進助成金（高年齢者無期雇用転換コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "高年齢者の雇用の推進を図るため、50歳以上かつ定年年齢未満の有期契約労働者を無期雇用労働者に転換させた事業主に対して助成するものです。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/newpage_55142.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-da0ce5fffcb3",
+  "name": "65歳超雇用推進助成金（高年齢者評価制度等雇用管理改善コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "高年齢者の雇用の推進を図るため、高年齢者の雇用管理制度の整備に係る措置を実施した事業主に対して助成するものです。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/newpage_55070.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-3fecaf24fcfe",
+  "name": "キャリアアップ助成金",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "有期雇用労働者、短時間労働者、派遣労働者といったいわゆる非正規雇用の労働者（以下、「有期雇用労働者等」という。）の企業内でのキャリアアップを促進するため、 正社員化、処遇改善の取組を実施した事業主に対して助成 するものです。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/part_haken/jigyounushi/career.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-ffae52e75b1f",
+  "name": "キャリアアップ助成金（障害者正社員化コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/index_00004.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-b165a7ad53d2",
+  "name": "トライアル雇用助成金（一般トライアルコース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "本助成金は次の１の対象労働者を２の条件で雇い入れた場合に受給することができます。",
+  "amountText": "上限4万円",
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_16286.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-1c9a760d5c16",
+  "name": "両立支援等助成金のご案内",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "仕事と家庭の両立支援等に取り組む事業主を支援する制度です。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kodomo/shokuba_kosodate/ryouritsu01/",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-a158d87df8c6",
+  "name": "人材確保等支援助成金（テレワークコース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/telework_zyosei_R3.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-a15ee32f4a2d",
+  "name": "人材確保等支援助成金（中小企業団体助成コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "事業主団体が、その構成員である中小企業者（以下「構成中小企業者」という）に対して労働環境の向上を図るための事業を行う場合に助成するもので、雇用管理の改善を推進し、雇用創出を図ることを目的としています。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000199317.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-340bc464e039",
+  "name": "人材確保等支援助成金（外国人労働者就労環境整備助成コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "",
+  "amountText": "上限25万円",
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/gaikokujin.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-e6c0e61748bb",
+  "name": "人材確保等支援助成金（雇用管理制度・雇用環境整備助成コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "事業主が、雇用管理制度（賃金規定制度、諸手当等制度、人事評価制度、職場活性化制度、健康づくり制度）又は業務負担軽減機器等（従業員の直接的な作業負担を軽減する機器・設備等）の導入による雇用管理改善を行い、離職率低下の目標などを達成した場合に助成するものです。",
+  "amountText": "補助率 1/2",
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000199292_00005.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-408f0dc6a4b6",
+  "name": "人材開発支援助成金",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "New 令和８年熊本地震への対応について［60KB］ （掲載日：令和８年８月10日） 地震の発生前から開始していた訓練について、被災により訓練の修了が困難となっても、助成できる場合があります。 詳しくは管轄の労働局までご相談ください。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/d01-1.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-34c37c2197f2",
+  "name": "人材開発支援助成金（障害者職業能力開発コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "障害者の職業に必要な能力を開発、向上させるため、一定の教育訓練を継続的に実施する施設の設置・運営を行う事業主又は事業主団体に対してその費用を一部助成することにより、障害者の雇用促進や雇用の継続を図ることを目的としています。",
+  "amountText": "上限17万円",
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/shougai_trial_00002.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-6abe1d53862c",
+  "name": "働き方改革推進支援助成金（労働時間短縮・年休促進支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "支給対象となる事業主は、次のいずれにも該当する中小企業事業主です。 １ 労働者災害補償保険（労災保険）の適用事業主であること。 ２ 資本金の額又は出資の総額及びその常時使用する労働者の数について、表１のいずれかに該当する事業主であること。 ３ 全ての指定事業場について、年次有給休",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000120692.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-cc2af7c388ba",
+  "name": "働き方改革推進支援助成金（勤務間インターバル導入コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "支給対象となる事業主は、次のいずれにも該当する中小企業事業主です。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000150891.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-440c76792e41",
+  "name": "働き方改革推進支援助成金（取引環境改善コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "改善事業の実施に要した費用について、以下のいずれか低い額で 支給します。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000200273_torihikikannkyou.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-86811a901dfd",
+  "name": "働き方改革推進支援助成金（団体推進コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "支給対象となる事業主団体等は、次のいずれかに該当する団体等です。",
+  "amountText": "上限500万円",
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000200273.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-c173691ac11e",
+  "name": "働き方改革推進支援助成金（業種別課題対応コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "このコースは、生産性を向上させ、時間外労働の削減、週休２日制の推進、勤務間インターバル制度の導入や医師の働き方改革推進に向けた環境整備に取り組む中小企業事業主の皆さまを支援します。ぜひご活用ください。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000120692_00001.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-6e1afbcee789",
+  "name": "受動喫煙防止対策助成金 職場の受動喫煙防止対策に関する各種支援事業（財政的支援）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "助成金の制度の内容や申請の相談については、 事業場の所在地の労働基準部健康安全課（又は健康課）にお問い合わせ下さい。 都道府県労働局一覧",
+  "amountText": "上限100万円",
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000049868.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-23d5689f9137",
+  "name": "地域雇用開発助成金（地域雇用開発コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "雇用機会が特に不足している地域等（※1、2）の事業主が、事業所の設置・整備を行い、併せてその地域に居住する求職者等を雇い入れる場合、設置整備費用及び対象労働者の増加数に応じて助成されます。（１年毎に最大３回支給）",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/chiiki_koyou.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-a85f2f963d5a",
+  "name": "地域雇用開発助成金（沖縄若年者雇用促進コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "沖縄県内において、事業所の設置・整備に伴い、沖縄県内に居住する３５歳未満の若年求職者を雇い入れる事業主に助成されます。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/okinawa_jakunen.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-56877b70a9c5",
+  "name": "建設事業主等に対する助成金",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "建設事業主等に対する助成金には、 建設事業主を対象とした助成金 と 建設事業主団体・職業訓練法人を対象とした助成金 があります。 建設事業主等が、 建設労働者の雇用環境の改善や建設労働者の技能の向上等を図るための取組み を行った場合に助成を受けることができます。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kensetsu-kouwan/kensetsu-kaizen.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-3ca2d9ebb343",
+  "name": "早期再就職支援等助成金（中途採用拡大コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160737_00001.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-645a389c9e7c",
+  "name": "早期再就職支援等助成金（再就職支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "事業規模の縮小等により離職を余儀なくされる労働者等に対する再就職支援を職業紹介事業者に委託したり、求職活動のための休暇の付与や再就職のための訓練を教育訓練施設等に委託して実施した事業主に、助成金が支給されます。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/newpage_21924.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-65657856e046",
+  "name": "早期再就職支援等助成金（雇入れ支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "再就職援助計画などの対象者を離職後３か月以内に期間の定めのない労働者として雇い入れ、継続して雇用することが確実である事業主に対して助成します。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082805.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-d59f4e353c32",
+  "name": "業務改善助成金",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment",
+   "equipment"
+  ],
+  "summary": "厚生労働省では、業務改善助成金だけでなく、生産性向上（設備・人への投資等）、正規・非正規の格差是正、より高い処遇への労働移動等を通じ、労働市場全体の「賃上げ」を支援しております。 賃金引上げの検討の際に、ご活用ください。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/zigyonushi/shienjigyou/03.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-60d1954daf01",
+  "name": "特定求職者雇用開発助成金（中高年層安定雇用支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "雇入日時点で３５歳から６０歳未満の正規雇用に就くことが困難な方を、ハローワーク等の紹介により正規雇用労働者として雇い入れる事業主に対して助成されます。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/chuukou.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-f5caf98b0092",
+  "name": "特定求職者雇用開発助成金（特定就職困難者コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "高年齢者や障害者等の就職困難者をハローワーク等の紹介により、継続して雇用する労働者（雇用保険の一般被保険者）として雇い入れる事業主に対して助成されます。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/tokutei_konnan.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-a8008f2a0824",
+  "name": "特定求職者雇用開発助成金（生活保護受給者等雇用開発コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "ハローワークまたは地方公共団体において、通算して３ヶ月を超えて支援を受けている生活保護受給者や生活困窮者を、ハローワーク等の紹介により、継続して雇用する労働者（雇用保険の一般被保険者）として雇い入れる事業主に対して助成します。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/tokutei_seikatsu.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-266b3d889dba",
+  "name": "特定求職者雇用開発助成金（発達障害者・難治性疾患患者雇用開発コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "発達障害者や難病患者をハローワーク等の紹介により、継続して雇用する労働者（一般被保険者）として雇い入れる事業主に対して助成されます。 雇入れから約６か月後にハローワーク職員等が職場訪問を行う場合があります。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/hattatsu_nanchi.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-25d044b9eedc",
+  "name": "産業雇用安定助成金（スキルアップ支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082805_00012.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-a35f02b6cf13",
+  "name": "産業雇用安定助成金（令和八年熊本地震災害特例人材確保支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "解雇を予告されている方、退職願を提出した方または事業主による退職勧奨に応じた方（離職の日の翌日に安定した職業に就くことが明らかな方を除く。）",
+  "amountText": "補助率 4/5",
+  "deadline": "2027-09-30",
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/sankosaigai_00005.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-9290f58a4c01",
+  "name": "産業雇用安定助成金（災害特例人材確保支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "",
+  "amountText": "補助率 4/5",
+  "deadline": "2027-12-31",
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/sankosaigai.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-7a28fb47669c",
+  "name": "産業雇用安定助成金（産業連携人材確保等支援コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/sankokinsangyourenkeijinzaikakuhotou_00001.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-e3e10b09f6bd",
+  "name": "通年雇用助成金",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "北海道、東北地方等の積雪または寒冷の度が高い地域の事業主が、冬期間に離職を余儀なくされる季節労働者を通年雇用した場合に助成されます。",
+  "amountText": "上限71万円",
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/tsuunen_koyou.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-5d9c1df3ddc6",
+  "name": "雇用調整助成金",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "受給額は、 ・休業を実施した場合、事業主が支払った休業手当負担額 ・教育訓練を実施した場合、賃金負担額の相当額 に次の助成率を乗じた額です。 また、教育訓練を行った場合は、1人１日あたり以下の加算があります。（ただし受給額の計算に当たっては、1人1日あたり9,110円を上限とする",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/pageL07_20200515.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-dfe32e58d814",
+  "name": "教育訓練給付金",
+  "audience": "individual",
+  "level": "national",
+  "purposes": [
+   "work_study"
+  ],
+  "summary": "教育訓練給付金とは、働く方々の主体的な能力開発やキャリア形成を支援し、雇用の安定と就職の促進を図ることを目的として、厚生労働大臣が指定する教育訓練を修了した際に、教育訓練経費の一部が支給されるものです。",
+  "amountText": "上限40万円、補助率 70％",
+  "deadline": "2027-02-26",
+  "caution": null,
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html",
+  "window": "ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-ccc51fc8e3e1",
+  "name": "雇用継続給付",
+  "audience": "individual",
+  "level": "national",
+  "purposes": [
+   "work_study"
+  ],
+  "summary": "高年齢雇用継続給付は、「高年齢雇用継続基本給付金」と基本手当を受給し、60歳以後再就職した場合に支払われる「高年齢再就職給付金」とに分かれますが、雇用保険の被保険者であった期間が5年以上ある60歳以上65歳未満の一般被保険者が、原則として60歳以降の賃金が60歳時点に比べて、75",
+  "amountText": null,
+  "deadline": null,
+  "caution": null,
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.hellowork.mhlw.go.jp/insurance/insurance_continue.html",
+  "window": "ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ }
+]

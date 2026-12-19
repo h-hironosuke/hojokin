@@ -19,8 +19,9 @@ from crawl_local import JST, SKIP_RX, amount_of, deadline_of, fetch, links, text
 OUT = "data/mhlw.json"
 HOST = "www.mhlw.go.jp"
 INDEX = [
-    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/index.html",
-    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/index.html",
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/index_00057.html",
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/zigyonushi/index_00051.html",
+    "https://www.mhlw.go.jp/seisakunitsuite/joseikin_shoureikin/index.html",
 ]
 INDIVIDUAL = [
     "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html",
@@ -28,11 +29,12 @@ INDIVIDUAL = [
     "https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html",
     "https://www.hellowork.mhlw.go.jp/insurance/insurance_continue.html",
 ]
+HUB_TITLE = re.compile(r"^(事業主の方のための雇用関係助成金|各種助成金・奨励金等の制度|雇用関係助成金)$")
 NAME_RX = re.compile(r"助成金|奨励金|給付金|給付|支援金")
 SKIP = re.compile(SKIP_RX.pattern + r"|パンフレット|申請書|リーフレット|手続|Q&A|事例|動画|お知らせ|改正|変更|ページ$|審査|不正")
 INDIV_RX = re.compile(r"教育訓練給付|求職者支援|職業訓練受講給付|育児休業給付|介護休業給付|高年齢雇用継続|再就職手当|就業促進")
 PURPOSE = [("it", r"IT|DX|デジタル"), ("equipment", r"設備|機械|生産性|業務改善"), ("startup", r"創業|起業")]
-MAX_PAGES = 90
+MAX_PAGES = 120
 
 
 _robots = {}
@@ -61,26 +63,41 @@ def title_of(page):
         m = re.search(rx, page)
         if m:
             t = re.split(r"\s*[|｜]\s*", text_of(m.group(1)))[0]
+            t = re.sub(r"^(雇用・労働|健康・医療|福祉・介護|子ども・子育て)\s+", "", t)
             if t:
                 return t[:80]
     return None
 
 
+NOISE = re.compile(r"JavaScript|について(紹介|掲載)して|｜厚生労働省|\[PDF|［PDF|ページです|Adobe|ホーム >|以下の詳細|電子申請|リーフレット|ご注意|FAQ|特例については|特設ページ|脆弱性|停止|変更になります|^[○●※・「（(]|^(令和|平成)|^20[0-9]{2}年")
+EXPLAIN = re.compile(r"(助成|支給|給付|支援)[^。]*。|事業主[^。]*。")
+
+
 def summary_of(page, title):
     m = re.search(r'(?is)<meta\s+name=["\']description["\']\s+content=["\']([^"\']{20,})', page)
-    if m and "厚生労働省" not in m.group(1)[:8]:
+    if m and not NOISE.search(m.group(1)):
         return text_of(m.group(1))[:140]
-    body = re.sub(r"(?is)<(header|nav|footer|aside)[^>]*>.*?</\1>", " ", page)
+    body = re.sub(r"(?is)<(header|nav|footer|aside|noscript)[^>]*>.*?</\1>", " ", page)
     for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", body):
         t = text_of(p)
-        if len(t) >= 30 and title[:6] not in t[:6]:
+        if len(t) >= 30 and not NOISE.search(t) and EXPLAIN.search(t) and "Copyright" not in t:
             return t[:140]
     return ""
 
 
+def amount_ok(a):
+    """1人1日あたりの額（1万円未満）や桁の崩れた額は、上限額と誤解させるため載せない。"""
+    if not a:
+        return None
+    m = re.search(r"上限([0-9.,]+)(億|万)?円", a)
+    if m and (not m.group(2) or re.search(r"\.[0-9]{2,}", m.group(1))):
+        a = re.sub(r"上限[^、]*(、)?", "", a).strip()
+    return a or None
+
+
 def item(url, page, today, force_individual=False):
     title = title_of(page)
-    if not title or not NAME_RX.search(title) or SKIP.search(title):
+    if not title or not NAME_RX.search(title) or SKIP.search(title) or HUB_TITLE.search(title):
         return None
     body = text_of(re.sub(r"(?is)<(header|nav|footer|aside)[^>]*>.*?</\1>", " ", page))
     individual = force_individual or bool(INDIV_RX.search(title))
@@ -92,7 +109,7 @@ def item(url, page, today, force_individual=False):
         "level": "national",
         "purposes": purposes,
         "summary": summary_of(page, title),
-        "amountText": amount_of(body[:6000]),
+        "amountText": amount_ok(amount_of(body[:6000])),
         "deadline": deadline_of(body, today),
         "caution": None if individual else "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
         "agency": "厚生労働省",

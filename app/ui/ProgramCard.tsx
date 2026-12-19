@@ -32,7 +32,7 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
           <span className="tag area">{areaLabel(p)}</span>
           {ended && <span className="tag closed">受付終了</span>}
           {!p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
-          {p.source === "crawl" && <span className="tag checking">自動収集</span>}
+          {(p.source === "crawl" || p.source === "mhlw") && <span className="tag checking">自動収集</span>}
         </div>
         <h3>{p.name}</h3>
         {!compact && p.summary && <p className="summary">{p.summary}</p>}
@@ -42,7 +42,7 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
             {p.employees && <span>従業員数: {p.employees}</span>}
             {p.startAt && <span>受付開始: {p.startAt.replaceAll("-", "/")}</span>}
             {p.lastDeadline && <span>前回の締切: {p.lastDeadline.replaceAll("-", "/")}</span>}
-            <span>{p.source === "jgrants" ? "出典: Jグランツ" : p.source === "crawl" ? `出典: ${p.agency}公式サイト（自動収集）` : `所管: ${p.agency}`}</span>
+            <span>{p.source === "jgrants" ? "出典: Jグランツ" : (p.source === "crawl" || p.source === "mhlw") ? `出典: ${p.agency}公式サイト（自動収集）` : `所管: ${p.agency}`}</span>
           </p>
         )}
       </div>
@@ -91,7 +91,7 @@ export function ProgramTile({ p, fixed }: { p: Program; fixed?: boolean }) {
           {rate && <em>補助率 {rate}</em>}
         </span>
         <span className="ptile-summary">{p.summary}</span>
-        <span className="ptile-meta">{p.source === "jgrants" ? "出典: Jグランツ" : p.source === "crawl" ? `出典: ${p.agency}公式サイト` : p.agency}</span>
+        <span className="ptile-meta">{p.source === "jgrants" ? "出典: Jグランツ" : (p.source === "crawl" || p.source === "mhlw") ? `出典: ${p.agency}公式サイト` : p.agency}</span>
       </span>
     </Link>
   );
