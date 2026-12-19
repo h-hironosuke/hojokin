@@ -98,8 +98,10 @@ test("解釈", () => {
 
 test("何も分からない入力でも選択肢を返す", () => {
   const a = reply("こんにちは");
-  assert.deepEqual(a.quick, ["個人", "事業者"]);
-  assert.ok(reply("個人", a.state).quick.includes("介護"));
+  assert.ok(a.quick.includes("東京都"), "地域を最初に聞く");
+  const b = reply("東京都", a.state);
+  assert.deepEqual(b.quick, ["個人", "事業者"]);
+  assert.ok(reply("個人", b.state).quick.includes("介護"));
 });
 
 test("不正な状態を受け取っても落ちない", () => {
@@ -107,6 +109,7 @@ test("不正な状態を受け取っても落ちない", () => {
   assert.deepEqual(sanitizeState(bad), { answers: {} });
   assert.ok(reply("介護", bad).cards.length > 0);
   assert.ok(reply("こんにちは", null).quick.length > 0);
+  assert.ok(reply("北区").quick.length > 5);
 });
 
 test("収集データ: 地域で絞れる。市の制度は別の市に出さない", () => {

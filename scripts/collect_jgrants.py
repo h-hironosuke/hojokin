@@ -166,12 +166,38 @@ def main():
                 skipped += 1
             else:
                 found[row["id"]] = row
-    print(f"一覧 {len(found)}件（題名で除外 {skipped}件）。詳細を取得する", file=sys.stderr)
+    # 直近1年に受付を終えた公募も取る。次回の公募に備える人に見せる。
+    since = (now - timedelta(days=365)).isoformat()
+    closed = {}
+    for kw in KEYWORDS:
+        q = urllib.parse.urlencode({"keyword": kw, "sort": "acceptance_end_datetime", "order": "DESC", "acceptance": "0"})
+        for row in get(f"{API}?{q}")["result"]:
+            end = row.get("acceptance_end_datetime") or ""
+            if row["id"] in found or SKIP_TITLE.search(row["title"]) or not (since[:10] <= end[:10] <= today):
+                continue
+            closed[row["id"]] = row
+    print(f"一覧 受付中{len(found)}件（題名で除外 {skipped}件）、直近1年の受付終了{len(closed)}件。詳細を取得する", file=sys.stderr)
+    open_ids = set(found)
+    found.update(closed)
 
-    with ThreadPoolExecutor(4) as ex:
-        details = list(ex.map(lambda i: get(f"{API}/id/{i}")["result"][0], found))
+    with ThreadPoolExecutor(6) as ex:
+        def detail(i):
+            try:
+                return get(f"{API}/id/{i}")["result"][0]
+            except Exception as e:  # 1件の失敗で全体を止めない
+                print(f"skip {i}: {e}", file=sys.stderr)
+                return None
+        details = [d for d in ex.map(detail, found) if d]
     out, seen, far_n, dup_n = [], set(), 0, 0
-    for p in sorted((convert(d, today) for d in details), key=lambda p: (p["deadline"] or "9999", p["id"])):
+    converted = []
+    for d in details:
+        p = convert(d, today)
+        if d["id"] not in open_ids:
+            # 受付終了分は締切を lastDeadline に移す。検索では末尾に出す。
+            p["status"], p["lastDeadline"], p["deadline"] = "ended", p["deadline"], None
+        converted.append(p)
+    # 受付中を先に処理し、同名の受付終了分は重複として落とす
+    for p in sorted(converted, key=lambda p: (p.get("status") == "ended", p["deadline"] or "9999", "-" + (p.get("lastDeadline") or ""), p["id"])):
         if p["deadline"] and p["deadline"] > far:  # 締切が3年以上先の受付は、採択後の手続き用が大半
             far_n += 1
             continue

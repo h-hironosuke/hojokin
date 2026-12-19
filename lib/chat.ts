@@ -64,6 +64,8 @@ const FOLLOWUPS: Followup[] = [
   },
 ];
 
+export const REGION_QUICK = ["東京都", "大阪府", "神奈川県", "愛知県", "埼玉県", "福岡県", "北海道"];
+
 const NEXT = { steps: "申請の順番を知りたい", notify: "締切前に知らせてほしい", quote: "見積もり・紹介を頼みたい", other: "ほかの目的で探す" } as const;
 
 /** 外から届いた状態を、定義済みの値だけに正規化する。 */
@@ -172,9 +174,13 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
       msgs.push("同じ名前の市区町村が複数あります。どちらですか。");
       return { state: s, messages: msgs, cards: [], quick: cityChoices, offers: [], askContact: false };
     }
+    if (!place) {
+      // 地域を最初に聞く。地域で出せる補助金が変わるため。
+      msgs.push("まず、お住まい（事業者の方は事業所）の都道府県か市区町村を教えてください。");
+      return { state: s, messages: msgs, cards: [], quick: REGION_QUICK, offers: [], askContact: false };
+    }
     if (!s.audience) {
-      msgs.push(place ? `${place}ですね。` : "使える補助金・助成金を一緒に探します。");
-      msgs.push("どちらの立場で探しますか。");
+      msgs.push(`${place}ですね。どちらの立場で探しますか。`);
       return { state: s, messages: msgs, cards: [], quick: ["個人", "事業者"], offers: [], askContact: false };
     }
     msgs.push(place ? `${place}ですね。何に使う補助金を探しますか。` : "何に使う補助金を探しますか。近いものを選んでください。");

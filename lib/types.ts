@@ -20,6 +20,8 @@ export type Program = {
   cities?: string[];
   excludeCities?: string[];
   fetchedAt?: string;
+  /** 受付終了分の、前回の締切日 */
+  lastDeadline?: string | null;
   /** 受付開始日（YYYY-MM-DD） */
   startAt?: string | null;
   /** 検索で集めた日。公式ページとの照合は済んでいない。 */

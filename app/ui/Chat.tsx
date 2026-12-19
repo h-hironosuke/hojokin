@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { ChatReply, ChatState } from "@/lib/chat";
+import { REGION_QUICK } from "@/lib/chat";
+import { Avatar } from "./Avatar";
+import { toRegion, type Region } from "./Finder";
 import { Icon } from "./Icon";
 import { LeadForm } from "./LeadForm";
 import { Offers } from "./Offers";
@@ -10,20 +13,15 @@ type Turn = { from: "user"; text: string } | { from: "bot"; reply: Omit<ChatRepl
 
 const MAX_CARDS = 6;
 
-const FIRST: Turn = {
-  from: "bot",
-  reply: {
-    state: {},
-    messages: ["使える補助金・助成金を一緒に探します。状況をそのまま書いてください。地域はローマ字でも通じます。"],
-    cards: [],
-    quick: ["個人", "事業者"],
-    offers: [],
-    askContact: false,
-  },
+type Props = {
+  region: Region | null;
+  setRegion: (r: Region | null) => void;
+  onOpenAll: (s: ChatState) => void;
+  onClose: () => void;
 };
 
-export function Chat({ onOpenAll }: { onOpenAll: (s: ChatState) => void }) {
-  const [turns, setTurns] = useState<Turn[]>([FIRST]);
+export function Chat({ region, setRegion, onOpenAll, onClose }: Props) {
+  const [turns, setTurns] = useState<Turn[]>([]);
   const [state, setState] = useState<ChatState>({});
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -45,10 +43,12 @@ export function Chat({ onOpenAll }: { onOpenAll: (s: ChatState) => void }) {
     setBusy(true);
     setTurns((t) => [...t, { from: "user", text: m }]);
     try {
-      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: m, state }) });
+      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: m, state: { ...state, pref: region?.pref, city: region?.city } }) });
       if (!res.ok) throw new Error();
       const reply = (await res.json()) as Omit<ChatReply, "research">;
       setState(reply.state);
+      // 相談で地域が決まったら、検索側にも反映する
+      if (reply.state.pref && (reply.state.pref !== region?.pref || reply.state.city !== region?.city)) setRegion(toRegion(reply.state.pref, reply.state.city));
       setTurns((t) => [...t, { from: "bot", reply }]);
     } catch {
       setError("送信に失敗しました。もう一度送ってください。");
@@ -57,20 +57,34 @@ export function Chat({ onOpenAll }: { onOpenAll: (s: ChatState) => void }) {
     }
   }
 
-  const last = turns.length - 1;
+  // 最初の一言。地域が決まっていなければ地域から聞く。検索側で選んだ地域はそのまま使う。
+  const intro: Turn = {
+    from: "bot",
+    reply: {
+      state: {},
+      messages: region ? [`${region.label}の補助金・給付金を探します。`, "どちらの立場で探しますか。"] : ["こんにちは。使える補助金・給付金を一緒に探します。", "まず、お住まいの都道府県か市区町村を教えてください。"],
+      cards: [],
+      quick: region ? ["個人", "事業者"] : REGION_QUICK,
+      offers: [],
+      askContact: false,
+    },
+  };
+  const all = [intro, ...turns];
+  const last = all.length - 1;
   return (
     <section className="chat" aria-label="相談して探す">
       <header className="chat-head">
-        <span className="avatar" aria-hidden="true">
-          <Icon name="chat" size={18} />
-        </span>
+        <Avatar size={42} />
         <div>
           <p className="chat-title">補助金の相談窓口</p>
           <p className="chat-sub">状況を書くだけで、使える補助金・給付金を案内します</p>
         </div>
+        <button type="button" className="chat-close" aria-label="相談窓口を閉じる" onClick={onClose}>
+          ×
+        </button>
       </header>
       <div className="chat-log" ref={logRef}>
-        {turns.map((t, i) =>
+        {all.map((t, i) =>
           t.from === "user" ? (
             <p key={i} className="bubble user">
               {t.text}

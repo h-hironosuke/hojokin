@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Program } from "@/lib/types";
 
 const LEVEL = { national: "全国", prefecture: "都道府県", municipality: "市区町村" } as const;
@@ -8,17 +9,26 @@ function daysLeft(deadline: string) {
   return Math.max(0, Math.round((Date.parse(deadline) - Date.parse(today)) / 86400000));
 }
 
-export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
+export function areaLabel(p: Program) {
   const city = p.cities?.length ? p.cities[0].replace(/^.+郡(?=.+[町村]$)/, "") + (p.cities.length > 1 ? "ほか" : "") : "";
-  const area = p.level === "national" ? LEVEL.national : city || (p.prefs?.length === 1 ? p.prefs[0] : p.prefs?.length ? `${p.prefs[0]}ほか` : LEVEL[p.level]);
+  return p.level === "national" ? LEVEL.national : city || (p.prefs?.length === 1 ? p.prefs[0] : p.prefs?.length ? `${p.prefs[0]}ほか` : LEVEL[p.level]);
+}
+
+export function amountParts(p: Program) {
+  const [main, rate] = (p.amountText ?? "条件により変動").replace(/^補助率 /, "、補助率 ").split("、補助率 ").map((x) => x || "条件により変動");
+  return { main, rate };
+}
+
+/** 一覧用の横長カード。押すとサイト内の詳細ページへ進む。 */
+export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
   const left = p.deadline ? daysLeft(p.deadline) : null;
   const ended = p.status === "ended";
-  const [main, rate] = (p.amountText ?? "条件により変動").replace(/^補助率 /, "、補助率 ").split("、補助率 ").map((x) => x || "条件により変動");
+  const { main, rate } = amountParts(p);
   return (
     <article className={`card level-${p.level}${compact ? " compact" : ""}${ended ? " ended" : ""}`}>
       <div className="card-main">
         <div className="card-tags">
-          <span className="tag area">{area}</span>
+          <span className="tag area">{areaLabel(p)}</span>
           {ended && <span className="tag closed">受付終了</span>}
           {!p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
         </div>
@@ -29,8 +39,8 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
           <p className="meta">
             {p.employees && <span>従業員数: {p.employees}</span>}
             {p.startAt && <span>受付開始: {p.startAt.replaceAll("-", "/")}</span>}
-            <span>窓口: {p.window}</span>
-            <span>{p.source === "jgrants" ? `出典: Jグランツ（${p.fetchedAt}取得）` : `所管: ${p.agency}`}</span>
+            {p.lastDeadline && <span>前回の締切: {p.lastDeadline.replaceAll("-", "/")}</span>}
+            <span>{p.source === "jgrants" ? "出典: Jグランツ" : `所管: ${p.agency}`}</span>
           </p>
         )}
       </div>
@@ -46,10 +56,32 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
             <b>あと{left}日</b>
           </p>
         )}
-        <a className="card-link" href={p.officialUrl} target="_blank" rel="noopener noreferrer">
-          {p.source === "jgrants" ? "公募ページを見る" : "公式サイトを見る"}
-        </a>
+        <Link className="card-link" href={`/p/${p.id}`}>
+          詳しく見る
+        </Link>
       </div>
     </article>
+  );
+}
+
+/** 横スクロールの棚に並べる縦長カード。fixed を付けると残り日数を出さない（事前生成のページ用）。 */
+export function ProgramTile({ p, fixed }: { p: Program; fixed?: boolean }) {
+  const left = p.deadline && !fixed ? daysLeft(p.deadline) : null;
+  const ended = p.status === "ended";
+  const { main, rate } = amountParts(p);
+  return (
+    <Link className={`ptile level-${p.level}${ended ? " ended" : ""}`} href={`/p/${p.id}`}>
+      <span className="ptile-top">
+        <span className="ptile-area">{areaLabel(p)}</span>
+        <span className="ptile-amount">{main}</span>
+        {rate && <span className="ptile-rate">補助率 {rate}</span>}
+        {ended ? <span className="ptile-badge closed">受付終了</span> : left !== null ? <span className={`ptile-badge${left <= 14 ? " soon" : ""}`}>あと{left}日</span> : p.deadline ? <span className="ptile-badge">締切 {p.deadline.slice(5).replace("-", "/")}</span> : <span className="ptile-badge">随時</span>}
+      </span>
+      <span className="ptile-body">
+        <span className="ptile-name">{p.name}</span>
+        <span className="ptile-summary">{p.summary}</span>
+        <span className="ptile-meta">{p.source === "jgrants" ? "出典: Jグランツ" : p.agency}</span>
+      </span>
+    </Link>
   );
 }
