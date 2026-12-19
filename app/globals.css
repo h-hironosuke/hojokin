@@ -203,3 +203,17 @@ a { color: var(--blue); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .bubble { white-space: pre-line; }
 .open-all { border: 0; background: none; color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: underline; padding: 10px 2px; min-height: 44px; }
+
+/* 地域の選択 */
+.pref-picker { margin-top: 12px; }
+.area-row, .pref-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pref-row { margin-top: 10px; padding: 10px; background: var(--blue-soft); border-radius: 10px; grid-template-columns: repeat(4, 1fr); }
+.area-row button, .pref-row button { min-height: 48px; padding: 8px 4px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 10px; font-weight: 700; font-size: 15px; }
+.area-row button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pref-row button { border-color: transparent; }
+.area-row button:hover, .pref-row button:hover { border-color: var(--blue); }
+.city-select { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.city-select select { display: block; width: 100%; margin-top: 6px; min-height: 50px; padding: 0 12px; border: 1.5px solid #c9d0da; border-radius: 10px; background: var(--surface); font-size: 16px; color: var(--ink, #111); }
+.tile:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.hint .link { margin-left: 8px; min-height: 44px; }
+@media (max-width: 900px) { .pref-row { grid-template-columns: repeat(3, 1fr); } .area-row { grid-template-columns: repeat(2, 1fr); } }

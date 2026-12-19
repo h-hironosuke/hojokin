@@ -9,6 +9,17 @@ import { Offers } from "./Offers";
 import { ProgramCard } from "./ProgramCard";
 
 const PAGE = 10;
+const SAVED = "hojokin.region";
+
+// 都道府県は地方→県の2回のタップで選ぶ。47個を一度に並べない。
+const AREAS: [string, string[]][] = [
+  ["北海道・東北", ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"]],
+  ["関東", ["東京都", "神奈川県", "埼玉県", "千葉県", "茨城県", "栃木県", "群馬県"]],
+  ["中部", ["愛知県", "静岡県", "新潟県", "長野県", "岐阜県", "石川県", "富山県", "福井県", "山梨県"]],
+  ["近畿", ["大阪府", "兵庫県", "京都府", "奈良県", "滋賀県", "和歌山県", "三重県"]],
+  ["中国・四国", ["広島県", "岡山県", "山口県", "鳥取県", "島根県", "愛媛県", "香川県", "徳島県", "高知県"]],
+  ["九州・沖縄", ["福岡県", "熊本県", "鹿児島県", "長崎県", "大分県", "宮崎県", "佐賀県", "沖縄県"]],
+];
 
 type Region = { pref: string; city?: string; label: string };
 
@@ -19,6 +30,10 @@ export function Finder({ preset }: { preset: Preset }) {
   const [input, setInput] = useState("");
   const [region, setRegion] = useState<Region | null>(null);
   const [purpose, setPurpose] = useState<string | null>(null);
+  const [area, setArea] = useState<string | null>(null);
+  // 地域を決めずに全国の制度だけを見る場合
+  const [skipRegion, setSkipRegion] = useState(false);
+  const toRegion = (pref: string, city?: string): Region => ({ pref, city, label: city ? `${pref} ${city}` : pref });
 
   // URLから状態を復元する（例: /?who=business&pref=東京都&purpose=equipment）。共有と動作確認に使う。
   const [restored, setRestored] = useState(false);
@@ -29,10 +44,22 @@ export function Finder({ preset }: { preset: Preset }) {
     const pref = q.get("pref");
     if (pref && prefNames.includes(pref)) {
       const city = municipalities.find((m) => m.pref === pref && m.name === q.get("city"))?.name;
-      setRegion({ pref, city, label: city ? `${pref} ${city}` : pref });
+      setRegion(toRegion(pref, city));
+    } else {
+      // 前回選んだ地域を復元する。2回目からは選び直さなくてよい。
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(SAVED) ?? "null");
+        if (saved && prefNames.includes(saved.pref)) {
+          const city = municipalities.find((m) => m.pref === saved.pref && m.name === saved.city)?.name;
+          setRegion(toRegion(saved.pref, city));
+        }
+      } catch {}
     }
     const pid = q.get("purpose");
-    if (pid && purposeById(pid)?.audience === who) setPurpose(pid);
+    if (pid && purposeById(pid)?.audience === who) {
+      setPurpose(pid);
+      if (!pref) setSkipRegion(true);
+    }
     setRestored(true);
   }, []);
   useEffect(() => {
@@ -43,6 +70,9 @@ export function Finder({ preset }: { preset: Preset }) {
     set("pref", region?.pref);
     set("city", region?.city);
     set("purpose", purpose);
+    try {
+      if (region) window.localStorage.setItem(SAVED, JSON.stringify({ pref: region.pref, city: region.city }));
+    } catch {}
     const qs = q.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   }, [restored, audience, region, purpose]);
@@ -51,13 +81,16 @@ export function Finder({ preset }: { preset: Preset }) {
   useEffect(() => {
     if (!preset?.purpose) return;
     setAudience(preset.audience ?? "individual");
-    setRegion(preset.pref ? { pref: preset.pref, city: preset.city, label: preset.city ? `${preset.pref} ${preset.city}` : preset.pref } : null);
+    if (preset.pref) setRegion(toRegion(preset.pref, preset.city));
+    else setSkipRegion(true);
     setPurpose(preset.purpose);
     requestAnimationFrame(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, [preset]);
 
   const suggestions = useMemo(() => (region ? [] : suggestRegions(input)), [input, region]);
-  const result = useMemo(() => (purpose ? searchPrograms({ audience, purpose, pref: region?.pref, city: region?.city }) : null), [audience, purpose, region]);
+  const ready = !!region || skipRegion;
+  const cities = useMemo(() => (region ? municipalities.filter((m) => m.pref === region.pref) : []), [region]);
+  const result = useMemo(() => (purpose && ready ? searchPrograms({ audience, purpose, pref: region?.pref, city: region?.city }) : null), [audience, purpose, region, ready]);
   const ctx = { audience, pref: region?.pref, city: region?.city, purpose: purpose ?? undefined };
 
   function switchAudience(a: Audience) {
@@ -94,51 +127,91 @@ export function Finder({ preset }: { preset: Preset }) {
           <h2>
             <span className="step-no">STEP 1</span>
             {audience === "individual" ? "お住まいの地域" : "事業所の地域"}
-            <span className="optional">任意</span>
           </h2>
           {region ? (
-            <p className="chosen">
-              <Icon name="pin" size={20} />
-              <span>{region.label}</span>
-              <button type="button" className="link" onClick={() => { setRegion(null); setInput(""); }}>
-                変更する
-              </button>
-            </p>
-          ) : (
-            <div className="region-box">
-              <Icon name="search" size={20} />
-              <input
-                className="region-input"
-                type="text"
-                placeholder="都道府県・市区町村（例: 奈良県、橿原市、nara）"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                aria-label="都道府県または市区町村"
-                autoComplete="off"
-              />
-              {suggestions.length > 0 && (
-                <ul className="suggest">
-                  {suggestions.map((s) => (
-                    <li key={s.label}>
-                      <button type="button" onClick={() => setRegion(s)}>
-                        {s.label}
-                      </button>
-                    </li>
+            <div className="chosen-box">
+              <p className="chosen">
+                <Icon name="pin" size={20} />
+                <span>{region.label}</span>
+                <button type="button" className="link" onClick={() => { setRegion(null); setInput(""); setArea(null); try { window.localStorage.removeItem(SAVED); } catch {} }}>
+                  変更する
+                </button>
+              </p>
+              <label className="city-select">
+                <span>市区町村{region.city ? "" : "を選ぶと、その市の制度も出ます"}</span>
+                <select value={region.city ?? ""} onChange={(e) => setRegion(toRegion(region.pref, e.target.value || undefined))}>
+                  <option value="">決めない（{region.pref}全体）</option>
+                  {cities.map((m) => (
+                    <option key={m.name} value={m.name}>
+                      {m.name}
+                    </option>
                   ))}
-                </ul>
-              )}
+                </select>
+              </label>
             </div>
+          ) : (
+            <>
+              <div className="pref-picker">
+                <div className="area-row" role="group" aria-label="地方">
+                  {AREAS.map(([name]) => (
+                    <button key={name} type="button" aria-pressed={area === name} onClick={() => setArea(name)}>
+                      {name}
+                    </button>
+                  ))}
+                </div>
+                {area && (
+                  <div className="pref-row" role="group" aria-label="都道府県">
+                    {AREAS.find(([name]) => name === area)![1].map((pref) => (
+                      <button key={pref} type="button" onClick={() => { setRegion(toRegion(pref)); setSkipRegion(false); }}>
+                        {pref}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="region-box">
+                <Icon name="search" size={20} />
+                <input
+                  className="region-input"
+                  type="text"
+                  placeholder="市区町村名で探す"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  aria-label="都道府県または市区町村"
+                  autoComplete="off"
+                />
+                {suggestions.length > 0 && (
+                  <ul className="suggest">
+                    {suggestions.map((s) => (
+                      <li key={s.label}>
+                        <button type="button" onClick={() => { setRegion(s); setSkipRegion(false); }}>
+                          {s.label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </>
           )}
-          {!region && input.trim() && suggestions.length === 0 && <p className="hint">候補がありません。都道府県名から入力してください。</p>}
+          {!region && input.trim() && suggestions.length === 0 && <p className="hint">候補がありません。上のボタンから都道府県を選んでください。</p>}
         </div>
 
         <div className="step">
           <h2>
             <span className="step-no">STEP 2</span>何に使いますか
           </h2>
-          <div className="tiles">
+          {!ready && (
+            <p className="hint">
+              先に地域を選んでください。
+              <button type="button" className="link" onClick={() => setSkipRegion(true)}>
+                地域を決めずに全国の制度だけ見る
+              </button>
+            </p>
+          )}
+          <div className="tiles" aria-disabled={!ready}>
             {purposesFor(audience).map((p) => (
-              <button key={p.id} type="button" className="tile" aria-pressed={purpose === p.id} onClick={() => choosePurpose(p.id)}>
+              <button key={p.id} type="button" className="tile" disabled={!ready} aria-pressed={purpose === p.id} onClick={() => choosePurpose(p.id)}>
                 <Icon name={p.id} />
                 <span>{p.label}</span>
               </button>
