@@ -123,6 +123,9 @@ def convert(d, today):
     title = d["title"].strip()
     body = plain(d.get("detail"))
     end = None
+    start = None
+    if d.get("acceptance_start_datetime"):
+        start = datetime.fromisoformat(d["acceptance_start_datetime"].replace("Z", "+00:00")).astimezone(JST).date().isoformat()
     if d.get("acceptance_end_datetime"):
         end = datetime.fromisoformat(d["acceptance_end_datetime"].replace("Z", "+00:00")).astimezone(JST).date().isoformat()
     area = area_of(d)
@@ -146,6 +149,7 @@ def convert(d, today):
         "cities": area["cities"],
         "excludeCities": area["excludeCities"],
         "deadline": end,
+        "startAt": start,
         "employees": None if "制約なし" in (d.get("target_number_of_employees") or "制約なし") else d.get("target_number_of_employees"),
     }
 

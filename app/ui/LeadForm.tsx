@@ -27,7 +27,7 @@ export function LeadForm({ kind, offerId, ctx, label }: { kind: "notify" | "offe
     }
   }
 
-  if (status === "done") return <p className="lead-done">登録しました。{kind === "notify" ? "制度が見つかった時点でメールを送ります。" : "案内の準備ができ次第、メールを送ります。"}</p>;
+  if (status === "done") return <p className="lead-done">登録しました。{kind === "notify" ? "補助金が見つかった時点でメールを送ります。" : "案内の準備ができ次第、メールを送ります。"}</p>;
   return (
     <form className="lead" onSubmit={submit}>
       <label>

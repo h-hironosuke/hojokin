@@ -36,7 +36,7 @@ const FOLLOWUPS: Followup[] = [
         : a === "自宅で介護"
           ? "自宅の改修は、介護保険の住宅改修費を使えます。着工前の申請が条件です。"
           : a === "まだ決めていない"
-            ? "施設の種類で使える軽減制度が変わります。特養・老健は食費と居住費の軽減があり、有料老人ホームにはありません。"
+            ? "施設の種類で使える軽減のしくみが変わります。特養・老健は食費と居住費の軽減があり、有料老人ホームにはありません。"
             : `${a}は、食費・居住費の軽減（補足給付）の対象施設です。所得と預貯金の要件を市区町村で確認してください。`,
   },
   {
@@ -46,10 +46,10 @@ const FOLLOWUPS: Followup[] = [
     options: ["5人以下", "6〜20人", "21人以上"],
     note: (a) =>
       a === "5人以下"
-        ? "小規模事業者向けの制度（持続化補助金など）の対象になる規模です。"
+        ? "小規模事業者向けの補助金（持続化補助金など）の対象になる規模です。"
         : a === "6〜20人"
           ? "持続化補助金は、製造業などは20人以下、商業・サービス業は5人以下が対象です。業種で判定が分かれます。"
-          : "小規模事業者向けの制度は対象外になる規模です。中小企業向けの設備投資・雇用系の制度が中心になります。",
+          : "小規模事業者向けの補助金は対象外になる規模です。中小企業向けの設備投資・雇用系の補助金が中心になります。",
   },
   {
     id: "timing",
@@ -59,8 +59,8 @@ const FOLLOWUPS: Followup[] = [
     options: ["3か月以内", "半年以内", "1年以内", "未定"],
     note: (a) =>
       a === "未定"
-        ? "多くの制度は、契約・着工・購入の前に申請が必要です。動く前に条件を確認してください。"
-        : `${a}なら、今の時点で申請の順序を確認する必要があります。多くの制度は、契約・着工・購入の前に申請が必要です。`,
+        ? "多くの補助金は、契約・着工・購入の前に申請が必要です。動く前に条件を確認してください。"
+        : `${a}なら、今の時点で申請の順序を確認する必要があります。多くの補助金は、契約・着工・購入の前に申請が必要です。`,
   },
 ];
 
@@ -118,7 +118,7 @@ function detectPurpose(text: string, audience: Audience | undefined, explicit: b
 const nextFollowup = (s: ChatState) =>
   FOLLOWUPS.find((f) => !(s.answers && f.id in s.answers) && (Array.isArray(f.purposes) ? f.purposes.includes(s.purpose!) : f.purposes === s.audience));
 
-/** 営業型の応答を作る。目的が分かった時点から、毎ターン必ず制度カードを返す。 */
+/** 営業型の応答を作る。目的が分かった時点から、毎ターン必ず補助金カードを返す。 */
 export function reply(text: string, prev: unknown = {}): ChatReply {
   const s = sanitizeState(prev);
   const msgs: string[] = [];
@@ -177,7 +177,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
       msgs.push("どちらの立場で探しますか。");
       return { state: s, messages: msgs, cards: [], quick: ["個人", "事業者"], offers: [], askContact: false };
     }
-    msgs.push(place ? `${place}ですね。何に使う制度を探しますか。` : "何に使う制度を探しますか。近いものを選んでください。");
+    msgs.push(place ? `${place}ですね。何に使う補助金を探しますか。` : "何に使う補助金を探しますか。近いものを選んでください。");
     return { state: s, messages: msgs, cards: [], quick: purposesFor(s.audience).map((p) => p.label), offers: [], askContact: false };
   }
 
@@ -192,8 +192,8 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     return out;
   }
   if (!place) {
-    msgs.push(`「${label}」で、全国どこでも使える制度が${res.national.length}件あります。`);
-    msgs.push(s.audience === "business" ? "事業所の都道府県か市区町村を教えてください。地域独自の制度も調べます。" : "お住まいの都道府県か市区町村を教えてください。地域独自の制度も調べます。");
+    msgs.push(`「${label}」で、全国どこでも使える補助金が${res.national.length}件あります。`);
+    msgs.push(s.audience === "business" ? "事業所の都道府県か市区町村を教えてください。地域独自の補助金も調べます。" : "お住まいの都道府県か市区町村を教えてください。地域独自の補助金も調べます。");
     return out;
   }
 
@@ -205,11 +205,11 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     out.askContact = true;
     if (res.local.length === 0) {
       out.research = { audience: s.audience!, pref: s.pref!, city: s.city, purpose: s.purpose };
-      msgs.push(`${place}で「${label}」に使える制度です。まず全国共通の${res.national.length}件を出します。`);
-      msgs.push(`${place}独自の制度は、まだ調査が済んでいません。調査リストに登録しました。連絡先を残すと、見つかった時点で知らせます。`);
+      msgs.push(`${place}で「${label}」に使える補助金です。まず全国共通の${res.national.length}件を出します。`);
+      msgs.push(`${place}独自の補助金は、まだ調査が済んでいません。調査リストに登録しました。連絡先を残すと、見つかった時点で知らせます。`);
     } else {
-      msgs.push(`${place}で「${label}」に使える制度が${res.all.length}件あります。うち${res.local.length}件は地域の制度です。`);
-      msgs.push("連絡先を残すと、締切が近づいた制度を知らせます。");
+      msgs.push(`${place}で「${label}」に使える補助金が${res.all.length}件あります。うち${res.local.length}件は地域の補助金です。`);
+      msgs.push("連絡先を残すと、締切が近づいた補助金を知らせます。");
     }
   }
 
@@ -224,19 +224,19 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   // 5. 絞り込みが済んだ後: 次の行動を選ばせる。同じ文を繰り返さない。
   const top = res.all.filter((p) => p.status !== "ended").slice(0, 3);
   if (/順番|手順|流れ|どうやって|申請/.test(t)) {
-    msgs.push("申請は次の順で進めます。①対象になるか窓口で確認 ②見積もりや必要書類をそろえる ③申請 ④交付決定の後に契約・着工・購入 ⑤完了の報告と受け取り。多くの制度は、決定の前に契約すると対象外になります。");
+    msgs.push("申請は次の順で進めます。①対象になるか窓口で確認 ②見積もりや必要書類をそろえる ③申請 ④交付決定の後に契約・着工・購入 ⑤完了の報告と受け取り。多くの補助金は、決定の前に契約すると対象外になります。");
     msgs.push(top.map((p) => `「${p.name}」の窓口: ${p.window}`).join("\n"));
   } else if (/締切|知らせ|通知|メール|連絡/.test(t)) {
-    msgs.push("下の欄にメールアドレスを入れてください。締切が近づいた制度と、この地域で新しく見つかった制度を知らせます。");
+    msgs.push("下の欄にメールアドレスを入れてください。締切が近づいた補助金と、この地域で新しく見つかった補助金を知らせます。");
     out.askContact = true;
   } else if (/見積|紹介|業者|費用|相場/.test(t)) {
-    msgs.push(out.offers.length ? "下の「費用を確認する」から希望を選んでください。制度の多くは、申請の時点で見積書が必要です。" : "この目的は、紹介できる提携先がまだありません。窓口への相談を先に進めてください。");
+    msgs.push(out.offers.length ? "下の「費用を確認する」から希望を選んでください。補助金の多くは、申請の時点で見積書が必要です。" : "この目的は、紹介できる提携先がまだありません。窓口への相談を先に進めてください。");
   } else if (/金額|いくら|もらえる|上限/.test(t)) {
     msgs.push(top.map((p) => `「${p.name}」: ${p.amountText ?? "金額は条件で変わります"}`).join("\n"));
     msgs.push("実際の金額は、所得・工事内容・事業規模で変わります。窓口で条件を確認してください。");
   } else if (!first && !answered) {
     const known = [`地域: ${place}`, `目的: ${label}`, ...Object.values(s.answers ?? {})].join(" / ");
-    msgs.push(`いま分かっていること: ${known}。該当する制度は${res.all.length}件です。次にやることを選んでください。`);
+    msgs.push(`いま分かっていること: ${known}。該当する補助金は${res.all.length}件です。次にやることを選んでください。`);
   } else {
     msgs.push("ここまでの条件で絞り込みました。次にやることを選んでください。");
   }

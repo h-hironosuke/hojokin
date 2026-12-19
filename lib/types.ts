@@ -20,6 +20,8 @@ export type Program = {
   cities?: string[];
   excludeCities?: string[];
   fetchedAt?: string;
+  /** 受付開始日（YYYY-MM-DD） */
+  startAt?: string | null;
   /** 検索で集めた日。公式ページとの照合は済んでいない。 */
   collectedAt?: string;
   deadline?: string | null;

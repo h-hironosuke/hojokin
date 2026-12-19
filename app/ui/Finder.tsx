@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { offersFor, purposeById, purposesFor, searchPrograms } from "@/lib/catalog";
+import { offersFor, programs, purposeById, purposesFor, searchPrograms } from "@/lib/catalog";
 import { municipalities, prefNames, suggestRegions } from "@/lib/region";
 import type { Audience } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -31,6 +31,7 @@ export function Finder({ preset }: { preset: Preset }) {
   const [region, setRegion] = useState<Region | null>(null);
   const [purpose, setPurpose] = useState<string | null>(null);
   const [area, setArea] = useState<string | null>(null);
+  const [focused, setFocused] = useState(false);
   // 地域を決めずに全国の制度だけを見る場合
   const [skipRegion, setSkipRegion] = useState(false);
   const toRegion = (pref: string, city?: string): Region => ({ pref, city, label: city ? `${pref} ${city}` : pref });
@@ -91,6 +92,22 @@ export function Finder({ preset }: { preset: Preset }) {
   const ready = !!region || skipRegion;
   const cities = useMemo(() => (region ? municipalities.filter((m) => m.pref === region.pref) : []), [region]);
   const result = useMemo(() => (purpose && ready ? searchPrograms({ audience, purpose, pref: region?.pref, city: region?.city }) : null), [audience, purpose, region, ready]);
+  // トップに出す一覧。目的を選ぶ前でも中身が見えるようにする。
+  const feed = useMemo(() => {
+    const now = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const pool = programs.filter(
+      (p) =>
+        p.audience === audience &&
+        p.status !== "ended" &&
+        !(p.deadline && p.deadline < now) &&
+        (p.level === "national" || !region || (p.prefs?.includes(region.pref) && (!region.city || !p.cities?.length || p.cities.some((c) => c.startsWith(region.city!) || region.city!.startsWith(c))))),
+    );
+    const added = (p: (typeof pool)[number]) => p.startAt ?? p.collectedAt ?? "";
+    return {
+      latest: pool.filter((p) => added(p) && added(p) <= now).sort((a, b) => added(b).localeCompare(added(a))).slice(0, 6),
+      closing: pool.filter((p) => p.deadline).sort((a, b) => a.deadline!.localeCompare(b.deadline!)).slice(0, 4),
+    };
+  }, [audience, region]);
   const ctx = { audience, pref: region?.pref, city: region?.city, purpose: purpose ?? undefined };
 
   function switchAudience(a: Audience) {
@@ -138,7 +155,7 @@ export function Finder({ preset }: { preset: Preset }) {
                 </button>
               </p>
               <label className="city-select">
-                <span>市区町村{region.city ? "" : "を選ぶと、その市の制度も出ます"}</span>
+                <span>市区町村{region.city ? "" : "を選ぶと、その市の補助金も出ます"}</span>
                 <select value={region.city ?? ""} onChange={(e) => setRegion(toRegion(region.pref, e.target.value || undefined))}>
                   <option value="">決めない（{region.pref}全体）</option>
                   {cities.map((m) => (
@@ -174,14 +191,16 @@ export function Finder({ preset }: { preset: Preset }) {
                 <input
                   className="region-input"
                   type="text"
-                  placeholder="市区町村名で探す"
+                  placeholder="市区町村名で探す（例: 新宿区、世田谷区、tokyo）"
+                  onFocus={() => setFocused(true)}
+                  onBlur={() => setFocused(false)}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   aria-label="都道府県または市区町村"
                   autoComplete="off"
                 />
-                {suggestions.length > 0 && (
-                  <ul className="suggest">
+                {focused && suggestions.length > 0 && (
+                  <ul className="suggest" onMouseDown={(e) => e.preventDefault()}>
                     {suggestions.map((s) => (
                       <li key={s.label}>
                         <button type="button" onClick={() => { setRegion(s); setSkipRegion(false); }}>
@@ -205,7 +224,7 @@ export function Finder({ preset }: { preset: Preset }) {
             <p className="hint">
               先に地域を選んでください。
               <button type="button" className="link" onClick={() => setSkipRegion(true)}>
-                地域を決めずに全国の制度だけ見る
+                地域を決めずに全国共通の補助金だけ見る
               </button>
             </p>
           )}
@@ -220,17 +239,46 @@ export function Finder({ preset }: { preset: Preset }) {
         </div>
       </div>
 
+      {!(result && purpose) && (feed.latest.length > 0 || feed.closing.length > 0) && (
+        <div className="results feed">
+          {feed.closing.length > 0 && (
+            <>
+              <h2 className="feed-title">
+                <span className="results-where">{region ? region.label : "全国"}</span>締切が近い補助金
+              </h2>
+              <div className="cards">
+                {feed.closing.map((p) => (
+                  <ProgramCard key={p.id} p={p} />
+                ))}
+              </div>
+            </>
+          )}
+          {feed.latest.length > 0 && (
+            <>
+              <h2 className="feed-title">
+                <span className="results-where">{region ? region.label : "全国"}</span>新着の補助金
+              </h2>
+              <div className="cards">
+                {feed.latest.map((p) => (
+                  <ProgramCard key={p.id} p={p} />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
       {result && purpose && (
         <div className="results" id="results" aria-live="polite">
           <div className="results-head">
             <h2>
               <span className="results-where">{region ? region.label : "全国"}</span>
-              「{purposeById(purpose)!.label}」に使える制度
+              「{purposeById(purpose)!.label}」に使える補助金・給付金
               <strong>{result.all.length}</strong>件
             </h2>
             {result.local.length > 0 && (
               <div className="chips" role="group" aria-label="絞り込み">
-                {([["all", `すべて ${result.all.length}`], ["local", `地域の制度 ${result.local.length}`], ["national", `全国の制度 ${result.national.length}`]] as const).map(([k, label]) => (
+                {([["all", `すべて ${result.all.length}`], ["local", `地域限定 ${result.local.length}`], ["national", `全国共通 ${result.national.length}`]] as const).map(([k, label]) => (
                   <button key={k} type="button" aria-pressed={scope === k} onClick={() => { setScope(k); setShown(PAGE); }}>
                     {label}
                   </button>
@@ -241,8 +289,8 @@ export function Finder({ preset }: { preset: Preset }) {
           {region && result.local.length === 0 && (
             <div className="notice">
               <p>
-                <b>{region.label}独自の制度は調査中です。</b>
-                下は全国どこでも使える制度です。連絡先を残すと、地域の制度が見つかった時点で知らせます。
+                <b>{region.label}だけで使える補助金は調査中です。</b>
+                下は全国どこでも使える補助金・給付金です。連絡先を残すと、地域限定の補助金が見つかった時点で知らせます。
               </p>
               <LeadForm kind="notify" ctx={ctx} label="通知を受け取るメールアドレス" />
             </div>

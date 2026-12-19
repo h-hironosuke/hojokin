@@ -66,7 +66,7 @@ export function Chat({ onOpenAll }: { onOpenAll: (s: ChatState) => void }) {
         </span>
         <div>
           <p className="chat-title">補助金の相談窓口</p>
-          <p className="chat-sub">状況を書くだけで、使える制度を案内します</p>
+          <p className="chat-sub">状況を書くだけで、使える補助金・給付金を案内します</p>
         </div>
       </header>
       <div className="chat-log" ref={logRef}>
@@ -119,7 +119,7 @@ export function Chat({ onOpenAll }: { onOpenAll: (s: ChatState) => void }) {
           send(text);
         }}
       >
-        <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="例: 奈良県で親が老人ホームに入る" aria-label="メッセージ" maxLength={500} />
+        <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="例: 東京都で親が老人ホームに入る" aria-label="メッセージ" maxLength={500} />
         <button type="submit" disabled={busy || !text.trim()} aria-label="送信">
           <Icon name="send" size={20} />
         </button>

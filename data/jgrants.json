@@ -36,6 +36,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-06-21",
+  "startAt": "2026-03-23",
   "employees": null
  },
  {
@@ -61,6 +62,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-06-30",
+  "startAt": "2026-06-15",
   "employees": "300名以下"
  },
  {
@@ -86,6 +88,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-06-30",
+  "startAt": "2026-06-15",
   "employees": "100名以下"
  },
  {
@@ -109,6 +112,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-21",
+  "startAt": "2026-11-30",
   "employees": "300名以下"
  },
  {
@@ -132,6 +136,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-22",
+  "startAt": "2026-11-20",
   "employees": null
  },
  {
@@ -156,6 +161,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-23",
+  "startAt": "2026-10-05",
   "employees": null
  },
  {
@@ -180,6 +186,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-23",
+  "startAt": "2026-10-27",
   "employees": null
  },
  {
@@ -203,6 +210,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-24",
+  "startAt": "2026-06-04",
   "employees": null
  },
  {
@@ -228,6 +236,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-04-17",
   "employees": null
  },
  {
@@ -254,6 +263,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-04-17",
   "employees": null
  },
  {
@@ -279,6 +289,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -305,6 +316,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -331,6 +343,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -358,6 +371,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-06-01",
   "employees": null
  },
  {
@@ -385,6 +399,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-06-01",
   "employees": null
  },
  {
@@ -413,6 +428,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-06-01",
   "employees": "300名以下"
  },
  {
@@ -436,6 +452,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-08-01",
   "employees": null
  },
  {
@@ -462,6 +479,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -487,6 +505,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-25",
+  "startAt": "2026-11-24",
   "employees": null
  },
  {
@@ -512,6 +531,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2023-04-03",
   "employees": null
  },
  {
@@ -535,6 +555,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -559,6 +580,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2025-10-27",
   "employees": null
  },
  {
@@ -586,6 +608,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -613,6 +636,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -638,6 +662,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-06-17",
   "employees": null
  },
  {
@@ -663,6 +688,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-06-17",
   "employees": null
  },
  {
@@ -691,6 +717,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-07-01",
   "employees": "300名以下"
  },
  {
@@ -718,6 +745,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-06-24",
   "employees": "20名以下"
  },
  {
@@ -741,6 +769,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-11-16",
   "employees": null
  },
  {
@@ -768,6 +797,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-28",
+  "startAt": "2026-10-01",
   "employees": null
  },
  {
@@ -795,6 +825,7 @@
   ],
   "excludeCities": [],
   "deadline": "2026-12-29",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -820,6 +851,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-31",
+  "startAt": "2025-11-04",
   "employees": null
  },
  {
@@ -844,6 +876,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-31",
+  "startAt": "2026-04-07",
   "employees": null
  },
  {
@@ -868,6 +901,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-31",
+  "startAt": "2026-07-01",
   "employees": null
  },
  {
@@ -893,6 +927,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2026-12-31",
+  "startAt": "2026-10-14",
   "employees": null
  },
  {
@@ -918,6 +953,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-01",
+  "startAt": "2026-12-09",
   "employees": null
  },
  {
@@ -941,6 +977,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-07",
+  "startAt": "2026-12-08",
   "employees": null
  },
  {
@@ -966,6 +1003,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-07",
+  "startAt": "2026-12-14",
   "employees": "300名以下"
  },
  {
@@ -991,6 +1029,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-14",
+  "startAt": "2026-04-09",
   "employees": "300名以下"
  },
  {
@@ -1016,6 +1055,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-14",
+  "startAt": "2026-04-09",
   "employees": "300名以下"
  },
  {
@@ -1040,6 +1080,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-15",
+  "startAt": "2026-04-24",
   "employees": null
  },
  {
@@ -1063,6 +1104,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-20",
+  "startAt": "2026-10-07",
   "employees": null
  },
  {
@@ -1087,6 +1129,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-22",
+  "startAt": "2026-12-14",
   "employees": null
  },
  {
@@ -1111,6 +1154,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-22",
+  "startAt": "2026-12-14",
   "employees": null
  },
  {
@@ -1134,6 +1178,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-28",
+  "startAt": "2026-05-15",
   "employees": "300名以下"
  },
  {
@@ -1160,6 +1205,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-05-14",
   "employees": "900名以下"
  },
  {
@@ -1185,6 +1231,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-04-10",
   "employees": null
  },
  {
@@ -1212,6 +1259,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-10-16",
   "employees": null
  },
  {
@@ -1239,6 +1287,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -1263,6 +1312,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-03-19",
   "employees": null
  },
  {
@@ -1286,6 +1336,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-04-08",
   "employees": null
  },
  {
@@ -1309,6 +1360,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-06-08",
   "employees": null
  },
  {
@@ -1334,6 +1386,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-07-01",
   "employees": null
  },
  {
@@ -1357,6 +1410,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-07-17",
   "employees": null
  },
  {
@@ -1383,6 +1437,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-09-28",
   "employees": null
  },
  {
@@ -1407,6 +1462,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-12-11",
   "employees": null
  },
  {
@@ -1432,6 +1488,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-29",
+  "startAt": "2026-12-01",
   "employees": "300名以下"
  },
  {
@@ -1457,6 +1514,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-30",
+  "startAt": "2026-04-08",
   "employees": null
  },
  {
@@ -1484,6 +1542,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-01-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -1509,6 +1568,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-31",
+  "startAt": "2026-08-06",
   "employees": null
  },
  {
@@ -1533,6 +1593,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-01-31",
+  "startAt": "2026-10-01",
   "employees": "300名以下"
  },
  {
@@ -1561,6 +1622,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-01",
+  "startAt": "2026-01-01",
   "employees": null
  },
  {
@@ -1589,6 +1651,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-01",
+  "startAt": "2026-04-27",
   "employees": null
  },
  {
@@ -1616,6 +1679,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-01",
+  "startAt": "2026-11-25",
   "employees": "300名以下"
  },
  {
@@ -1641,6 +1705,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-05",
+  "startAt": "2026-04-08",
   "employees": null
  },
  {
@@ -1667,6 +1732,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-05",
+  "startAt": "2026-05-29",
   "employees": null
  },
  {
@@ -1690,6 +1756,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-08",
+  "startAt": "2026-12-11",
   "employees": null
  },
  {
@@ -1714,6 +1781,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-15",
+  "startAt": "2026-12-15",
   "employees": null
  },
  {
@@ -1738,6 +1806,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-15",
+  "startAt": "2026-12-15",
   "employees": null
  },
  {
@@ -1762,6 +1831,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-15",
+  "startAt": "2026-12-15",
   "employees": null
  },
  {
@@ -1786,6 +1856,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-15",
+  "startAt": "2026-12-15",
   "employees": null
  },
  {
@@ -1810,6 +1881,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-15",
+  "startAt": "2026-12-15",
   "employees": null
  },
  {
@@ -1836,6 +1908,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-15",
+  "startAt": "2026-10-16",
   "employees": "300名以下"
  },
  {
@@ -1860,6 +1933,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-15",
+  "startAt": "2026-12-15",
   "employees": null
  },
  {
@@ -1886,6 +1960,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-19",
+  "startAt": "2026-07-30",
   "employees": null
  },
  {
@@ -1911,6 +1986,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -1936,6 +2012,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-04-15",
   "employees": null
  },
  {
@@ -1964,6 +2041,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-06-04",
   "employees": null
  },
  {
@@ -1987,6 +2065,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-04-08",
   "employees": null
  },
  {
@@ -2013,6 +2092,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-04-28",
   "employees": null
  },
  {
@@ -2039,6 +2119,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-04-28",
   "employees": null
  },
  {
@@ -2064,6 +2145,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-05-29",
   "employees": null
  },
  {
@@ -2089,6 +2171,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-06-15",
   "employees": "300名以下"
  },
  {
@@ -2116,6 +2199,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-04-15",
   "employees": null
  },
  {
@@ -2139,6 +2223,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-10-07",
   "employees": "300名以下"
  },
  {
@@ -2167,6 +2252,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -2194,6 +2280,7 @@
    "八王子市"
   ],
   "deadline": "2027-02-26",
+  "startAt": "2026-11-30",
   "employees": null
  },
  {
@@ -2220,6 +2307,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-06-25",
   "employees": "300名以下"
  },
  {
@@ -2245,6 +2333,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-26",
+  "startAt": "2026-12-17",
   "employees": null
  },
  {
@@ -2273,6 +2362,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-28",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -2301,6 +2391,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-02-28",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -2326,6 +2417,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-02-28",
+  "startAt": "2026-07-29",
   "employees": null
  },
  {
@@ -2351,6 +2443,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-01",
+  "startAt": "2026-03-01",
   "employees": null
  },
  {
@@ -2376,6 +2469,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-01",
+  "startAt": "2026-04-30",
   "employees": null
  },
  {
@@ -2404,6 +2498,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-01",
+  "startAt": "2026-05-11",
   "employees": null
  },
  {
@@ -2432,6 +2527,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-01",
+  "startAt": "2026-01-01",
   "employees": null
  },
  {
@@ -2457,6 +2553,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-01",
+  "startAt": "2026-04-30",
   "employees": null
  },
  {
@@ -2485,6 +2582,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-12",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -2512,6 +2610,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-17",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -2540,6 +2639,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-19",
+  "startAt": "2026-01-01",
   "employees": null
  },
  {
@@ -2568,6 +2668,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-19",
+  "startAt": "2026-01-01",
   "employees": null
  },
  {
@@ -2592,6 +2693,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-19",
+  "startAt": "2026-07-01",
   "employees": null
  },
  {
@@ -2617,6 +2719,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-19",
+  "startAt": "2026-10-28",
   "employees": null
  },
  {
@@ -2640,6 +2743,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2020-04-01",
   "employees": null
  },
  {
@@ -2665,6 +2769,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2024-09-27",
   "employees": null
  },
  {
@@ -2688,6 +2793,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2025-04-01",
   "employees": null
  },
  {
@@ -2713,6 +2819,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2025-10-29",
   "employees": null
  },
  {
@@ -2736,6 +2843,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-01-30",
   "employees": null
  },
  {
@@ -2759,6 +2867,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-01-30",
   "employees": null
  },
  {
@@ -2782,6 +2891,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-01-30",
   "employees": null
  },
  {
@@ -2808,6 +2918,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-17",
   "employees": null
  },
  {
@@ -2835,6 +2946,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -2867,6 +2979,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -2895,6 +3008,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-03-30",
   "employees": "300名以下"
  },
  {
@@ -2922,6 +3036,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -2950,6 +3065,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -2977,6 +3093,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3005,6 +3122,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3032,6 +3150,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3059,6 +3178,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3084,6 +3204,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3111,6 +3232,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3134,6 +3256,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-15",
   "employees": null
  },
  {
@@ -3157,6 +3280,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-03-25",
   "employees": null
  },
  {
@@ -3183,6 +3307,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3210,6 +3335,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3237,6 +3363,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2025-04-01",
   "employees": "300名以下"
  },
  {
@@ -3260,6 +3387,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-03-27",
   "employees": null
  },
  {
@@ -3283,6 +3411,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-05-01",
   "employees": null
  },
  {
@@ -3309,6 +3438,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-27",
   "employees": "300名以下"
  },
  {
@@ -3336,6 +3466,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3363,6 +3494,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3390,6 +3522,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3418,6 +3551,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3446,6 +3580,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3474,6 +3609,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3502,6 +3638,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3528,6 +3665,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-05-18",
   "employees": null
  },
  {
@@ -3555,6 +3693,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3583,6 +3722,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3608,6 +3748,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-05-29",
   "employees": "300名以下"
  },
  {
@@ -3635,6 +3776,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3662,6 +3804,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3689,6 +3832,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3712,6 +3856,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-05-19",
   "employees": null
  },
  {
@@ -3739,6 +3884,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3767,6 +3913,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3793,6 +3940,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-07-01",
   "employees": "300名以下"
  },
  {
@@ -3819,6 +3967,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-06-10",
   "employees": null
  },
  {
@@ -3846,6 +3995,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3873,6 +4023,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3900,6 +4051,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3928,6 +4080,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -3955,6 +4108,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -3982,6 +4136,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -4007,6 +4162,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-07-15",
   "employees": null
  },
  {
@@ -4035,6 +4191,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": "300名以下"
  },
  {
@@ -4063,6 +4220,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-08-17",
   "employees": "900名以下"
  },
  {
@@ -4091,6 +4249,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-08-27",
   "employees": null
  },
  {
@@ -4116,6 +4275,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-09-15",
   "employees": null
  },
  {
@@ -4139,6 +4299,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-10-01",
   "employees": null
  },
  {
@@ -4164,6 +4325,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-10-28",
   "employees": "300名以下"
  },
  {
@@ -4192,6 +4354,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -4219,6 +4382,7 @@
   ],
   "excludeCities": [],
   "deadline": "2027-03-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -4244,6 +4408,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-04-30",
+  "startAt": "2026-05-18",
   "employees": null
  },
  {
@@ -4269,6 +4434,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-05-31",
+  "startAt": "2026-04-01",
   "employees": null
  },
  {
@@ -4294,6 +4460,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-05-31",
+  "startAt": "2026-07-10",
   "employees": null
  },
  {
@@ -4320,6 +4487,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-05-31",
+  "startAt": "2026-10-08",
   "employees": null
  },
  {
@@ -4345,6 +4513,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-06-01",
+  "startAt": "2026-07-06",
   "employees": null
  },
  {
@@ -4370,6 +4539,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-06-01",
+  "startAt": "2026-07-06",
   "employees": null
  },
  {
@@ -4396,6 +4566,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2027-07-31",
+  "startAt": "2026-10-09",
   "employees": null
  },
  {
@@ -4421,6 +4592,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2028-01-01",
+  "startAt": "2024-06-10",
   "employees": "300名以下"
  },
  {
@@ -4446,6 +4618,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2028-03-31",
+  "startAt": "2025-06-01",
   "employees": null
  },
  {
@@ -4471,6 +4644,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2028-03-31",
+  "startAt": "2026-03-27",
   "employees": null
  },
  {
@@ -4496,6 +4670,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2028-09-01",
+  "startAt": "2024-09-13",
   "employees": "300名以下"
  },
  {
@@ -4521,6 +4696,7 @@
   "cities": [],
   "excludeCities": [],
   "deadline": "2029-03-31",
+  "startAt": "2023-01-20",
   "employees": "300名以下"
  },
  {
@@ -4548,6 +4724,7 @@
   ],
   "excludeCities": [],
   "deadline": "2029-03-31",
+  "startAt": "2026-04-01",
   "employees": "100名以下"
  },
  {
@@ -4576,6 +4753,7 @@
   ],
   "excludeCities": [],
   "deadline": "2029-03-31",
+  "startAt": "2025-04-01",
   "employees": null
  }
 ]

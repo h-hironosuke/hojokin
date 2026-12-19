@@ -28,6 +28,7 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
         {!compact && (
           <p className="meta">
             {p.employees && <span>従業員数: {p.employees}</span>}
+            {p.startAt && <span>受付開始: {p.startAt.replaceAll("-", "/")}</span>}
             <span>窓口: {p.window}</span>
             <span>{p.source === "jgrants" ? `出典: Jグランツ（${p.fetchedAt}取得）` : `所管: ${p.agency}`}</span>
           </p>

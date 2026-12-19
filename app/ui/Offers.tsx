@@ -10,7 +10,7 @@ export function Offers({ offers, ctx }: { offers: Offer[]; ctx: LeadContext }) {
   return (
     <div className="offers">
       <p className="offers-title">
-        制度を使う前に、費用を確認する <span className="tag pr">PR</span>
+        補助金を使う前に、費用を確認する <span className="tag pr">PR</span>
       </p>
       {offers.map((o) => (
         <div key={o.id} className="offer-item">

@@ -17,6 +17,9 @@ export default function App() {
     setPreset({ ...state, n: Date.now() });
     setTab("finder");
   }
+  // 収集データの最終取得日。実際に更新した日だけを表示する。
+  const last = programs.reduce((m, p) => (p.fetchedAt && p.fetchedAt > m ? p.fetchedAt : m), "");
+  const updated = last ? `${Number(last.slice(5, 7))}/${Number(last.slice(8, 10))}` : "随時";
   return (
     <>
       <header className={`hero show-${tab}`}>
@@ -32,13 +35,13 @@ export default function App() {
           <p className="hero-lead">地域と目的を選ぶだけ。国・都道府県・市区町村の補助金、助成金、給付金をまとめて確認できます。</p>
           <ul className="stats">
             <li>
-              <strong>{programs.length}</strong>件の制度
+              <strong>{programs.length}</strong>件の補助金・給付金
             </li>
             <li>
-              <strong>{municipalities.length.toLocaleString()}</strong>市区町村に対応
+              <strong>47</strong>都道府県に対応
             </li>
             <li>
-              <strong>毎日</strong>更新
+              <strong>{updated}</strong>更新
             </li>
           </ul>
         </div>
@@ -49,7 +52,7 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <p>掲載内容は公式情報との照合を進めています。申請の前に、必ず所管の窓口で最新の条件を確認してください。</p>
-        <p>「PR」と表示した案内は、提携先への紹介を含みます。制度の並び順は広告の有無で変えていません。</p>
+        <p>「PR」と表示した案内は、提携先への紹介を含みます。補助金の並び順は広告の有無で変えていません。</p>
         <p>事業者向け補助金の一部は、Jグランツ（デジタル庁）の公開情報を出典としています。</p>
       </footer>
       <nav className="bottom-nav" role="tablist" aria-label="探し方">
