@@ -1,10 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Chat } from "./Chat";
 import { Finder } from "./Finder";
 
 export default function App() {
   const [tab, setTab] = useState<"finder" | "chat">("finder");
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("tab") === "chat") setTab("chat");
+  }, []);
   return (
     <>
       <header className="site-header">

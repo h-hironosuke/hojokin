@@ -1,7 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { offersFor, purposeById, purposesFor, searchPrograms } from "@/lib/catalog";
-import { suggestRegions } from "@/lib/region";
+import { municipalities, prefNames, suggestRegions } from "@/lib/region";
 import type { Audience } from "@/lib/types";
 import { LeadForm } from "./LeadForm";
 import { Offers } from "./Offers";
@@ -14,6 +14,33 @@ export function Finder() {
   const [input, setInput] = useState("");
   const [region, setRegion] = useState<Region | null>(null);
   const [purpose, setPurpose] = useState<string | null>(null);
+
+  // URLから状態を復元する（例: /?who=business&pref=東京都&purpose=equipment）。共有と動作確認に使う。
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const who: Audience = q.get("who") === "business" ? "business" : "individual";
+    setAudience(who);
+    const pref = q.get("pref");
+    if (pref && prefNames.includes(pref)) {
+      const city = municipalities.find((m) => m.pref === pref && m.name === q.get("city"))?.name;
+      setRegion({ pref, city, label: city ? `${pref} ${city}` : pref });
+    }
+    const pid = q.get("purpose");
+    if (pid && purposeById(pid)?.audience === who) setPurpose(pid);
+    setRestored(true);
+  }, []);
+  useEffect(() => {
+    if (!restored) return;
+    const q = new URLSearchParams(window.location.search);
+    const set = (k: string, v?: string | null) => (v ? q.set(k, v) : q.delete(k));
+    set("who", audience === "business" ? "business" : null);
+    set("pref", region?.pref);
+    set("city", region?.city);
+    set("purpose", purpose);
+    const qs = q.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [restored, audience, region, purpose]);
 
   const suggestions = useMemo(() => (region ? [] : suggestRegions(input)), [input, region]);
   const result = useMemo(() => (purpose ? searchPrograms({ audience, purpose, pref: region?.pref, city: region?.city }) : null), [audience, purpose, region]);

@@ -1,122 +1,155 @@
 # 確認事項チェックリスト（オーナー作業）
 
-作成日: 2026-12-19 / 公開URL: https://hojokin-mu.vercel.app
+更新日: 2026-12-19 / 優先度: A = 放置すると事故になる / B = 収益化の前に必要 / C = 改善
 
-優先度: A = 放置すると事故になる / B = 収益化の前に必要 / C = 改善
+URLの凡例: 「確認済」= 検索結果で存在を確認したURL。「未確認」= この環境から開けず、URLの形だけ分かっているもの。
 
-## 1. 公開サイトの動作（A・所要15分）
+## 1. 公開サイトの動作（A・15分）
 
-スマホ実機とPCの両方で行う。
+スマホ実機とPCの両方で開く。
 
-- [ ] トップが3秒以内に表示される
-- [ ] 「個人」で `narakenn` と入力し、候補に「奈良県」が出る
-- [ ] 「橿原市」と入力し、候補に「奈良県 橿原市」が出る
-- [ ] 「介護」を選び、制度が4件出る
-- [ ] 黄色の枠「奈良県独自の制度は調査中」と、メール登録欄が出る
-- [ ] 「事業者」に切り替え、`toukyou` →「設備投資」で50件前後が出る
-- [ ] 各カードの「公募ページ」「公式サイト」のリンクが開く（5件以上を抜き取り）
-- [ ] 締切が過ぎた制度が出ていない
-- [ ] 「相談して探す」で「老人ホームへの転居で使える給付金はありますか」→ `narakenn` →「有料老人ホーム」の順に送り、毎回カードが出る
-- [ ] 「相談して探す」で「大阪で飲食店を開業する」と送り、事業者・創業として扱われる
-- [ ] 意味のない文（例: 「あああ」）を送り、選択肢が返る
-- [ ] スマホで横スクロールが出ない。ボタンが指で押せる大きさである
+| # | 開くURL | 合格条件 |
+|---|---|---|
+| 1 | https://hojokin-mu.vercel.app/ | 3秒以内に表示。横スクロールなし |
+| 2 | https://hojokin-mu.vercel.app/ | 地域欄に `narakenn` と入力し、候補に「奈良県」が出る |
+| 3 | https://hojokin-mu.vercel.app/ | 地域欄に「橿原市」と入力し、候補に「奈良県 橿原市」が出る |
+| 4 | https://hojokin-mu.vercel.app/?pref=%E5%A5%88%E8%89%AF%E7%9C%8C&purpose=care | 「奈良県で介護に使える制度 4件」。黄色の枠とメール登録欄が出る |
+| 5 | https://hojokin-mu.vercel.app/?pref=%E5%A5%88%E8%89%AF%E7%9C%8C&city=%E6%A9%BF%E5%8E%9F%E5%B8%82&purpose=care | 見出しが「奈良県 橿原市で…」になる |
+| 6 | https://hojokin-mu.vercel.app/?who=business&pref=%E6%9D%B1%E4%BA%AC%E9%83%BD&purpose=equipment | 50件前後。締切を過ぎた制度がない |
+| 7 | https://hojokin-mu.vercel.app/?who=business&pref=%E7%A6%8F%E5%B2%A1%E7%9C%8C&purpose=energy | 福岡県の制度が上、国の制度が下に並ぶ |
+| 8 | https://hojokin-mu.vercel.app/?who=business&pref=%E5%A5%88%E8%89%AF%E7%9C%8C&purpose=it | 奈良県の制度がなくても国の制度が出る |
+| 9 | 6のページ | 「公募ページ」を5件開き、Jグランツの該当ページが出る |
+| 10 | https://hojokin-mu.vercel.app/?tab=chat | 「老人ホームへの転居で使える給付金はありますか」→ `narakenn` →「有料老人ホーム」。毎回カードが出る |
+| 11 | https://hojokin-mu.vercel.app/?tab=chat | 「大阪で飲食店を開業する」。事業者・創業として扱われる |
+| 12 | https://hojokin-mu.vercel.app/?tab=chat | 「あああ」。選択肢（個人／事業者）が返る |
 
-## 2. 連絡先の保存（A・所要5分）
+## 2. 連絡先の保存（A・5分）
 
-- [ ] サイトで自分のメールアドレスを1件登録する
-- [ ] Supabase 管理画面 → プロジェクト `hojokin` → Table Editor → `leads` に行が入っている
-- [ ] チャットで地域と目的を送ったあと、`research_requests` に行が入っている
-- [ ] 確認後、テスト行を削除する
+| # | 開くURL | 作業 |
+|---|---|---|
+| 1 | https://hojokin-mu.vercel.app/?pref=%E5%A5%88%E8%89%AF%E7%9C%8C&purpose=care | 黄色の枠に自分のメールアドレスを入れて登録 |
+| 2 | https://supabase.com/dashboard/project/nowtjjowmgimnmwvfdnx/editor | 表 `leads` に行が入っている |
+| 3 | https://hojokin-mu.vercel.app/?tab=chat | 「奈良県で介護」と送る |
+| 4 | https://supabase.com/dashboard/project/nowtjjowmgimnmwvfdnx/editor | 表 `research_requests` に行が入っている |
+| 5 | https://supabase.com/dashboard/project/nowtjjowmgimnmwvfdnx/editor | テスト行を削除 |
 
 ## 3. 登録者への約束（A）
 
 画面は「制度が見つかった時点でメールを送ります」と表示している。送信の仕組みは未実装。
 
-- [ ] 通知メールを誰が、何で送るかを決める（手動 / 配信サービス）
+- [ ] 通知メールを誰が、何で送るかを決める
 - [ ] 決まるまで登録欄を残すか、文言を弱めるかを決める
 - [ ] 「次の一歩」の登録者（`kind = offer`）に、いつ何を案内するかを決める
+- 登録者の一覧: https://supabase.com/dashboard/project/nowtjjowmgimnmwvfdnx/editor
 
-## 4. 掲載内容の正しさ（A・所要2〜3時間）
+## 4. 掲載内容の正しさ（A・2〜3時間）
 
-手入力の26件（`data/programs.json`）は公式情報と照合していない。各制度の公式ページで、下の数値を確認する。
+手入力の26件（`data/programs.json`）は公式情報と照合していない。
 
-個人向け:
-- [ ] 介護保険の住宅改修費: 対象工事費の上限20万円、支給割合7〜9割、着工前申請
-- [ ] 高額介護サービス費: 食費・居住費が対象外であること
-- [ ] 補足給付: 有料老人ホーム・グループホームが対象外であること
-- [ ] 出産育児一時金: 原則50万円
-- [ ] 児童手当: 月1万〜3万円、高校生年代まで、申請期限15日
-- [ ] 育児休業給付金: 67%（181日目以降50%）。上乗せ給付の有無
-- [ ] 結婚新生活支援事業: 上限30万円（29歳以下60万円）。今年度の所得要件
-- [ ] 移住支援金: 世帯100万円・単身60万円。今年度も継続しているか
-- [ ] 住宅ローン減税: 控除率0.7%。今年の入居分に適用されるか
-- [ ] 国の住宅省エネ支援事業: 今年度の事業名と受付状況
-- [ ] 教育訓練給付金: 給付率の下限20%
-- [ ] 住居確保給付金、高額療養費、高額医療・高額介護合算療養費: 説明文に誤りがないか
+### 検索で判明した要修正の疑い（先に確認）
 
-事業者向け:
-- [ ] 小規模事業者持続化補助金: 従業員数の要件（商業・サービス業5人以下、製造業その他20人以下）
-- [ ] IT導入補助金: 今年度の正式名称
-- [ ] 事業承継・M&A補助金: 今年度の正式名称
-- [ ] ものづくり補助金、省力化投資補助金: 今年度も公募があるか
-- [ ] 厚労省の助成金5件（キャリアアップ、人材開発支援、業務改善、両立支援等、トライアル雇用）: 今年度も継続しているか
-- [ ] 特定創業支援等事業: 登録免許税の軽減が現行制度であること
+| 制度 | 疑い | 確認先 |
+|---|---|---|
+| 国の住宅省エネ支援事業 | 2026年分は申請予約の期限（11/16）を過ぎた。受付中として出すのは誤りの可能性 | https://www.mlit.go.jp/report/press/content/001992567.pdf （確認済）、公式サイト jutaku-shoene2026.mlit.go.jp |
+| IT導入補助金 | 後継の名称が「デジタル化・AI導入補助金」の可能性 | https://mirasapo-plus.go.jp/tag/支援制度 （確認済） |
+| 結婚新生活支援事業 | 要件「夫婦とも39歳以下・世帯所得500万円未満」が未記載 | https://www.cfa.go.jp/policies/kokoseido/jidouteate は児童手当。結婚新生活は下表 |
+| 補足給付 | 2026年8月に食費・居住費の負担額が改定 | https://www.mhlw.go.jp/content/001673838.pdf （確認済） |
+| 高額療養費 | 2025年8月に上限額改定、2026年8月に外来特例見直し | https://www.mhlw.go.jp/content/12401000/001562876.pdf （確認済） |
 
-チャットの回答文（`lib/chat.ts`）:
+### 個人向け
+
+| 制度 | 確認する数値 | 確認先 |
+|---|---|---|
+| 介護保険の住宅改修費 | 上限20万円、支給7〜9割、着工前申請 | https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html （確認済） |
+| 高額介護サービス費 | 食費・居住費が対象外 | 同上 |
+| 補足給付 | 有料老人ホーム・グループホームが対象外 | 同上 |
+| 高額医療・高額介護合算療養費 | 説明文 | https://www.mhlw.go.jp/bunya/shakaihosho/iryouseido01/info02d-29.html （確認済） |
+| 高額療養費 | 説明文、限度額適用認定 | https://www.mhlw.go.jp/bunya/iryouhoken/iryouhoken13/dl/100714a.pdf （確認済） |
+| 出産育児一時金 | 原則50万円 | https://birth-navi.mhlw.go.jp/support/delivery （確認済） |
+| 児童手当 | 3歳未満1.5万円、以降1万円、第3子以降3万円、高校生年代まで | https://www.cfa.go.jp/policies/kokoseido/jidouteate （確認済） |
+| 結婚新生活支援事業 | 上限30万円（29歳以下60万円）、年齢・所得要件 | https://lifedesign-information.cfa.go.jp/support-system/ （確認済） |
+| 住宅ローン減税 | 控除率0.7%、令和8年度税制改正後の要件 | https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000017.html （確認済） |
+| 育児休業給付金 | 67%／50%、上乗せ給付 | https://www.mhlw.go.jp/ で「育児休業給付」を検索（個別URLは未確認） |
+| 教育訓練給付金 | 給付率20%〜 | https://www.mhlw.go.jp/ で「教育訓練給付制度」を検索（未確認） |
+| 住居確保給付金 | 説明文 | https://www.mhlw.go.jp/ で「住居確保給付金」を検索（未確認） |
+| 移住支援金 | 世帯100万円・単身60万円、今年度の継続 | https://www.chisou.go.jp/ で「移住支援金」を検索（未確認） |
+
+### 事業者向け
+
+| 制度 | 確認する点 | 確認先 |
+|---|---|---|
+| 厚労省の助成金5件（キャリアアップ、人材開発支援、業務改善、両立支援等、トライアル雇用） | 今年度の継続、事前の計画届 | https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/index_00057.html （確認済）、令和8年度パンフレット https://www.mhlw.go.jp/content/11600000/000758206.pdf （確認済） |
+| 廃止された助成金がないか | 上の5件が載っていない | https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/haishi.html （確認済） |
+| 持続化、IT導入、ものづくり、省力化投資、事業承継・M&A | 今年度の名称と公募、持続化の従業員数要件 | https://mirasapo-plus.go.jp/tag/支援制度 （確認済） |
+| 特定創業支援等事業 | 登録免許税の軽減が現行か | https://mirasapo-plus.go.jp/ で検索（未確認） |
+| 省エネ設備の補助金 | 今年度の事業名 | https://www.jgrants-portal.go.jp/ で「省エネ」を検索 |
+
+### チャットの回答文（`lib/chat.ts`）
+
+確認ページ: https://hojokin-mu.vercel.app/?tab=chat
 - [ ] 「有料老人ホームは補足給付の対象外」
 - [ ] 「特養・老健は食費と居住費の軽減がある」
 - [ ] 「多くの制度は契約・着工・購入の前に申請が必要」
+- [ ] 「持続化補助金は、製造業などは20人以下、商業・サービス業は5人以下」
 
-Jグランツの244件:
-- [ ] 10件を抜き取り、金額・締切・対象地域が公募ページと一致するか
-- [ ] 目的の分類がずれた制度がないか（例: 「設備投資」に無関係な制度）
-- [ ] 個人向けの制度が事業者側に混ざっていないか（例: 川越市住宅改修補助金）
+### Jグランツの244件
+
+- [ ] 10件を抜き取り、金額・締切・対象地域を公募ページと照合: https://hojokin-mu.vercel.app/?who=business&pref=%E6%9D%B1%E4%BA%AC%E9%83%BD&purpose=equipment
+- [ ] 目的の分類のずれ: https://hojokin-mu.vercel.app/?who=business&purpose=other_biz
+- [ ] 個人向けの混入（例: 川越市住宅改修補助金）: https://hojokin-mu.vercel.app/?who=business&pref=%E5%9F%BC%E7%8E%89%E7%9C%8C&purpose=other_biz
+- データ本体: https://github.com/h-hironosuke/hojokin/blob/claude/funny-bell-5hau8a/data/jgrants.json
 
 ## 5. 法務（A〜B）
 
-- [ ] Jグランツ APIの利用規約: 商用サイトへの転載可否、出典表記の書き方、アクセス頻度の制限
-- [ ] プライバシーポリシーを作る（取得項目: メールアドレス、地域、目的。利用目的、第三者提供の有無、問い合わせ先）
-- [ ] 送客先へ連絡先を渡す場合、同意の取り方を決める（現在の文言は「この案内の連絡にだけ使います」。第三者提供は含んでいない）
-- [ ] 利用規約・免責（掲載情報の正確性、申請結果を保証しないこと）
-- [ ] 運営者情報のページ（運営者名、連絡先）
-- [ ] 広告表記: 「PR」表示が景品表示法のステマ規制に足りるか
-- [ ] 行政書士法・社労士法: 申請書類の作成代行をしない方針の確認。専門家紹介で紹介料を受け取る形の適法性を専門家に確認
-- [ ] 「補助金ナビ」の商標・同名サービスの有無
+| 項目 | 確認先 |
+|---|---|
+| Jグランツ APIの利用規約（商用転載、出典表記、アクセス頻度） | https://www.jgrants-portal.go.jp/ の下部リンク。開発者向けは https://developers.digital.go.jp/ （どちらも規約ページの個別URLは未確認） |
+| プライバシーポリシーの作成 | 個人情報保護委員会 https://www.ppc.go.jp/ |
+| ステマ規制（「PR」表示で足りるか） | 消費者庁 https://www.caa.go.jp/ で「ステルスマーケティング」を検索 |
+| 専門家紹介料の適法性 | 行政書士・社労士・弁護士に相談（URLなし） |
+| 「補助金ナビ」の商標 | 特許情報プラットフォーム https://www.j-platpat.inpit.go.jp/ |
+| 利用規約・免責、運営者情報 | 未作成。作成後にサイトへ掲載 |
 
 ## 6. 契約・料金（A）
 
-- [ ] Vercel: 無料プラン（Hobby）は商用利用を認めていない可能性が高い。規約を確認し、収益化の前に有料プランへ切り替える
-- [ ] Supabase: 無料プランは一定期間アクセスがないと停止する。既存の4プロジェクトが停止中。停止すると連絡先の保存が失敗する
-- [ ] Supabase: 無料プランの稼働プロジェクト数の上限（現在2件が稼働中）
-- [ ] GitHub Actions: 公開リポジトリは無料。非公開にした場合の無料枠
+| 項目 | 確認先 |
+|---|---|
+| Vercel 無料プランの商用利用可否 | https://vercel.com/docs/plans/hobby 、https://vercel.com/docs/limits/fair-use-guidelines （確認済。本文の該当箇所は未読） |
+| Vercel の現在のプランと請求 | https://vercel.com/h-hironosukes-projects/~/settings/billing |
+| Supabase 無料プランの停止条件と稼働数上限 | https://supabase.com/pricing |
+| Supabase の現在のプラン | https://supabase.com/dashboard/org/vbxfbddtftsynvvamidz/billing |
 
 ## 7. アカウント・設定（B）
 
-- [ ] GitHub リポジトリが公開設定。非公開にするか決める
-- [ ] デフォルトブランチ名が `claude/funny-bell-5hau8a`。`main` に変えるか決める（変える場合、Vercel の本番ブランチも変更が必要）
-- [ ] GitHub → Actions →「制度データの毎日更新」が翌朝5:17以降に成功しているか
-- [ ] 手動実行（Run workflow）で成功するか。失敗時の通知メールが届く設定か
-- [ ] Vercel の実行リージョンを東京（hnd1）にする（現在は米国）
-- [ ] 独自ドメインを取得し、Vercel に設定する
-- [ ] Supabase・Vercel・GitHub の二段階認証
+| 項目 | 開くURL |
+|---|---|
+| リポジトリの公開設定（現在は公開） | https://github.com/h-hironosuke/hojokin/settings |
+| デフォルトブランチ名の変更 | https://github.com/h-hironosuke/hojokin/settings/branches |
+| 毎日更新が成功しているか（翌朝5:17以降） | https://github.com/h-hironosuke/hojokin/actions/workflows/collect.yml |
+| 手動実行（Run workflow） | 同上 |
+| Vercel のデプロイ履歴 | https://vercel.com/h-hironosukes-projects/hojokin/deployments |
+| 実行リージョンを東京に変更 | https://vercel.com/h-hironosukes-projects/hojokin/settings/functions |
+| 独自ドメインの設定 | https://vercel.com/h-hironosukes-projects/hojokin/settings/domains |
+| 環境変数 | https://vercel.com/h-hironosukes-projects/hojokin/settings/environment-variables |
+| Supabase のAPIキー | https://supabase.com/dashboard/project/nowtjjowmgimnmwvfdnx/settings/api-keys |
 
 ## 8. 事業判断（B）
 
 - [ ] サイト名とドメイン名
 - [ ] 制度データの確認者（誰が、週何時間）
-- [ ] 個人向けの地域制度を最初に集める自治体（案: 人口上位20市、または自分の商圏）
-- [ ] 最初に接続する送客先を1つ決める（引っ越し / リフォーム / 介護施設 / 専門家紹介）
-- [ ] ASPへの登録。審査には運営者情報・プライバシーポリシー・一定量の内容が必要
-- [ ] 電気工事・水道工事は、ASP経由か、地域業者との直接契約かを決める
+- [ ] 個人向けの地域制度を最初に集める自治体
+- [ ] 最初に接続する送客先を1つ（引っ越し / リフォーム / 介護施設 / 専門家紹介）
+- [ ] ASPへの登録（審査には運営者情報・プライバシーポリシー・一定量の内容が必要）
+- [ ] 電気工事・水道工事は、ASP経由か地域業者との直接契約か
 - [ ] 目標数値（月間訪問数、登録数、送客数）と期限
 
-## 9. 未実装の機能（C・着手順を決める）
+## 9. 未実装の機能（C）
 
-- [ ] アクセス解析（現在は訪問数も測れない）
-- [ ] フォームのスパム対策（送信回数の制限）
+- [ ] アクセス解析
+- [ ] フォームのスパム対策
 - [ ] 郵便番号・現在地からの地域入力
 - [ ] 地域×目的の個別ページ（検索流入用）
-- [ ] チャットへのLLM接続（現在は規則ベース）
+- [ ] チャットへのLLM接続
 - [ ] 個人向けの都道府県・市区町村制度の収集
-- [ ] 検索結果が多い場合の絞り込み（東京都×設備投資は約50件が一列に並ぶ）
-- [ ] cities.htm の中身の確認（この環境からは取得できなかった）
+- [ ] 件数が多い結果の絞り込み
+- [ ] cities.htm の中身の確認: http://www.tt.rim.or.jp/~ishato/tiri/cities/cities.htm
