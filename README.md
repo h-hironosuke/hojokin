@@ -23,7 +23,7 @@ npm test
 
 ## 保存先
 
-`SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` を設定すると Supabase に保存する。未設定なら `.data/` にJSON Linesで保存する（開発用。Vercel上では使えない）。
+`SUPABASE_URL` と `SUPABASE_KEY`（anonキー）を設定すると Supabase に保存する。DBは追加のみ許可し、読み取りは管理画面から行う。未設定なら `.data/` にJSON Linesで保存する（開発用。Vercel上では使えない）。
 
 ## 制度データ
 
