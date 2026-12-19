@@ -1,7 +1,7 @@
 [
  {
   "id": "lc-8bf40d1e789d",
-  "name": "【いなべ市】木造住宅耐震補強等事業費補助制度について",
+  "name": "【いなべ市】木造住宅耐震補強等事業費補助制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -305,7 +305,7 @@
  },
  {
   "id": "lc-6b035404467a",
-  "name": "不妊治療費等助成金制度／京丹後市",
+  "name": "【京丹後市】不妊治療費等助成金制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -330,7 +330,7 @@
  },
  {
   "id": "lc-760172a662d5",
-  "name": "結婚新生活支援補助金／京丹後市",
+  "name": "【京丹後市】結婚新生活支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -684,7 +684,7 @@
  },
  {
   "id": "lc-caedf5e76a73",
-  "name": "丹波篠山市出産・子育て応援給付金事業について",
+  "name": "丹波篠山市出産・子育て応援給付金事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -760,7 +760,7 @@
  },
  {
   "id": "lc-c81c39caee49",
-  "name": "兵庫県市川町 兵庫県市川町 市川町若者定住促進住宅取得奨励金の制度について",
+  "name": "兵庫県市川町 兵庫県市川町 市川町若者定住促進住宅取得奨励金の制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -833,32 +833,6 @@
   ],
   "deadline": null,
   "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-20b80cce8856",
-  "name": "【令和6年度】明石市物価高騰対応支援給付金（令和6年度非課税世帯）",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "） 明石市物価高騰対応支援給付金（令和6年度非課税世帯）とは 令和6年11月22日に閣議決定された「国民の安心・安全と持続的な成長に向けた総合経済対策」を踏まえ、物価高の影響を特に受ける住民税非課税世帯に対して、3万円を支給します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "明石市",
-  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/s_shien_sitsu/kyuhukinjigyou/20241213hikazei.html",
-  "window": "明石市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "兵庫県"
-  ],
-  "cities": [
-   "明石市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
  },
  {
   "id": "lc-748d3bf71739",
@@ -987,7 +961,7 @@
  },
  {
   "id": "lc-468200978531",
-  "name": "【明石市】肝がん・重度肝硬変医療費助成事業について",
+  "name": "【明石市】肝がん・重度肝硬変医療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -1265,7 +1239,7 @@
  },
  {
   "id": "lc-d3baaebcfa1f",
-  "name": "【芦屋市】福祉施設（高齢者・障がい者施設等）における物価高騰対策一時支援金について",
+  "name": "【芦屋市】福祉施設（高齢者・障がい者施設等）における物価高騰対策一時支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -1592,33 +1566,8 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-e0a014805afa",
-  "name": "上士幌町高齢者等熱中症対策エアコン購入費補助事業について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "care"
-  ],
-  "summary": "北海道バルーンフェスティバル、旧国鉄士幌線コンクリートアーチ橋梁群、ナイタイ高原牧場、移住定住情報などの案内。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "上士幌町",
-  "officialUrl": "https://www.kamishihoro.jp/entry/00007049",
-  "window": "上士幌町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "北海道"
-  ],
-  "cities": [
-   "上士幌町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-a58da3f9860b",
-  "name": "中標津町地方就職学生支援金について",
+  "name": "中標津町地方就職学生支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -1948,7 +1897,7 @@
  },
  {
   "id": "lc-4ef84a5ab906",
-  "name": "占冠村出産・子育て応援給付金給付事業のお知らせ",
+  "name": "占冠村出産・子育て応援給付金給付事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -1973,7 +1922,7 @@
  },
  {
   "id": "lc-b63a3fa4deaa",
-  "name": "【喜茂別町】「子育て相談支援」及び「出産・子育て応援給付金事業」について",
+  "name": "【喜茂別町】「子育て相談支援」及び「出産・子育て応援給付金事業」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -1998,7 +1947,7 @@
  },
  {
   "id": "lc-2640aed3ae12",
-  "name": "【喜茂別町】低所得の子育て世帯に対する子育て世帯生活支援特別給付金（ひとり親世帯以外分）について",
+  "name": "【喜茂別町】低所得の子育て世帯に対する子育て世帯生活支援特別給付金（ひとり親世帯以外分）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2075,7 +2024,7 @@
  },
  {
   "id": "lc-a0aa65e2b640",
-  "name": "喜茂別町民間賃貸住宅家賃助成事業のお知らせ",
+  "name": "喜茂別町民間賃貸住宅家賃助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2100,7 +2049,7 @@
  },
  {
   "id": "lc-13526ab234f2",
-  "name": "地方移住の支援金とは？受け取る条件や申請方法を確認｜北海道壮瞥町移住ブログ！｜美しい田舎そうべつ移住サイト",
+  "name": "【壮瞥町】地方移住の支援金とは？受け取る条件や申請方法を確認",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2151,7 +2100,7 @@
  },
  {
   "id": "lc-26a254f74b7b",
-  "name": "【小樽市】移住・定住促進住宅取得費等補助金について",
+  "name": "【小樽市】移住・定住促進住宅取得費等補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2177,7 +2126,7 @@
  },
  {
   "id": "lc-3fb390f16f66",
-  "name": "【小樽市】移住支援金について",
+  "name": "【小樽市】移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2353,7 +2302,7 @@
  },
  {
   "id": "lc-ff2d1e7954bf",
-  "name": "【新篠津村】出産・子育て応援給付金事業のご案内",
+  "name": "【新篠津村】出産・子育て応援給付金事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2403,7 +2352,7 @@
  },
  {
   "id": "lc-0e6580ea74bc",
-  "name": "【更新】新篠津村不妊治療費助成事業について",
+  "name": "【更新】新篠津村不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2455,7 +2404,7 @@
  },
  {
   "id": "lc-79dc4efbba02",
-  "name": "新篠津村移住促進引越支援金について",
+  "name": "新篠津村移住促進引越支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2480,7 +2429,7 @@
  },
  {
   "id": "lc-89a10aa3c04c",
-  "name": "新篠津村空き家等除却支援事業補助金について",
+  "name": "新篠津村空き家等除却支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2581,7 +2530,7 @@
  },
  {
   "id": "lc-a27b732a0c8f",
-  "name": "【江別市】【受付終了】木造住宅耐震診断・補強設計・耐震改修・除却補助金交付制度のご案内",
+  "name": "【江別市】【受付終了】木造住宅耐震診断・補強設計・耐震改修・除却補助金交付制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2607,7 +2556,7 @@
  },
  {
   "id": "lc-4d4d2c41c7b6",
-  "name": "【江別市】乳幼児等医療費助成制度について",
+  "name": "【江別市】乳幼児等医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2632,7 +2581,7 @@
  },
  {
   "id": "lc-25f7b2472199",
-  "name": "不妊治療費助成事業｜健康・福祉・医療｜浜中町ホームページ",
+  "name": "【浜中町】不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2657,7 +2606,7 @@
  },
  {
   "id": "lc-5b1234a5f53a",
-  "name": "浜中町児童発達支援等通所交通費助成｜健康・福祉・医療｜浜中町ホームページ",
+  "name": "浜中町児童発達支援等通所交通費助成",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2682,7 +2631,7 @@
  },
  {
   "id": "lc-0e8e3534110f",
-  "name": "浜中町創業支援事業補助制度について｜産業・仕事｜浜中町ホームページ",
+  "name": "浜中町創業支援事業補助制度",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -2910,7 +2859,7 @@
  },
  {
   "id": "lc-59d943a1f5d7",
-  "name": "【興部町】高齢者肺炎球菌ワクチン(定期接種・任意接種助成事業)について",
+  "name": "【興部町】高齢者肺炎球菌ワクチン(定期接種・任意接種助成事業)",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -2960,7 +2909,7 @@
  },
  {
   "id": "lc-628968c54128",
-  "name": "興部町中小企業者等販路開拓・販売促進応援事業補助金について",
+  "name": "興部町中小企業者等販路開拓・販売促進応援事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -2985,7 +2934,7 @@
  },
  {
   "id": "lc-42c3cda1f801",
-  "name": "興部町合併処理浄化槽設置事業補助金制度について",
+  "name": "興部町合併処理浄化槽設置事業補助金制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -3010,7 +2959,7 @@
  },
  {
   "id": "lc-8a30f656dec6",
-  "name": "興部町小規模事業者開業支援補助金について",
+  "name": "興部町小規模事業者開業支援補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -3035,7 +2984,7 @@
  },
  {
   "id": "lc-a19375bf99a4",
-  "name": "興部町自転車用ヘルメット購入費補助金制度について",
+  "name": "興部町自転車用ヘルメット購入費補助金制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -3060,7 +3009,7 @@
  },
  {
   "id": "lc-acf38a9a1174",
-  "name": "【受付終了】苫小牧市中小企業物価高騰対策支援金事業について｜北海道苫小牧市",
+  "name": "【受付終了】苫小牧市中小企業物価高騰対策支援金事業",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -3086,7 +3035,7 @@
  },
  {
   "id": "lc-1d62aae03ef8",
-  "name": "子育て支援医療・ひとり親家庭等医療費助成制度｜北海道苫小牧市",
+  "name": "【苫小牧市】子育て支援医療・ひとり親家庭等医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -3112,7 +3061,7 @@
  },
  {
   "id": "lc-f83c78d4502d",
-  "name": "東京圏から移住・就業される方に移住支援金を支給します（UIJターン新規就業支援事業）｜北海道苫小牧市",
+  "name": "【苫小牧市】東京圏から移住・就業される方に移住支援金を支給します（UIJターン新規就業支援事業）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -3138,7 +3087,7 @@
  },
  {
   "id": "lc-10ebfaa1aaed",
-  "name": "苫小牧市中小企業人材育成補助金について｜北海道苫小牧市",
+  "name": "苫小牧市中小企業人材育成補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -3214,7 +3163,7 @@
  },
  {
   "id": "lc-f265747924f7",
-  "name": "訓子府町で移住体験｜宿泊費補助・移住体験住宅のご案内",
+  "name": "【訓子府町】宿泊費補助・移住体験住宅",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -3745,7 +3694,7 @@
  },
  {
   "id": "lc-2bd9442b179f",
-  "name": "令和8年度 旭市福祉事業所物価高騰対策支援金の給付について",
+  "name": "令和8年度 旭市福祉事業所物価高騰対策支援金の給付",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -3822,7 +3771,7 @@
  },
  {
   "id": "lc-dd65657533bd",
-  "name": "睦沢町空き家家財道具等処分支援補助金のご案内",
+  "name": "睦沢町空き家家財道具等処分支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -3847,7 +3796,7 @@
  },
  {
   "id": "lc-dd0cdd2149bf",
-  "name": "睦沢町空き家除却支援補助金のご案内",
+  "name": "睦沢町空き家除却支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4024,32 +3973,6 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-1cd22d261f8b",
-  "name": "【香取市】物価高騰対応重点支援給付金について（令和6年度住民税において新たに非課税および均等割のみ課税の世帯）【受付終了】",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "物価高騰による負担増を踏まえ、特に家計への影響が大きい低所得世帯等に対し、給付金を支給します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "香取市",
-  "officialUrl": "https://www.city.katori.lg.jp/kenko_fukushi/network/2024kyufukin.html",
-  "window": "香取市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "千葉県"
-  ],
-  "cities": [
-   "香取市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
- },
- {
   "id": "lc-ba68d2e2573d",
   "name": "【香取市】物価高騰対応重点支援給付金について（総合案内）【受付終了】",
   "audience": "individual",
@@ -4098,7 +4021,8 @@
    "香取市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-9b6766e503c4",
@@ -4123,11 +4047,12 @@
    "香取市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-0e7ed39b0ecf",
-  "name": "【香取市】物価高騰対策介護サービス事業者支援金について",
+  "name": "【香取市】物価高騰対策介護サービス事業者支援金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -4149,32 +4074,6 @@
   ],
   "deadline": null,
   "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-3e2316417d66",
-  "name": "【香取市】物価高騰対策給付金について（令和6年度住民税均等割非課税世帯）【受付終了】",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "国の「国民の安心・安全と持続的な成長に向けた総合経済対策」（令和6年11月22日閣議決定）に伴い、物価高の影響を特に受けている低所得世帯への支援として、一世帯当たり3万円の給付金を支給します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "香取市",
-  "officialUrl": "https://www.city.katori.lg.jp/kenko_fukushi/network/R6kyufukin-2.html",
-  "window": "香取市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "千葉県"
-  ],
-  "cities": [
-   "香取市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
  },
  {
   "id": "lc-28501b1f8c5e",
@@ -4228,7 +4127,7 @@
  },
  {
   "id": "lc-121f3beafd6f",
-  "name": "香取市不妊治療費等助成事業のご案内",
+  "name": "香取市不妊治療費等助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4278,7 +4177,7 @@
  },
  {
   "id": "lc-95e6c9cfea08",
-  "name": "香取市早期不妊検査費助成事業のご案内",
+  "name": "香取市早期不妊検査費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4453,31 +4352,6 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-b76bbb805500",
-  "name": "【日高町】令和６年度新たな住民税非課税世帯等支援給付金及びこども加算給付金について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child"
-  ],
-  "summary": "世帯等支援給付金及びこども加算給付金について デフレ完全脱却のための総合経済対策における物価高への支援として、 令和６年度新たに 住民税非課税世帯等となった世帯に対して、1世帯当たり １０万円、こども１人当たり５万円 を支給します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "日高町",
-  "officialUrl": "http://www.town.wakayama-hidaka.lg.jp/docs/2024080100014/",
-  "window": "日高町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "和歌山県"
-  ],
-  "cities": [
-   "日高町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-70c54b7aa46d",
   "name": "【日高町】個人向け太陽光発電設備・蓄電池等導入支援事業補助金 （受付終了）",
   "audience": "individual",
@@ -4530,7 +4404,7 @@
  },
  {
   "id": "lc-5af84bf49c38",
-  "name": "【日高町】物価高騰対応重点支援給付金について",
+  "name": "【日高町】物価高騰対応重点支援給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4555,7 +4429,7 @@
  },
  {
   "id": "lc-63c5ede78ade",
-  "name": "【日高町】難聴児補聴器購入費助成事業について",
+  "name": "【日高町】難聴児補聴器購入費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4580,7 +4454,7 @@
  },
  {
   "id": "lc-65d991918c76",
-  "name": "【坂戸市】(令和8年度は受付終了となりました)家庭用生ごみ処理器等購入費補助のご案内",
+  "name": "【坂戸市】(令和8年度は受付終了となりました)家庭用生ごみ処理器等購入費補助",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4758,7 +4632,7 @@
  },
  {
   "id": "lc-9cf37050d59b",
-  "name": "【長瀞町】令和8年度「はつらつ！就学・通学応援金」について",
+  "name": "【長瀞町】令和8年度「はつらつ！就学・通学応援金」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4783,7 +4657,7 @@
  },
  {
   "id": "lc-2a25a2ffcd35",
-  "name": "【長瀞町】令和８年度「はつらつ！こども応援金」について",
+  "name": "【長瀞町】令和８年度「はつらつ！こども応援金」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4833,7 +4707,7 @@
  },
  {
   "id": "lc-6f9a9d640bd9",
-  "name": "【長瀞町】住宅取得補助金について",
+  "name": "【長瀞町】住宅取得補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -4934,7 +4808,7 @@
  },
  {
   "id": "lc-70a1a0822e10",
-  "name": "【長瀞町】農業振興支援事業補助金について",
+  "name": "【長瀞町】農業振興支援事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -5136,7 +5010,7 @@
  },
  {
   "id": "lc-32daa509b009",
-  "name": "【津久見市】子ども医療費助成制度のお知らせ",
+  "name": "【津久見市】子ども医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -5214,7 +5088,7 @@
  },
  {
   "id": "lc-73aa50afe3b7",
-  "name": "【玖珠町】重度心身障がい者医療費助成について",
+  "name": "【玖珠町】重度心身障がい者医療費助成",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -5239,7 +5113,7 @@
  },
  {
   "id": "lc-0a73a2a4d68a",
-  "name": "【豊後大野市】【※令和８年6月30日（火曜日）申請締切※】中小企業者生産性向上設備等導入補助金の募集について",
+  "name": "【豊後大野市】【※令和８年6月30日（火曜日）申請締切※】中小企業者生産性向上設備等導入補助金の募集",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -5443,7 +5317,7 @@
  },
  {
   "id": "lc-c69f8c6211f3",
-  "name": "【岸和田市】【受付終了】令和8年度不良空家除却事業補助金の交付について",
+  "name": "【岸和田市】【受付終了】令和8年度不良空家除却事業補助金の交付",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -5469,7 +5343,7 @@
  },
  {
   "id": "lc-d3db16231f5b",
-  "name": "【岸和田市】【受付終了】令和8年度空家リフォーム事業補助金について",
+  "name": "【岸和田市】【受付終了】令和8年度空家リフォーム事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -5926,7 +5800,7 @@
  },
  {
   "id": "lc-6edffd8e4d5f",
-  "name": "【申請受付中】令和8年度東大阪市省エネ設備更新事業補助金のお知らせ",
+  "name": "【申請受付中】令和8年度東大阪市省エネ設備更新事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6078,7 +5952,7 @@
  },
  {
   "id": "lc-6eb9ee2e5938",
-  "name": "【河内長野市】耐震診断補助制度について",
+  "name": "【河内長野市】耐震診断補助制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6179,7 +6053,7 @@
  },
  {
   "id": "lc-696c7a46ad57",
-  "name": "【大淀町】原油価格・物価高騰対策支援金のご案内",
+  "name": "【大淀町】原油価格・物価高騰対策支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6225,12 +6099,13 @@
   "cities": [
    "奈良市"
   ],
-  "deadline": "2027-04-10",
-  "fetchedAt": "2026-12-20"
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-323e5483ffba",
-  "name": "【受付終了】奈良市物価高騰支援給付金（市民一律5,000円）について",
+  "name": "【受付終了】奈良市物価高騰支援給付金（市民一律5,000円）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6384,7 +6259,7 @@
  },
  {
   "id": "lc-7885fd9d4816",
-  "name": "【奈良市】小児慢性特定疾病医療費助成事業について",
+  "name": "【奈良市】小児慢性特定疾病医療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6535,7 +6410,7 @@
  },
  {
   "id": "lc-09c87ac9049d",
-  "name": "奈良市特定空家等除却費用補助金について",
+  "name": "奈良市特定空家等除却費用補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6561,7 +6436,7 @@
  },
  {
   "id": "lc-cae4fa0d884e",
-  "name": "奈良市生殖補助医療等助成事業及び奈良市一般不妊治療等助成事業について",
+  "name": "奈良市生殖補助医療等助成事業及び奈良市一般不妊治療等助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6583,32 +6458,6 @@
   ],
   "deadline": "2028-03-31",
   "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-9884509006f7",
-  "name": "【斑鳩町】【※受付終了】令和6年度低所得世帯支援給付金（非課税世帯：1世帯3万円/子ども1人2万円）について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child"
-  ],
-  "summary": "「国民の安心・安全と持続的な成長に向けた総合経済対策」を踏まえ、令和6年度における個人住民税均等割非課税世帯に対し、1世帯当たり3万円（うち18歳以下の子どもがいる世帯に対し子ども1人当たり2万円の加算）の支援事業を実施します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "斑鳩町",
-  "officialUrl": "https://www.town.ikaruga.nara.jp/0000003011.html",
-  "window": "斑鳩町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "奈良県"
-  ],
-  "cities": [
-   "斑鳩町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
  },
  {
   "id": "lc-86c31cc901e8",
@@ -6714,7 +6563,7 @@
  },
  {
   "id": "lc-9e91e8eb9024",
-  "name": "【斑鳩町】高齢者補聴器購入費助成金交付事業について",
+  "name": "【斑鳩町】高齢者補聴器購入費助成金交付事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6751,31 +6600,6 @@
   "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
   "agency": "斑鳩町",
   "officialUrl": "https://www.town.ikaruga.nara.jp/0000002376.html",
-  "window": "斑鳩町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "奈良県"
-  ],
-  "cities": [
-   "斑鳩町"
-  ],
-  "deadline": "2027-03-31",
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-74ee5cf10fc4",
-  "name": "斑鳩町創業支援事業補助金の申請募集",
-  "audience": "business",
-  "level": "municipality",
-  "purposes": [
-   "startup"
-  ],
-  "summary": "町創業支援事業補助金 ～創業や新規事業所の開設を支援します～ 観光振興および地域経済の発展並びに雇用の促進を図るため、斑鳩町内において創業または新規事業所の開設を行おうとする個人または法人に対し、予算の範囲内で斑鳩町創業支援事業補助金を交付",
-  "amountText": "上限250万円、補助率 2分の1",
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "斑鳩町",
-  "officialUrl": "https://www.town.ikaruga.nara.jp/0000002060.html",
   "window": "斑鳩町の担当課（公式ページに記載）",
   "verifiedAt": null,
   "source": "crawl",
@@ -6866,7 +6690,7 @@
  },
  {
   "id": "lc-072dbff0e04e",
-  "name": "【葛城市】ホテル・旅館の開業促進に関する奨励金のご案内",
+  "name": "【葛城市】ホテル・旅館の開業促進に関する奨励金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -6891,7 +6715,7 @@
  },
  {
   "id": "lc-5496d916eb0e",
-  "name": "【葛城市】自立支援教育訓練給付金について",
+  "name": "【葛城市】自立支援教育訓練給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6916,7 +6740,7 @@
  },
  {
   "id": "lc-519f390922e9",
-  "name": "令和8年度葛城市移住支援金について",
+  "name": "令和8年度葛城市移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6942,7 +6766,7 @@
  },
  {
   "id": "lc-f3d8097676b0",
-  "name": "【南三陸町】【令和7年度スタート】定住マイホーム取得促進事業費補助金について",
+  "name": "【南三陸町】【令和7年度スタート】定住マイホーム取得促進事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -6964,7 +6788,8 @@
    "南三陸町"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-6bf13459c048",
@@ -6993,7 +6818,7 @@
  },
  {
   "id": "lc-11ba2661e975",
-  "name": "令和7年度南三陸町低所得ひとり親世帯生活費支援給付金について",
+  "name": "令和7年度南三陸町低所得ひとり親世帯生活費支援給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7014,11 +6839,12 @@
    "南三陸町"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-6fb5df3e009a",
-  "name": "南三陸町不妊検査費・不妊治療費助成事業について",
+  "name": "南三陸町不妊検査費・不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7068,7 +6894,7 @@
  },
  {
   "id": "lc-e5d536485f32",
-  "name": "移住者向け南三陸町賃貸住宅家賃助成事業補助金について",
+  "name": "移住者向け南三陸町賃貸住宅家賃助成事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7093,7 +6919,7 @@
  },
  {
   "id": "lc-134bb4844b73",
-  "name": "「富谷市重度心身障がい者等自動車燃料費助成事業」について",
+  "name": "「富谷市重度心身障がい者等自動車燃料費助成事業」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7118,7 +6944,7 @@
  },
  {
   "id": "lc-9d5d414fb9ee",
-  "name": "【助成等】令和8年度富谷市不妊検査・治療費助成事業について",
+  "name": "【助成等】令和8年度富谷市不妊検査・治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7169,7 +6995,7 @@
  },
  {
   "id": "lc-c0e2a456dfcf",
-  "name": "【助成等】富谷市難聴児補聴器購入助成事業について",
+  "name": "【助成等】富谷市難聴児補聴器購入助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7194,7 +7020,7 @@
  },
  {
   "id": "lc-8905fe3d7044",
-  "name": "【富谷市】【助成】母子・父子家庭医療費助成制度の改正について",
+  "name": "【富谷市】【助成】母子・父子家庭医療費助成制度の改正",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7219,7 +7045,7 @@
  },
  {
   "id": "lc-aa9eaa13c6c5",
-  "name": "【富谷市】【助成等】母子・父子家庭医療費助成について",
+  "name": "【富谷市】【助成等】母子・父子家庭医療費助成",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7244,7 +7070,7 @@
  },
  {
   "id": "lc-cf6b48387af9",
-  "name": "【富谷市】【受付終了】原油価格物価高騰対応・事業者支援補助金のご案内",
+  "name": "【富谷市】【受付終了】原油価格物価高騰対応・事業者支援補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -7265,11 +7091,12 @@
    "富谷市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-9db860b5d2b4",
-  "name": "【富谷市】【支援】ひとり親家庭の自立支援教育訓練給付金について",
+  "name": "【富谷市】【支援】ひとり親家庭の自立支援教育訓練給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7295,7 +7122,7 @@
  },
  {
   "id": "lc-2160578bafe9",
-  "name": "【富谷市】【支援】ひとり親家庭の高等職業訓練促進給付金について",
+  "name": "【富谷市】【支援】ひとり親家庭の高等職業訓練促進給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7320,7 +7147,7 @@
  },
  {
   "id": "lc-9d8dd31104e5",
-  "name": "【富谷市】心身障害者医療費助成制度について",
+  "name": "【富谷市】心身障害者医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7345,7 +7172,7 @@
  },
  {
   "id": "lc-f14c616a9c20",
-  "name": "【富谷市】移住支援金について",
+  "name": "【富谷市】移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7370,7 +7197,7 @@
  },
  {
   "id": "lc-67af574d896a",
-  "name": "【富谷市】軽度・中等度難聴児の補聴器購入助成事業について",
+  "name": "【富谷市】軽度・中等度難聴児の補聴器購入助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7395,7 +7222,7 @@
  },
  {
   "id": "lc-69995ad1d098",
-  "name": "令和８年度富谷市太陽光発電等設置支援補助金について",
+  "name": "令和８年度富谷市太陽光発電等設置支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7420,7 +7247,7 @@
  },
  {
   "id": "lc-56c614780a30",
-  "name": "富谷市重度障がい者等福祉タクシー利用券助成事業について",
+  "name": "富谷市重度障がい者等福祉タクシー利用券助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7572,7 +7399,7 @@
  },
  {
   "id": "lc-a1aeda7b0c1b",
-  "name": "【気仙沼市】子ども医療費助成制度について",
+  "name": "【気仙沼市】子ども医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7725,7 +7552,7 @@
  },
  {
   "id": "lc-3683eae4fd07",
-  "name": "石巻市定住促進住宅取得等補助金について",
+  "name": "石巻市定住促進住宅取得等補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7853,7 +7680,7 @@
  },
  {
   "id": "lc-3e780ea8068d",
-  "name": "【魚津市】がん患者補正具購入費用助成事業のご案内",
+  "name": "【魚津市】がん患者補正具購入費用助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7929,7 +7756,7 @@
  },
  {
   "id": "lc-33b24d1fd2f2",
-  "name": "【魚津市】帯状疱疹予防接種費用助成事業のご案内",
+  "name": "【魚津市】帯状疱疹予防接種費用助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7954,7 +7781,7 @@
  },
  {
   "id": "lc-2652b03b8ca1",
-  "name": "魚津市子育て新婚世帯住宅取得支援補助金について",
+  "name": "魚津市子育て新婚世帯住宅取得支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -7980,7 +7807,7 @@
  },
  {
   "id": "lc-c596f6d4741d",
-  "name": "魚津市居住誘導区域住宅取得支援補助金について",
+  "name": "魚津市居住誘導区域住宅取得支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8005,7 +7832,7 @@
  },
  {
   "id": "lc-c6ec6be2d95b",
-  "name": "魚津市新婚ライフわくわく応援事業補助金について",
+  "name": "魚津市新婚ライフわくわく応援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8031,7 +7858,7 @@
  },
  {
   "id": "lc-bb36fb97e67d",
-  "name": "【和木町】やまぐち若者定住応援事業補助金のご案内",
+  "name": "【和木町】やまぐち若者定住応援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8106,7 +7933,7 @@
  },
  {
   "id": "lc-1a7c00c49385",
-  "name": "和木町創業支援事業補助金制度のご案内",
+  "name": "和木町創業支援事業補助金制度",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -8131,7 +7958,7 @@
  },
  {
   "id": "lc-62a1c4c39e9e",
-  "name": "【柳井市】やないファミリーサポートセンターひとり親家庭等利用料助成金について",
+  "name": "【柳井市】やないファミリーサポートセンターひとり親家庭等利用料助成金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8233,7 +8060,7 @@
  },
  {
   "id": "lc-385c89c62596",
-  "name": "【長井市】令和8年度 猫の不妊去勢手術費用補助事業について",
+  "name": "【長井市】令和8年度 猫の不妊去勢手術費用補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8258,7 +8085,7 @@
  },
  {
   "id": "lc-1f426ee4390b",
-  "name": "令和8年度 長井市起業・創業支援事業補助金について",
+  "name": "令和8年度 長井市起業・創業支援事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -8335,7 +8162,7 @@
  },
  {
   "id": "lc-b975099ecf8d",
-  "name": "【鮭川村】木造住宅耐震診断士派遣事業および耐震改修事業費補助金のお知らせ",
+  "name": "【鮭川村】木造住宅耐震診断士派遣事業および耐震改修事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8510,7 +8337,7 @@
  },
  {
   "id": "lc-11aadc8f8625",
-  "name": "大月市軽・中等度難聴者補聴器購入費助成事業のご案内",
+  "name": "大月市軽・中等度難聴者補聴器購入費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8535,7 +8362,7 @@
  },
  {
   "id": "lc-429600810c9c",
-  "name": "大月市障害福祉サービス等事業所物価高騰対応重点支援金について",
+  "name": "大月市障害福祉サービス等事業所物価高騰対応重点支援金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -8637,7 +8464,7 @@
  },
  {
   "id": "lc-bbb5e8b99ee8",
-  "name": "小菅村空き家改修等補助事業について",
+  "name": "小菅村空き家改修等補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8662,7 +8489,7 @@
  },
  {
   "id": "lc-85223d2768cd",
-  "name": "小菅村空き家解体撤去補助事業について",
+  "name": "小菅村空き家解体撤去補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8763,7 +8590,7 @@
  },
  {
   "id": "lc-3e56192edf0a",
-  "name": "【七宗町】ひとり親世帯臨時特別給付金について",
+  "name": "【七宗町】ひとり親世帯臨時特別給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8788,7 +8615,7 @@
  },
  {
   "id": "lc-ee840d6b97ae",
-  "name": "【七宗町】在宅障がい者交通費助成事業について",
+  "name": "【七宗町】在宅障がい者交通費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8813,7 +8640,7 @@
  },
  {
   "id": "lc-84d1b88004ae",
-  "name": "【七宗町】新婚さん結婚祝金について",
+  "name": "【七宗町】新婚さん結婚祝金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8838,7 +8665,7 @@
  },
  {
   "id": "lc-46a3e7a7c8e9",
-  "name": "【七宗町】特定不妊治療・不育症検査等助成事業について",
+  "name": "【七宗町】特定不妊治療・不育症検査等助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8863,7 +8690,7 @@
  },
  {
   "id": "lc-e9bf2eb093c8",
-  "name": "【七宗町】福祉医療費助成制度について",
+  "name": "【七宗町】福祉医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8938,7 +8765,7 @@
  },
  {
   "id": "lc-7d78706d63cb",
-  "name": "【七宗町】高齢者肺炎球菌予防接種費助成について",
+  "name": "【七宗町】高齢者肺炎球菌予防接種費助成",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -8964,7 +8791,7 @@
  },
  {
   "id": "lc-8fe50accffdd",
-  "name": "七宗町住宅用太陽光発電システム設置事業補助金について",
+  "name": "七宗町住宅用太陽光発電システム設置事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9014,7 +8841,7 @@
  },
  {
   "id": "lc-59bb09a880f5",
-  "name": "令和8年度七宗町農業振興（パイプハウス設置）事業補助金について",
+  "name": "令和8年度七宗町農業振興（パイプハウス設置）事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -9165,7 +8992,7 @@
  },
  {
   "id": "lc-e4002d5f3817",
-  "name": "【輪之内町】中学校就学準備等支援金のご案内",
+  "name": "【輪之内町】中学校就学準備等支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9190,7 +9017,7 @@
  },
  {
   "id": "lc-b6cb8b0f3e07",
-  "name": "【輪之内町】小学校就学準備等支援金のご案内",
+  "name": "【輪之内町】小学校就学準備等支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9240,7 +9067,7 @@
  },
  {
   "id": "lc-32723d8fbfd6",
-  "name": "【輪之内町】高校生のバス通学定期券の補助金交付について",
+  "name": "【輪之内町】高校生のバス通学定期券の補助金交付",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9265,7 +9092,7 @@
  },
  {
   "id": "lc-0c9795282933",
-  "name": "輪之内町空家等除却支援事業助成金について",
+  "name": "輪之内町空家等除却支援事業助成金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9290,7 +9117,7 @@
  },
  {
   "id": "lc-65096204a6e9",
-  "name": "輪之内町第２子以後出産祝金のご案内",
+  "name": "輪之内町第２子以後出産祝金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9315,7 +9142,7 @@
  },
  {
   "id": "lc-24e177138c5d",
-  "name": "輪之内町高等学校就学準備等支援金のご案内",
+  "name": "輪之内町高等学校就学準備等支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9340,7 +9167,7 @@
  },
  {
   "id": "lc-887cf708310a",
-  "name": "久米南町／ひとり親家庭等医療費助成制度",
+  "name": "【久米南町】ひとり親家庭等医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9366,7 +9193,7 @@
  },
  {
   "id": "lc-9b3dd0f50f66",
-  "name": "久米南町／久米南町創業支援事業補助金",
+  "name": "久米南町創業支援事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -9391,7 +9218,7 @@
  },
  {
   "id": "lc-ccfdacda1f17",
-  "name": "久米南町／久米南町移住支援事業・マッチング支援事業における移住支援金",
+  "name": "久米南町移住支援事業・マッチング支援事業における移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9416,7 +9243,7 @@
  },
  {
   "id": "lc-7a00f11452f1",
-  "name": "久米南町／久米南町賃貸住宅建築促進事業助成金",
+  "name": "久米南町賃貸住宅建築促進事業助成金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9441,7 +9268,7 @@
  },
  {
   "id": "lc-c1ec6785a755",
-  "name": "久米南町／木造耐震診断補助・耐震改修補助事業",
+  "name": "【久米南町】木造耐震診断補助・耐震改修補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9466,7 +9293,7 @@
  },
  {
   "id": "lc-c1bafb764431",
-  "name": "久米南町／民間賃貸住宅家賃助成制度（利用者）",
+  "name": "【久米南町】民間賃貸住宅家賃助成制度（利用者）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9491,7 +9318,7 @@
  },
  {
   "id": "lc-9d730e457c46",
-  "name": "久米南町／民間賃貸住宅家賃助成制度（経営者）",
+  "name": "【久米南町】民間賃貸住宅家賃助成制度（経営者）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9516,7 +9343,7 @@
  },
  {
   "id": "lc-6bb423ea11fc",
-  "name": "久米南町／空き家流動化促進事業補助金",
+  "name": "【久米南町】空き家流動化促進事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9949,7 +9776,7 @@
  },
  {
   "id": "lc-940ef8c250cb",
-  "name": "【盛岡市】小児慢性特定疾病医療費助成制度について",
+  "name": "【盛岡市】小児慢性特定疾病医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -9999,7 +9826,7 @@
  },
  {
   "id": "lc-48063d636f90",
-  "name": "美郷町雇用促進奨励助成金について",
+  "name": "美郷町雇用促進奨励助成金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -10223,7 +10050,8 @@
    "三原市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-d5ed7cd74f56",
@@ -10303,7 +10131,7 @@
  },
  {
   "id": "lc-8cbcc2abb490",
-  "name": "【福山市】2026年度（令和8年度）事業者向け省エネ診断補助金交付事業について",
+  "name": "【福山市】2026年度（令和8年度）事業者向け省エネ診断補助金交付事業",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -10328,7 +10156,7 @@
  },
  {
   "id": "lc-789e5bb13753",
-  "name": "【福山市】【受付終了】2026年度（令和8年度）事業者向け創エネ・蓄エネ・省エネ設備導入等補助金交付事業について",
+  "name": "【福山市】【受付終了】2026年度（令和8年度）事業者向け創エネ・蓄エネ・省エネ設備導入等補助金交付事業",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -10350,11 +10178,12 @@
    "福山市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-d58b04871267",
-  "name": "【福山市】創エネ・蓄エネ・省エネに関する補助事業について",
+  "name": "【福山市】創エネ・蓄エネ・省エネに関する補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -10406,7 +10235,7 @@
  },
  {
   "id": "lc-056124a6c159",
-  "name": "【福山市】子ども医療費助成事業の概要について",
+  "name": "【福山市】子ども医療費助成事業の概要",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -10534,7 +10363,7 @@
  },
  {
   "id": "lc-1ae20d919cd2",
-  "name": "【鳴門市】ひとり親家庭等生活支援給付金事業のご案内",
+  "name": "【鳴門市】ひとり親家庭等生活支援給付金事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -10689,7 +10518,7 @@
  },
  {
   "id": "lc-025d79489166",
-  "name": "【受付開始】西条市移住者住宅改修支援事業費補助金のご案内",
+  "name": "【受付開始】西条市移住者住宅改修支援事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -10714,60 +10543,8 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-5cfd9525ff65",
-  "name": "【西条市】※受付終了※【ひとり親世帯】令和5年度 低所得の子育て世帯生活支援特別給付金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child",
-   "medical_life"
-  ],
-  "summary": "） ひとり親世帯以外の世帯の方はこちら（別ページ） （1）令和5年3月分の児童扶養手当の支給を受けている方 （申請不要） 令和5年2月28日までに児童扶養手当の資格を喪失した場合は、支給の対象となりません。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "西条市",
-  "officialUrl": "https://www.city.saijo.ehime.jp/soshiki/kosodateshien/r5kosodatekyuuhukin-01.html",
-  "window": "西条市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "愛媛県"
-  ],
-  "cities": [
-   "西条市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-8608165c35db",
-  "name": "【西条市】※受付終了※【ひとり親世帯以外】令和5年度 低所得の子育て世帯生活支援特別給付金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child",
-   "medical_life"
-  ],
-  "summary": "1. 支給対象者 以下（1）（2）のいずれかに該当する方 ※ ひとり親世帯分の子育て世帯生活支援特別給付金 を受給した方は対象となりません。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "西条市",
-  "officialUrl": "https://www.city.saijo.ehime.jp/soshiki/kosodateshien/r5kosodatekyuuhukin-02.html",
-  "window": "西条市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "愛媛県"
-  ],
-  "cities": [
-   "西条市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-72f5c1855a13",
-  "name": "【西条市】【募集を締め切りました】中小企業等デジタル基盤強化事業費補助金の募集終了のお知らせ",
+  "name": "【西条市】【募集を締め切りました】中小企業等デジタル基盤強化事業費補助金の募集終了",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -11200,7 +10977,7 @@
  },
  {
   "id": "lc-91b1990a827b",
-  "name": "【長岡市】住居確保給付金（家賃補助）のご案内",
+  "name": "【長岡市】住居確保給付金（家賃補助）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11276,7 +11053,7 @@
  },
  {
   "id": "lc-be2bed3d1761",
-  "name": "【長岡市】空き家バンク登録・成約促進事業補助金のお知らせ",
+  "name": "【長岡市】空き家バンク登録・成約促進事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11376,7 +11153,7 @@
  },
  {
   "id": "lc-a1ae946cfe0b",
-  "name": "長岡市移住支援金について",
+  "name": "長岡市移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11428,7 +11205,7 @@
  },
  {
   "id": "lc-ba7b7b1de4c1",
-  "name": "【八丈町】出産祝金のご案内",
+  "name": "【八丈町】出産祝金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11453,7 +11230,7 @@
  },
  {
   "id": "lc-2372cad5bb8f",
-  "name": "【八丈町】高齢者スマートフォン購入費助成事業について",
+  "name": "【八丈町】高齢者スマートフォン購入費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11833,7 +11610,7 @@
  },
  {
   "id": "lc-34d04cd5a140",
-  "name": "【東大和市】マル乳・子・青・親医療費助成制度の医療費返還について",
+  "name": "【東大和市】マル乳・子・青・親医療費助成制度の医療費返還",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11908,7 +11685,7 @@
  },
  {
   "id": "lc-ee194bd6782e",
-  "name": "【瑞穂町】「食料品等物価高騰対策家計応援金」事業等について",
+  "name": "【瑞穂町】「食料品等物価高騰対策家計応援金」事業等",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11933,7 +11710,7 @@
  },
  {
   "id": "lc-0705f7d067af",
-  "name": "【瑞穂町】【受付終了】食料品等物価高騰対策家計応援金について",
+  "name": "【瑞穂町】【受付終了】食料品等物価高騰対策家計応援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -11954,7 +11731,8 @@
    "瑞穂町"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-e47a7b6bf692",
@@ -12186,7 +11964,7 @@
  },
  {
   "id": "lc-5ccf8d9fec92",
-  "name": "葛飾区外国人学校児童・生徒保護者負担軽減補助金について",
+  "name": "葛飾区外国人学校児童・生徒保護者負担軽減補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -12338,7 +12116,7 @@
  },
  {
   "id": "lc-617c7f49cdc0",
-  "name": "【青梅市】私立学校等へ通学中の児童生徒の皆さんへ 給食費相当額給付金のお知らせ",
+  "name": "【青梅市】私立学校等へ通学中の児童生徒の皆さんへ 給食費相当額給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -12517,7 +12295,7 @@
  },
  {
   "id": "lc-9731a5b19a3c",
-  "name": "【壬生町】令和８年度 犬猫の不妊手術費補助金について",
+  "name": "【壬生町】令和８年度 犬猫の不妊手術費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -12592,7 +12370,7 @@
  },
  {
   "id": "lc-86d27b27fd91",
-  "name": "【壬生町】重度心身障害者医療費助成制度のお知らせ",
+  "name": "【壬生町】重度心身障害者医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -12795,58 +12573,6 @@
   "status": "ended"
  },
  {
-  "id": "lc-db75942b3b0d",
-  "name": "【本部町】令和5年度 低所得の子育て世帯生活支援特別給付金（ひとり親世帯以外分）のご案内",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child",
-   "medical_life"
-  ],
-  "summary": "公開日 2023/06/19 食費等の物価高騰に直面し、影響を特に受ける低所得の子育て世帯に対し、その実情を踏まえた生活の支援を行う観点から、特別給付金 （ひとり親世帯以外分） を支給します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "本部町",
-  "officialUrl": "https://www.town.motobu.okinawa.jp/doc/2023111600141/",
-  "window": "本部町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "沖縄県"
-  ],
-  "cities": [
-   "本部町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-e6a7c3da7dcd",
-  "name": "【本部町】令和5年度 低所得の子育て世帯生活支援特別給付金（ひとり親世帯分）のご案内",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child",
-   "medical_life"
-  ],
-  "summary": "公開日 2023/06/01 食費等の物価高騰に直面し、影響を受ける低所得の子育て世帯に対し、その実情を踏まえた生活支援を行う観点から、特別給付金 （ひとり親世帯分） を支給します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "本部町",
-  "officialUrl": "https://www.town.motobu.okinawa.jp/doc/2023110700019/",
-  "window": "本部町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "沖縄県"
-  ],
-  "cities": [
-   "本部町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-963c5b80da74",
   "name": "【本部町】重度心身障害者(児)医療費助成",
   "audience": "individual",
@@ -12949,7 +12675,7 @@
  },
  {
   "id": "lc-a872f74be1ff",
-  "name": "沖縄市不妊治療費助成事業について",
+  "name": "沖縄市不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13020,7 +12746,8 @@
    "守山市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-d4fd2a5de77f",
@@ -13049,7 +12776,7 @@
  },
  {
   "id": "lc-96f9966fed83",
-  "name": "【米原市】「スマートエコハウス（住宅用太陽光発電・蓄電池・高効率給湯器・置き配ボックス等）の購入」補助金について",
+  "name": "【米原市】「スマートエコハウス（住宅用太陽光発電・蓄電池・高効率給湯器・置き配ボックス等）の購入」補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13150,7 +12877,7 @@
  },
  {
   "id": "lc-3a32dd0ec262",
-  "name": "【米原市】木造住宅の耐震補助制度について",
+  "name": "【米原市】木造住宅の耐震補助制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13176,7 +12903,7 @@
  },
  {
   "id": "lc-a7c6b602176f",
-  "name": "【米原市】福祉医療費助成制度について",
+  "name": "【米原市】福祉医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13277,7 +13004,7 @@
  },
  {
   "id": "lc-ccdbf7ad0dc4",
-  "name": "米原市国民健康保険子育て世帯応援金について",
+  "name": "米原市国民健康保険子育て世帯応援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13328,7 +13055,7 @@
  },
  {
   "id": "lc-8cdc36111ad2",
-  "name": "【近江八幡市】フリースクール等民間施設利用児童生徒支援補助金について",
+  "name": "【近江八幡市】フリースクール等民間施設利用児童生徒支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13429,7 +13156,7 @@
  },
  {
   "id": "lc-3afbc4d133d0",
-  "name": "【令和8年度期限】益城町不妊治療費助成事業・旧制度の経過措置について",
+  "name": "【令和8年度期限】益城町不妊治療費助成事業・旧制度の経過措置",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13530,7 +13257,7 @@
  },
  {
   "id": "lc-782626970698",
-  "name": "益城町中小企業融資金利子補給制度について",
+  "name": "益城町中小企業融資金利子補給制度",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -13581,7 +13308,7 @@
  },
  {
   "id": "lc-b836de26aedb",
-  "name": "中能登町不妊治療費助成事業のご案内",
+  "name": "中能登町不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13656,7 +13383,7 @@
  },
  {
   "id": "lc-e17d60c32a00",
-  "name": "金沢市農業水利施設電気料金高騰特別対策支援金の申請について",
+  "name": "金沢市農業水利施設電気料金高騰特別対策支援金の申請",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -13859,7 +13586,7 @@
  },
  {
   "id": "lc-6a697b8cf206",
-  "name": "ひとり親家庭等医療費助成制度について｜越前町公式ホームページ",
+  "name": "【越前町】ひとり親家庭等医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13885,7 +13612,7 @@
  },
  {
   "id": "lc-f762fa6eb342",
-  "name": "創業支援対策事業利子補給制度について｜越前町公式ホームページ",
+  "name": "【越前町】創業支援対策事業利子補給制度",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -13911,7 +13638,7 @@
  },
  {
   "id": "lc-041e1bb40b93",
-  "name": "東京圏からのＵＩターン者に移住支援金を支給します｜越前町公式ホームページ",
+  "name": "【越前町】東京圏からのＵＩターン者に移住支援金を支給します",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13936,7 +13663,7 @@
  },
  {
   "id": "lc-ca739be2266e",
-  "name": "福井県外からのＵＩターン者に移住支援金を支給します｜越前町公式ホームページ",
+  "name": "【越前町】福井県外からのＵＩターン者に移住支援金を支給します",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -13961,7 +13688,7 @@
  },
  {
   "id": "lc-9ba5b8834a74",
-  "name": "起業・創業促進支援事業奨励金のご案内｜越前町公式ホームページ",
+  "name": "【越前町】起業・創業促進支援事業奨励金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -13986,7 +13713,7 @@
  },
  {
   "id": "lc-f0cbadcb5df4",
-  "name": "越前町不妊治療費助成事業のご案内｜越前町公式ホームページ",
+  "name": "越前町不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14036,7 +13763,7 @@
  },
  {
   "id": "lc-ace31d955c35",
-  "name": "【みやこ町】造血細胞移植後定期予防接種ワクチン再接種費用補助事業について",
+  "name": "【みやこ町】造血細胞移植後定期予防接種ワクチン再接種費用補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14061,7 +13788,7 @@
  },
  {
   "id": "lc-7599ccaeb56b",
-  "name": "【みやこ町】高齢者補聴器購入費助成のご案内",
+  "name": "【みやこ町】高齢者補聴器購入費助成",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14087,7 +13814,7 @@
  },
  {
   "id": "lc-f04a594f78d9",
-  "name": "みやこ町こどもの居場所支援事業補助金について",
+  "name": "みやこ町こどもの居場所支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14187,7 +13914,7 @@
  },
  {
   "id": "lc-885018737150",
-  "name": "小竹町畜産配合飼料購入費補助金の交付について",
+  "name": "小竹町畜産配合飼料購入費補助金の交付",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -14263,7 +13990,7 @@
  },
  {
   "id": "lc-05c1e0ee55a4",
-  "name": "【苅田町】保育士・幼稚園教諭等就職支援金について",
+  "name": "【苅田町】保育士・幼稚園教諭等就職支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14490,7 +14217,7 @@
  },
  {
   "id": "lc-7d5b100109c4",
-  "name": "【いわき市】\"フラシティ・ナース\"移住支援金について",
+  "name": "【いわき市】\"フラシティ・ナース\"移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14566,7 +14293,7 @@
  },
  {
   "id": "lc-520edfdc97b6",
-  "name": "【いわき市】ひとり親家庭等応援金について",
+  "name": "【いわき市】ひとり親家庭等応援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14616,7 +14343,7 @@
  },
  {
   "id": "lc-d57616081cf2",
-  "name": "【いわき市】令和５年台風第13号の被害に伴う浄化槽整備事業補助金について",
+  "name": "【いわき市】令和５年台風第13号の被害に伴う浄化槽整備事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14641,7 +14368,7 @@
  },
  {
   "id": "lc-3237b22293f2",
-  "name": "【いわき市】子どもインフルエンザ予防接種助成事業について",
+  "name": "【いわき市】子どもインフルエンザ予防接種助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14744,7 +14471,7 @@
  },
  {
   "id": "lc-293014100e22",
-  "name": "いわき市小児慢性特定疾病医療費助成制度について",
+  "name": "いわき市小児慢性特定疾病医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14794,7 +14521,7 @@
  },
  {
   "id": "lc-7a5c28ecf10c",
-  "name": "令和８年度いわき市浄化槽整備事業補助金について",
+  "name": "令和８年度いわき市浄化槽整備事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14819,7 +14546,7 @@
  },
  {
   "id": "lc-92de3ca9c3f3",
-  "name": "【塙町】こども医療費助成制度について",
+  "name": "【塙町】こども医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -14895,7 +14622,7 @@
  },
  {
   "id": "lc-13b6a102a03d",
-  "name": "【塙町】福島県就職氷河期世代雇用促進奨励金について",
+  "name": "【塙町】福島県就職氷河期世代雇用促進奨励金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -14995,7 +14722,7 @@
  },
  {
   "id": "lc-610ff55e1152",
-  "name": "塙町内企業就職者就職支援金制度のご案内",
+  "name": "塙町内企業就職者就職支援金制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15045,7 +14772,7 @@
  },
  {
   "id": "lc-cb519e14a2ed",
-  "name": "塙町結婚御祝金について",
+  "name": "塙町結婚御祝金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15070,7 +14797,7 @@
  },
  {
   "id": "lc-97049341077a",
-  "name": "塙町高齢者外出支援タクシー利用料金助成事業について",
+  "name": "塙町高齢者外出支援タクシー利用料金助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15120,34 +14847,8 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-4904268866d2",
-  "name": "【広野町】乳幼児・児童医療費助成制度のお知らせ",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life",
-   "marriage_child"
-  ],
-  "summary": "自己負担金額が21,000円以上の場合には、窓口で医療費の個人負担金を支払ったあと、広野町役場こども家庭課へ助成申請をしてください。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "広野町",
-  "officialUrl": "https://www.town.hirono.fukushima.jp/iryoufukushi/josei/1001917.html",
-  "window": "広野町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "福島県"
-  ],
-  "cities": [
-   "広野町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-9b3a9b2e441e",
-  "name": "【広野町】福島県観光関連事業者等観光コンテンツ造成支援事業補助金について",
+  "name": "【広野町】福島県観光関連事業者等観光コンテンツ造成支援事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -15197,7 +14898,7 @@
  },
  {
   "id": "lc-f4e39df1e948",
-  "name": "【泉崎村】こども医療費助成制度について",
+  "name": "【泉崎村】こども医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15223,7 +14924,7 @@
  },
  {
   "id": "lc-7f42b5fc7c79",
-  "name": "【泉崎村】ひとり親家庭医療費助成について",
+  "name": "【泉崎村】ひとり親家庭医療費助成",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15324,7 +15025,7 @@
  },
  {
   "id": "lc-fb7d27c3eb3e",
-  "name": "【泉崎村】家庭用生ごみ処理機購入助成金について",
+  "name": "【泉崎村】家庭用生ごみ処理機購入助成金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15579,7 +15280,7 @@
  },
  {
   "id": "lc-84fbf613a7c4",
-  "name": "ひとり親家庭医療費助成制度｜石川町",
+  "name": "【石川町】ひとり親家庭医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15605,7 +15306,7 @@
  },
  {
   "id": "lc-84c73378a109",
-  "name": "子育て世帯・若者世帯住宅取得支援事業補助金のご案内｜石川町",
+  "name": "【石川町】子育て世帯・若者世帯住宅取得支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15631,7 +15332,7 @@
  },
  {
   "id": "lc-b28cd790b21a",
-  "name": "石川町介護職員初任者研修受講補助金｜石川町",
+  "name": "石川町介護職員初任者研修受講補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15656,7 +15357,7 @@
  },
  {
   "id": "lc-2bdc709a8752",
-  "name": "石川町保育士確保対策事業補助金（住宅補助金）のご案内 ｜石川町",
+  "name": "石川町保育士確保対策事業補助金（住宅補助金）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15681,7 +15382,7 @@
  },
  {
   "id": "lc-411e876df89d",
-  "name": "石川町妊産婦医療費助成制度について｜石川町",
+  "name": "石川町妊産婦医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15706,7 +15407,7 @@
  },
  {
   "id": "lc-d06c09b91ca2",
-  "name": "石川町特定不妊治療費助成事業のお知らせ｜石川町",
+  "name": "石川町特定不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15731,7 +15432,7 @@
  },
  {
   "id": "lc-d21fc26e1495",
-  "name": "石川町移住定住促進家賃補助金｜石川町",
+  "name": "石川町移住定住促進家賃補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15756,7 +15457,7 @@
  },
  {
   "id": "lc-79a8351f4e2f",
-  "name": "重度心身障害者医療費助成制度｜石川町",
+  "name": "【石川町】重度心身障害者医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15781,7 +15482,7 @@
  },
  {
   "id": "lc-d4a037a1b434",
-  "name": "高齢者タクシー・温泉助成事業実証実験について｜石川町",
+  "name": "【石川町】高齢者タクシー・温泉助成事業実証実験",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15806,7 +15507,7 @@
  },
  {
   "id": "lc-f0e1f5ea2437",
-  "name": "【由利本荘市】あきた出産・子育て応援給付金について",
+  "name": "【由利本荘市】あきた出産・子育て応援給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15831,7 +15532,7 @@
  },
  {
   "id": "lc-958cbe9bb387",
-  "name": "【由利本荘市】がん患者医療用補正具等購入費助成事業について",
+  "name": "【由利本荘市】がん患者医療用補正具等購入費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15856,7 +15557,7 @@
  },
  {
   "id": "lc-46d80df0d59c",
-  "name": "【由利本荘市】予防接種助成金交付申請について",
+  "name": "【由利本荘市】予防接種助成金交付申請",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -15906,7 +15607,7 @@
  },
  {
   "id": "lc-9b14def926f4",
-  "name": "【由利本荘市】浄化槽設置整備事業補助金のご案内",
+  "name": "【由利本荘市】浄化槽設置整備事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16082,7 +15783,7 @@
  },
  {
   "id": "lc-7335312131ab",
-  "name": "【板倉町】板倉ニュータウン移住支援金について",
+  "name": "【板倉町】板倉ニュータウン移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16132,7 +15833,7 @@
  },
  {
   "id": "lc-6002f15288eb",
-  "name": "板倉町結婚新生活支援補助金について",
+  "name": "板倉町結婚新生活支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16259,7 +15960,7 @@
  },
  {
   "id": "lc-9623a1261071",
-  "name": "桐生市地方就職支援補助金｜桐生市ホームページ",
+  "name": "桐生市地方就職支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16285,7 +15986,7 @@
  },
  {
   "id": "lc-8e4f08f62db0",
-  "name": "桐生市移住支援補助金｜桐生市ホームページ",
+  "name": "桐生市移住支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16361,7 +16062,7 @@
  },
  {
   "id": "lc-6709092298e8",
-  "name": "【榛東村】令和8年度地方就職学生支援金のご案内",
+  "name": "【榛東村】令和8年度地方就職学生支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16387,7 +16088,7 @@
  },
  {
   "id": "lc-70b5a6f55688",
-  "name": "【榛東村】認知症診断費用助成事業のご案内",
+  "name": "【榛東村】認知症診断費用助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16488,7 +16189,7 @@
  },
  {
   "id": "lc-28af5773eb88",
-  "name": "【甘楽町】「出産・子育て応援給付金」のお知らせ",
+  "name": "【甘楽町】「出産・子育て応援給付金」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16537,88 +16238,8 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-b4b5897be046",
-  "name": "【甘楽町】令和５年度子育て世帯生活支援特別給付金（加算分）について ※受付は終了しました",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life",
-   "marriage_child"
-  ],
-  "summary": "7万円給付金の対象世帯 原則、手続き不要です 2月26日より、7万円給付金を支給済みの世帯へ子育て世帯生活支援特別給付金（加算分）の支給のお知らせを発送しております。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "甘楽町",
-  "officialUrl": "https://www.town.kanra.lg.jp/kenkou/kodomo/news/20240208160809.html",
-  "window": "甘楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "甘楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
- },
- {
-  "id": "lc-eaf50a3ade51",
-  "name": "【甘楽町】令和６年度子育て世帯生活支援特別給付金（加算分）について ※受付は終了しました",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life",
-   "marriage_child"
-  ],
-  "summary": "※国の「物価高騰対応重点支援地方創生臨時交付金」を活用しております。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "甘楽町",
-  "officialUrl": "https://www.town.kanra.lg.jp/kenkou/kodomo/news/20240614155302.html",
-  "window": "甘楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "甘楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
- },
- {
-  "id": "lc-9fa3d769260f",
-  "name": "【甘楽町】令和６年度子育て世帯生活支援特別給付金（２万円）について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life",
-   "marriage_child"
-  ],
-  "summary": "いて 最終更新日：2025年05月07日 エネルギー・食料品価格等の物価高騰による負担が特に大きい「令和６年度低所得世帯支援給付金（３万円）」の給付対象となる世帯のうち、子育て世帯に対して加算金（児童１人あたり２万円）を支給します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "甘楽町",
-  "officialUrl": "https://www.town.kanra.lg.jp/kenkou/kodomo/news/20250225114322.html",
-  "window": "甘楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "甘楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-4ac11de64709",
-  "name": "【甘楽町】出産祝い金のご案内",
+  "name": "【甘楽町】出産祝い金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16668,7 +16289,7 @@
  },
  {
   "id": "lc-8dc79dee07d3",
-  "name": "【甘楽町】家庭用生ごみ処理機設置補助金をご利用ください",
+  "name": "【甘楽町】家庭用生ごみ処理機設置補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16718,7 +16339,7 @@
  },
  {
   "id": "lc-b5cee9b29fde",
-  "name": "【甘楽町】空き家リフォーム補助金について",
+  "name": "【甘楽町】空き家リフォーム補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16743,7 +16364,7 @@
  },
  {
   "id": "lc-a7a204bd2ca7",
-  "name": "【甘楽町】障害者職場実習補助金について",
+  "name": "【甘楽町】障害者職場実習補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16768,7 +16389,7 @@
  },
  {
   "id": "lc-2173e107f599",
-  "name": "甘楽町こども食堂支援事業補助金のご案内",
+  "name": "甘楽町こども食堂支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -16842,159 +16463,6 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-eea400df99a6",
-  "name": "【邑楽町】【受付終了】物価高騰対応給付金【令和5年度均等割のみ課税給付】について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "更新日：2024年6月1日 デフレ完全脱却のための総合経済対策として、住民税均等割のみ課税の世帯と住民税均等割のみ課税と非課税の方で構成される世帯に対し、支給することが決定されました。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "邑楽町",
-  "officialUrl": "https://www.town.ora.gunma.jp/s020/r5_bukkakotokyufukin.html",
-  "window": "邑楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "邑楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-d4edf252ddc8",
-  "name": "【邑楽町】【受付終了】物価高騰対応給付金【令和5年度子ども加算】について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life",
-   "marriage_child"
-  ],
-  "summary": "新日：2024年6月1日 デフレ完全脱却のための総合経済対策とし、住民税非課税世帯・住民税均等割のみ課税・住民税均等割のみ課税と非課税で構成される世帯で18歳以下の児童を扶養している世帯に対し、児童1人あたり5万円を追加支給することが決定さ",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "邑楽町",
-  "officialUrl": "https://www.town.ora.gunma.jp/s020/kinkyuushienkyuufukin.html",
-  "window": "邑楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "邑楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-e5cb5eef047f",
-  "name": "【邑楽町】【受付終了】物価高騰対応給付金【令和6年度こども加算】について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life",
-   "marriage_child"
-  ],
-  "summary": "更新日：2025年1月10日 デフレ完全脱却のための総合経済対策とし、新たに令和6年度の住民税が非課税となる世帯及び住民税均等割のみ課税となる世帯で18歳以下の児童を扶養している世帯に対し、児童1人あたり5万円を追加支給することが決定されま",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "邑楽町",
-  "officialUrl": "https://www.town.ora.gunma.jp/s020/newinfo/R6kodomokasan.html",
-  "window": "邑楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "邑楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-3f10d2747f99",
-  "name": "【邑楽町】【受付終了】物価高騰対応給付金【令和6年度非課税化給付または均等割のみ課税化給付】について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "更新日：2025年1月10日 デフレ完全脱却のための総合経済対策として、新たに令和6年度の住民税が非課税となる世帯及び住民税均等割のみ課税となる世帯に対し、1世帯あたり10万円を支給することが決定されました。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "邑楽町",
-  "officialUrl": "https://www.town.ora.gunma.jp/s020/newinfo/r6_bukkakotokyufukin.html",
-  "window": "邑楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "邑楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-40afe52268a9",
-  "name": "【邑楽町】【受付終了】物価高騰対策給付金【令和6年度こども加算】",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life",
-   "marriage_child"
-  ],
-  "summary": "更新日：2026年1月9日 国民の安心・安全と持続的な成長に向けた総合経済対策において、令和6年度の住民税が非課税の世帯で 18歳以下の児童を扶養している世帯に対し、児童1人あたり2万円を追加支給することが決定されました。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "邑楽町",
-  "officialUrl": "https://www.town.ora.gunma.jp/s020/20241212143414.html",
-  "window": "邑楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "邑楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-6e4148f3342f",
-  "name": "【邑楽町】【受付終了】物価高騰対策給付金【令和6年度非課税給付】",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "更新日：2026年1月9日 国民の安心・安全と持続的な成長に向けた総合経済対策において、令和6年度の住民税が非課税の世帯に対し、1世帯あたり3万円を支給することが決定されました。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "邑楽町",
-  "officialUrl": "https://www.town.ora.gunma.jp/s020/20241211112655.html",
-  "window": "邑楽町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "群馬県"
-  ],
-  "cities": [
-   "邑楽町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-1cd1b320aa20",
   "name": "【邑楽町】住宅リフォーム補助金制度",
   "audience": "individual",
@@ -17021,7 +16489,7 @@
  },
  {
   "id": "lc-6556145e36ed",
-  "name": "【邑楽町】出産祝金について",
+  "name": "【邑楽町】出産祝金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17097,7 +16565,7 @@
  },
  {
   "id": "lc-0bb5716a4255",
-  "name": "邑楽町住宅用太陽光発電システム設置費補助金について",
+  "name": "邑楽町住宅用太陽光発電システム設置費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17324,7 +16792,7 @@
  },
  {
   "id": "lc-cd31d1768f23",
-  "name": "【大洗町】補聴器購入費助成事業について",
+  "name": "【大洗町】補聴器購入費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17500,7 +16968,7 @@
  },
  {
   "id": "lc-f7647aae23e8",
-  "name": "大洗町居宅要介護者支援事業(紙おむつ等購入費助成事業)について",
+  "name": "大洗町居宅要介護者支援事業(紙おむつ等購入費助成事業)",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17525,7 +16993,7 @@
  },
  {
   "id": "lc-8c3f74a5cfae",
-  "name": "【潮来市】【ひとり親】自立支援教育訓練給付金について",
+  "name": "【潮来市】【ひとり親】自立支援教育訓練給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17551,7 +17019,7 @@
  },
  {
   "id": "lc-6467a6f75c81",
-  "name": "【潮来市】【ひとり親】高等職業訓練促進給付金について",
+  "name": "【潮来市】【ひとり親】高等職業訓練促進給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17576,7 +17044,7 @@
  },
  {
   "id": "lc-0b388956b6b2",
-  "name": "令和８年度潮来市創業者支援事業補助金について",
+  "name": "令和８年度潮来市創業者支援事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -17627,7 +17095,7 @@
  },
  {
   "id": "lc-fb587f0b1f72",
-  "name": "茨城町不妊治療費助成事業のご案内",
+  "name": "茨城町不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17678,7 +17146,7 @@
  },
  {
   "id": "lc-6fb84152b07c",
-  "name": "【鉾田市】令和8年度 販路開拓・拡大事業補助金、中小企業等人材育成補助金について",
+  "name": "【鉾田市】令和8年度 販路開拓・拡大事業補助金、中小企業等人材育成補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -17704,7 +17172,7 @@
  },
  {
   "id": "lc-4357602d6c81",
-  "name": "【鉾田市】危険ブロック塀等撤去補助事業について",
+  "name": "【鉾田市】危険ブロック塀等撤去補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17730,7 +17198,7 @@
  },
  {
   "id": "lc-237eae62d145",
-  "name": "【鉾田市】木造住宅の耐震診断士派遣と耐震診断及び耐震改修の補助制度について",
+  "name": "【鉾田市】木造住宅の耐震診断士派遣と耐震診断及び耐震改修の補助制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17755,7 +17223,7 @@
  },
  {
   "id": "lc-87382c4491de",
-  "name": "【鉾田市】空家等解体補助事業について",
+  "name": "【鉾田市】空家等解体補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -17931,60 +17399,8 @@
   "status": "ended"
  },
  {
-  "id": "lc-c1841d792d45",
-  "name": "【龍ケ崎市】【受付は終了しました】令和6年度物価高騰対応給付金（住民税均等割のみ課税化給付分）について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "申告を行った際に渡される申告書控え等を給付金窓口に提出し、支給対象世帯であることが確認できた後に、 確認書を発行 します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "龍ケ崎市",
-  "officialUrl": "https://www.city.ryugasaki.ibaraki.jp/kurashi/kyufu/bukkakoutou_kinto.html",
-  "window": "龍ケ崎市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "茨城県"
-  ],
-  "cities": [
-   "龍ケ崎市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
- },
- {
-  "id": "lc-d4db022624aa",
-  "name": "【龍ケ崎市】【受付は終了しました】令和6年度物価高騰対応給付金（住民税非課税化給付分）について",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "medical_life"
-  ],
-  "summary": "申告を行った際に渡される申告書控え等を給付金窓口に提出し、支給対象世帯であることが確認できた後に、 確認書を発行 します。",
-  "amountText": null,
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "龍ケ崎市",
-  "officialUrl": "https://www.city.ryugasaki.ibaraki.jp/kurashi/kyufu/bukkakoutou_hikazei.html",
-  "window": "龍ケ崎市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "茨城県"
-  ],
-  "cities": [
-   "龍ケ崎市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20",
-  "status": "ended"
- },
- {
   "id": "lc-c7b104a7de1e",
-  "name": "【龍ケ崎市】【受付は終了しました】物価高騰対応給付金（住民税均等割のみ課税分）について",
+  "name": "【龍ケ崎市】【受付は終了しました】物価高騰対応給付金（住民税均等割のみ課税分）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18010,7 +17426,7 @@
  },
  {
   "id": "lc-3941de89a719",
-  "name": "【龍ケ崎市】【受付は終了しました】重点支援地方給付金（こども加算分）について",
+  "name": "【龍ケ崎市】【受付は終了しました】重点支援地方給付金（こども加算分）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18164,7 +17580,7 @@
  },
  {
   "id": "lc-f9393170238f",
-  "name": "移住支援金「龍ケ崎市わくわく茨城生活実現事業」のご案内",
+  "name": "移住支援金「龍ケ崎市わくわく茨城生活実現事業」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18290,7 +17706,7 @@
  },
  {
   "id": "lc-bad13a4c285d",
-  "name": "壱岐市移住者住宅等支援事業補助金について",
+  "name": "壱岐市移住者住宅等支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18365,7 +17781,7 @@
  },
  {
   "id": "lc-91a2d349c693",
-  "name": "【島原市】移住促進空き家改修費補助金について",
+  "name": "【島原市】移住促進空き家改修費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18416,7 +17832,7 @@
  },
  {
   "id": "lc-8f4c5ab5e258",
-  "name": "【申請受付を終了しました】島原市小規模省エネルギー設備導入補助金について",
+  "name": "【申請受付を終了しました】島原市小規模省エネルギー設備導入補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18442,7 +17858,7 @@
  },
  {
   "id": "lc-4881b7ea077c",
-  "name": "【川棚町】乳幼児・子ども・ひとり親家庭・寡婦医療費助成制度について",
+  "name": "【川棚町】乳幼児・子ども・ひとり親家庭・寡婦医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18518,7 +17934,7 @@
  },
  {
   "id": "lc-ae44bae3466d",
-  "name": "【川棚町】移住支援金制度について",
+  "name": "【川棚町】移住支援金制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18568,7 +17984,7 @@
  },
  {
   "id": "lc-ffac912f38df",
-  "name": "川棚町の保育料完全無償化と副食費助成について",
+  "name": "川棚町の保育料完全無償化と副食費助成",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18593,7 +18009,7 @@
  },
  {
   "id": "lc-2601bfd45ea4",
-  "name": "川棚町創業促進支援事業補助金について[事業者向け情報]｜川棚町",
+  "name": "川棚町創業促進支援事業補助金について[事業者向け情報]",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -18869,7 +18285,7 @@
  },
  {
   "id": "lc-924ea2f6110e",
-  "name": "【中野市】福祉医療費給付金制度について",
+  "name": "【中野市】福祉医療費給付金制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18894,7 +18310,7 @@
  },
  {
   "id": "lc-c2e2d8502ac3",
-  "name": "【中野市】雨水貯留施設(雨水タンク)設置費助成制度のご案内",
+  "name": "【中野市】雨水貯留施設(雨水タンク)設置費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -18944,7 +18360,7 @@
  },
  {
   "id": "lc-48dbfb718d02",
-  "name": "中野市出産・子育て応援給付金のご案内",
+  "name": "中野市出産・子育て応援給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19070,7 +18486,7 @@
  },
  {
   "id": "lc-c98a05c24c45",
-  "name": "【木曽町】保険証廃止に伴う「福祉医療費助成制度」手続き内容の変更について",
+  "name": "【木曽町】保険証廃止に伴う「福祉医療費助成制度」手続き内容の変更",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19095,7 +18511,7 @@
  },
  {
   "id": "lc-4eb5450152d1",
-  "name": "【松川村】がん患者へのアピアランスケア助成事業について",
+  "name": "【松川村】がん患者へのアピアランスケア助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19145,7 +18561,7 @@
  },
  {
   "id": "lc-821cc5a54007",
-  "name": "【松川村】住宅の耐震診断・耐震改修工事・除却工事の補助金について",
+  "name": "【松川村】住宅の耐震診断・耐震改修工事・除却工事の補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19170,7 +18586,7 @@
  },
  {
   "id": "lc-c6bac33d48b2",
-  "name": "【松川村】生ごみ処理機等設置事業補助金の申請について",
+  "name": "【松川村】生ごみ処理機等設置事業補助金の申請",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19245,7 +18661,7 @@
  },
  {
   "id": "lc-c518a5303195",
-  "name": "松川村商工会創業支援補助金制度について",
+  "name": "松川村商工会創業支援補助金制度",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -19270,7 +18686,7 @@
  },
  {
   "id": "lc-3ae3099d94e7",
-  "name": "松川村軽度・中等度難聴児補聴器購入費等助成事業について",
+  "name": "松川村軽度・中等度難聴児補聴器購入費等助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19295,7 +18711,7 @@
  },
  {
   "id": "lc-6d214e0fe8eb",
-  "name": "松川村高齢者補聴器購入費補助金について",
+  "name": "松川村高齢者補聴器購入費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19396,7 +18812,7 @@
  },
  {
   "id": "lc-83c2b3498f15",
-  "name": "令和8年度松本市中小企業制度融資利子補給に係る市税調査の同意について",
+  "name": "令和8年度松本市中小企業制度融資利子補給に係る市税調査の同意",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -19472,7 +18888,7 @@
  },
  {
   "id": "lc-764715e51685",
-  "name": "【飯島町】出産祝い金交付事業について",
+  "name": "【飯島町】出産祝い金交付事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19622,7 +19038,7 @@
  },
  {
   "id": "lc-a39fe1f55767",
-  "name": "出産祝金・育児支援金｜麻績村",
+  "name": "【麻績村】出産祝金・育児支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19647,7 +19063,7 @@
  },
  {
   "id": "lc-4791356fcd3a",
-  "name": "結婚新生活支援事業（地域少子化対策重点推進補助事業）について｜麻績村",
+  "name": "【麻績村】結婚新生活支援事業（地域少子化対策重点推進補助事業）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19673,7 +19089,7 @@
  },
  {
   "id": "lc-2840fa084f3c",
-  "name": "麻績村住宅用太陽光発電システム設置事業補助金について｜麻績村",
+  "name": "麻績村住宅用太陽光発電システム設置事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19698,7 +19114,7 @@
  },
  {
   "id": "lc-8291a7760662",
-  "name": "麻績村高齢者補聴器購入費用助成事業について｜麻績村",
+  "name": "麻績村高齢者補聴器購入費用助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19775,7 +19191,7 @@
  },
  {
   "id": "lc-0f519f03999a",
-  "name": "【三沢市】軽度・中等度難聴者（成人）補聴器購入費助成事業について",
+  "name": "【三沢市】軽度・中等度難聴者（成人）補聴器購入費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -19875,31 +19291,6 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-cba3a711d684",
-  "name": "令和6年度にご提出いただいたメモリアルシートはこちら－三沢市結婚メモリアル助成金－",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child"
-  ],
-  "summary": "和6年度にご提出いただいたメモリアルシートはこちら－三沢市結婚メモリアル助成金－ --> 令和6年度にご提出いただいたメモリアルシートはこちら－三沢市結婚メモリアル助成金－ このページでは、令和6年度三沢市結婚メモリアル助成金をご利用いただ",
-  "amountText": "上限60万円",
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "三沢市",
-  "officialUrl": "https://www.city.misawa.lg.jp/index.cfm/27,56773,129,707,html",
-  "window": "三沢市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "青森県"
-  ],
-  "cities": [
-   "三沢市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-16b36ee71319",
   "name": "令和7年度にご提出いただいたメモリアルシートはこちら－三沢市結婚メモリアル助成金－",
   "audience": "individual",
@@ -19922,32 +19313,8 @@
    "三沢市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
-  "id": "lc-3b7843a2e77e",
-  "name": "令和8年度にご提出いただいたメモリアルシートはこちら－三沢市結婚メモリアル助成金－",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child"
-  ],
-  "summary": "和8年度にご提出いただいたメモリアルシートはこちら－三沢市結婚メモリアル助成金－ --> 令和8年度にご提出いただいたメモリアルシートはこちら－三沢市結婚メモリアル助成金－ このページでは、令和8年度三沢市結婚メモリアル助成金をご利用いただ",
-  "amountText": "上限60万円",
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "三沢市",
-  "officialUrl": "https://www.city.misawa.lg.jp/index.cfm/27,67277,129,707,html",
-  "window": "三沢市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "青森県"
-  ],
-  "cities": [
-   "三沢市"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-3ffb62f52f63",
@@ -20003,7 +19370,7 @@
  },
  {
   "id": "lc-2017861ad3b8",
-  "name": "横浜町ひとり親家庭等医療助成事業について",
+  "name": "横浜町ひとり親家庭等医療助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20028,7 +19395,7 @@
  },
  {
   "id": "lc-159b4998e841",
-  "name": "横浜町出産祝金支給のお知らせ",
+  "name": "横浜町出産祝金支給",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20053,7 +19420,7 @@
  },
  {
   "id": "lc-a9b5e51ecf55",
-  "name": "横浜町医療・福祉職子育て世帯移住支援金のご案内",
+  "name": "横浜町医療・福祉職子育て世帯移住支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20309,7 +19676,7 @@
  },
  {
   "id": "lc-7a1e5550771f",
-  "name": "【下田市】不妊治療助成事業について",
+  "name": "【下田市】不妊治療助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20460,7 +19827,7 @@
  },
  {
   "id": "lc-3da9b2f6fc5c",
-  "name": "下田市子育て支援給付金のご案内",
+  "name": "下田市子育て支援給付金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20511,7 +19878,7 @@
  },
  {
   "id": "lc-bd547442fc96",
-  "name": "下田市高等学校等通学費補助制度のお知らせ",
+  "name": "下田市高等学校等通学費補助制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20639,7 +20006,7 @@
  },
  {
   "id": "lc-1a3ed217a4a0",
-  "name": "【川根本町】合併処理浄化槽設置整備事業費補助金について",
+  "name": "【川根本町】合併処理浄化槽設置整備事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20767,7 +20134,7 @@
  },
  {
   "id": "lc-c5c3ab6f1d4d",
-  "name": "川根本町定住促進住宅建設事業費補助金について",
+  "name": "川根本町定住促進住宅建設事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20817,7 +20184,7 @@
  },
  {
   "id": "lc-bbe06226924f",
-  "name": "【裾野市】こども医療費助成に係るオンライン手続きについて",
+  "name": "【裾野市】こども医療費助成に係るオンライン手続き",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -20971,7 +20338,7 @@
  },
  {
   "id": "lc-c68f4066d029",
-  "name": "裾野市地方就職学生支援金のご案内",
+  "name": "裾野市地方就職学生支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21047,7 +20414,7 @@
  },
  {
   "id": "lc-aa852f81f321",
-  "name": "【綾川町】防災士資格取得補助金について",
+  "name": "【綾川町】防災士資格取得補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21072,7 +20439,7 @@
  },
  {
   "id": "lc-dbb6ec0afde4",
-  "name": "【募集終了】令和8年度 南国市木造住宅除却事業費補助金について",
+  "name": "【募集終了】令和8年度 南国市木造住宅除却事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21098,7 +20465,7 @@
  },
  {
   "id": "lc-02d1abbe3ff0",
-  "name": "【募集終了】令和8年度 南国市老朽住宅除却事業費補助金の募集について",
+  "name": "【募集終了】令和8年度 南国市老朽住宅除却事業費補助金の募集",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21150,7 +20517,7 @@
  },
  {
   "id": "lc-2ba7ea76bf51",
-  "name": "【南国市】子どもの季節性インフルエンザワクチン助成事業について",
+  "name": "【南国市】子どもの季節性インフルエンザワクチン助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21200,7 +20567,7 @@
  },
  {
   "id": "lc-60f7024773e4",
-  "name": "令和8年度 南国市中山間地域介護サービス確保対策事業費補助金について",
+  "name": "令和8年度 南国市中山間地域介護サービス確保対策事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21225,7 +20592,7 @@
  },
  {
   "id": "lc-33670a0e816f",
-  "name": "令和8年度南国市生ごみ処理器具購入補助金申請受付終了のお知らせ",
+  "name": "令和8年度南国市生ごみ処理器具購入補助金申請受付終了",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21246,11 +20613,12 @@
    "南国市"
   ],
   "deadline": null,
-  "fetchedAt": "2026-12-20"
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-be07bff2fdf6",
-  "name": "令和8年度南国市ＵＩＪターン移住支援補助金について",
+  "name": "令和8年度南国市ＵＩＪターン移住支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21276,7 +20644,7 @@
  },
  {
   "id": "lc-532c31c82988",
-  "name": "南国市住宅等耐震改修費補助金について",
+  "name": "南国市住宅等耐震改修費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21301,7 +20669,7 @@
  },
  {
   "id": "lc-fcd57118d9d7",
-  "name": "南国市物価高騰に関する緊急対策給付金（社会福祉施設等）について",
+  "name": "南国市物価高騰に関する緊急対策給付金（社会福祉施設等）",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21326,7 +20694,7 @@
  },
  {
   "id": "lc-96cd5adbe074",
-  "name": "ひとり親家庭医療費助成制度｜土佐町役場",
+  "name": "【土佐町】ひとり親家庭医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21352,7 +20720,7 @@
  },
  {
   "id": "lc-fa385b44ed80",
-  "name": "チャイルドシート助成金｜土佐町役場",
+  "name": "【土佐町】チャイルドシート助成金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21377,7 +20745,7 @@
  },
  {
   "id": "lc-f05dd8063dca",
-  "name": "乳幼児医療費助成制度｜土佐町役場",
+  "name": "【土佐町】乳幼児医療費助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21402,7 +20770,7 @@
  },
  {
   "id": "lc-d28674c9566f",
-  "name": "令和８年度土佐町省エネ家電等購入臨時補助金について｜土佐町役場",
+  "name": "令和８年度土佐町省エネ家電等購入臨時補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21428,7 +20796,7 @@
  },
  {
   "id": "lc-0d73c0fb08df",
-  "name": "出産費用の助成事業｜土佐町役場",
+  "name": "【土佐町】出産費用の助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21453,7 +20821,7 @@
  },
  {
   "id": "lc-2f9215ebb100",
-  "name": "土佐町マッチング応援事業補助金｜とさちょう 出会い・子育て",
+  "name": "土佐町マッチング応援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21478,7 +20846,7 @@
  },
  {
   "id": "lc-200b47f5f8d0",
-  "name": "土佐町出会い結婚支援事業費補助金のご案内｜土佐町役場",
+  "name": "土佐町出会い結婚支援事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21503,7 +20871,7 @@
  },
  {
   "id": "lc-4572f4a3731c",
-  "name": "土佐町地方創生移住支援事業補助金｜とさちょうどいい暮らし",
+  "name": "土佐町地方創生移住支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21528,7 +20896,7 @@
  },
  {
   "id": "lc-3d1676250676",
-  "name": "土佐町特定不妊治療費等助成制度｜土佐町役場",
+  "name": "土佐町特定不妊治療費等助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21553,7 +20921,7 @@
  },
  {
   "id": "lc-3dc426c4ac20",
-  "name": "土佐町移住促進事業費補助金｜とさちょうどいい暮らし",
+  "name": "土佐町移住促進事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21578,7 +20946,7 @@
  },
  {
   "id": "lc-beabfb6c0477",
-  "name": "土佐町移住促進引越支援事業補助金｜とさちょうどいい暮らし",
+  "name": "土佐町移住促進引越支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21602,33 +20970,8 @@
   "fetchedAt": "2026-12-20"
  },
  {
-  "id": "lc-93a90716840f",
-  "name": "土佐町移住促進引越支援事業補助金｜土佐町役場",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "moving"
-  ],
-  "summary": "土佐町情報ページ土佐町移住促進引越支援事業補助金",
-  "amountText": "上限10万円、補助率 1/2",
-  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
-  "agency": "土佐町",
-  "officialUrl": "https://www.town.tosa.kochi.jp/life/detail.php?hdnKey=229",
-  "window": "土佐町の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "source": "crawl",
-  "prefs": [
-   "高知県"
-  ],
-  "cities": [
-   "土佐町"
-  ],
-  "deadline": null,
-  "fetchedAt": "2026-12-20"
- },
- {
   "id": "lc-03554ab184c2",
-  "name": "妊産婦医療費助成事業｜土佐町役場",
+  "name": "【土佐町】妊産婦医療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21653,7 +20996,7 @@
  },
  {
   "id": "lc-f11c500a7be1",
-  "name": "猫不妊去勢手術費用助成金について｜土佐町役場",
+  "name": "【土佐町】猫不妊去勢手術費用助成金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21678,7 +21021,7 @@
  },
  {
   "id": "lc-389202e3691b",
-  "name": "移住・定住支援事業費補助金｜土佐町役場",
+  "name": "【土佐町】移住・定住支援事業費補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21703,7 +21046,7 @@
  },
  {
   "id": "lc-dc5f7a22053e",
-  "name": "結婚・出産・保育にかかわる各種助成、支援金｜土佐町役場",
+  "name": "【土佐町】結婚・出産・保育にかかわる各種助成、支援金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -21798,12 +21141,13 @@
   "cities": [
    "高知市"
   ],
-  "deadline": "2027-02-28",
-  "fetchedAt": "2026-12-20"
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
  },
  {
   "id": "lc-53bb55abff74",
-  "name": "【北栄町】スマート農業の導入を応援します！「スマート農業推進事業費補助金」のご案内",
+  "name": "【北栄町】スマート農業の導入を応援します！「スマート農業推進事業費補助金」",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -22005,7 +21349,7 @@
  },
  {
   "id": "lc-1982e0e7566e",
-  "name": "【志布志市】生ごみ処理機等に関する補助事業について",
+  "name": "【志布志市】生ごみ処理機等に関する補助事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -22030,7 +21374,7 @@
  },
  {
   "id": "lc-ac9ee9eec4b7",
-  "name": "志布志市商工業開業支援事業補助金のご案内",
+  "name": "志布志市商工業開業支援事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -22055,7 +21399,7 @@
  },
  {
   "id": "lc-7b0331b84ad5",
-  "name": "志布志市商店街エリア活性化推進事業補助金のご案内",
+  "name": "志布志市商店街エリア活性化推進事業補助金",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -22155,7 +21499,7 @@
  },
  {
   "id": "lc-8d492ab7d9a5",
-  "name": "【東串良町】移住促進事業補助金について",
+  "name": "【東串良町】移住促進事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -22180,7 +21524,7 @@
  },
  {
   "id": "lc-59bf170bd85b",
-  "name": "【東串良町】結婚新生活支援事業補助金について",
+  "name": "【東串良町】結婚新生活支援事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -22206,7 +21550,7 @@
  },
  {
   "id": "lc-b7363ee0ce63",
-  "name": "東串良町危険空き家等解体撤去事業補助金のご案内",
+  "name": "東串良町危険空き家等解体撤去事業補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -22332,7 +21676,7 @@
  },
  {
   "id": "lc-5f978b741e8e",
-  "name": "湧水町高校生等就学支援事業補助金の申請について",
+  "name": "湧水町高校生等就学支援事業補助金の申請",
   "audience": "individual",
   "level": "municipality",
   "purposes": [

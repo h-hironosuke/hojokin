@@ -135,6 +135,15 @@ def amount_of(text):
             amount = None
     r = re.search(r"(補助率|助成率)[^0-9。]{0,10}((?:[0-9]+\s*分の\s*[0-9]+)|(?:[0-9]+/[0-9]+)|(?:[0-9]+\s*[%％])|(?:[0-9]+割))", t) or re.search(r"(費用|経費|工事費|購入費)の\s*((?:[0-9]+\s*分の\s*[0-9]+)|(?:[0-9]+/[0-9]+)|(?:[0-9]+\s*[%％]))", t)
     rate = re.sub(r"\s", "", r.group(2)) if r else None
+    if not amount:
+        g = re.search(r"([0-9][0-9,.]*)\s*(億|万|千)?円\s*(?:を|の)?\s*(補助|助成|支給|交付|給付|贈呈|支援)", t) or re.search(r"(?:1人|１人|一人|1世帯|1件)(?:あたり|当たり|につき)\s*([0-9][0-9,.]*)\s*(億|万|千)?円()", t)
+        if g:
+            try:
+                v = yen(g.group(1), g.group(2) or "")
+            except ValueError:
+                v = None
+            if v:
+                amount = f"{v}を{g.group(3)}" if g.group(3) else f"1人あたり{v}"
     if amount and rate:
         return f"{amount}、補助率 {rate}"
     return amount or (f"補助率 {rate}" if rate else None)
@@ -164,6 +173,70 @@ def classify(title, body):
             scored.append((n, pid))
     scored.sort(reverse=True)
     return audience, [p for _, p in scored[:2]]
+
+
+CRUMB_RX = re.compile(r"ページID[：:]\s*\d+|更新日[：:]\s*\S+?更新|印刷ページ表示|本文へ|サイト内検索|現在の位置|Adobe|JavaScript")
+GENERIC_RX = re.compile(r"公式(ホームページ|サイト|ウェブサイト)|ホームページです|のページです|情報をお届け|豊かな")
+
+
+def summary_of(page, body, title, lg):
+    """制度の説明文を1文だけ採る。サイト共通の紹介文やパンくずは捨てる。"""
+    desc = re.search(r'(?is)<meta\s+name=["\']description["\']\s+content=["\']([^"\']{20,})', page)
+    if desc:
+        d = html.unescape(desc.group(1)).strip()
+        if not GENERIC_RX.search(d) and not CRUMB_RX.search(d) and d != title:
+            return d[:120]
+    after = body.split(title, 1)[-1] if title in body else body
+    after = CRUMB_RX.sub(" ", after)
+    for sent in re.split(r"(?<=。)", after[:4000]):
+        sent = re.sub(r"\s+", " ", sent).strip()
+        sent = re.split(r"[＞>]\s*", sent)[-1].strip()  # パンくずの残りを落とす
+        if 20 <= len(sent) <= 160 and sent.endswith("。") and re.search(r"補助|助成|支給|交付|支援|給付|対象", sent) and not re.match(r"[※・●○■◆（(「0-9０-９]", sent):
+            return sent[:120]
+    return ""
+
+
+SUFFIX_RX = re.compile(r"\s*(のお知らせ|のご案内|について|をご利用ください|を実施しています|を受け付けています)\s*$")
+ENDED_TITLE_RX = re.compile(r"(受付|募集|申請)(は)?終了|【終了】|（終了）|締め切りました")
+
+
+def reiwa_fy(today):
+    return (today.year - 2018) if today.month >= 4 else (today.year - 2019)
+
+
+def normalize(items, today):
+    """保存前の後処理。題名の整形、終了の判定、古い年度の除外、重複の統合。"""
+    cur, out, seen = reiwa_fy(today), [], set()
+    zen = str.maketrans("０１２３４５６７８９", "0123456789")
+    for it in items:
+        name = it["name"]
+        city = it["cities"][0]
+        parts = [x for x in re.split(r"\s*[｜|／]\s*", name) if x]
+        money = [x for x in parts if MONEY_RX.search(x)]
+        name = money[0] if money else parts[0]
+        if city not in name and not name.startswith("【"):
+            name = f"【{city}】{name}"
+        name = SUFFIX_RX.sub("", name).strip()
+        it["name"] = name
+        fy = re.search(r"令和\s*([0-9０-９]+|元)\s*年度", name)
+        if fy:
+            n = 1 if fy.group(1) == "元" else int(fy.group(1).translate(zen))
+            if n < cur - 1:
+                continue
+            if n == cur - 1:
+                it["status"] = "ended"
+        if re.search(r"平成[0-9０-９]+年度", name):
+            continue
+        if ENDED_TITLE_RX.search(name):
+            it["status"] = "ended"
+        if it.get("status") == "ended":
+            it["deadline"] = None
+        key = (city, re.sub(r"【[^】]*】|令和\S*年度|\s", "", name))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(it)
+    return out
 
 
 def crawl_site(lg, today):
@@ -224,12 +297,7 @@ def crawl_site(lg, today):
         if not purposes:
             continue
         ended = bool(ENDED_RX.search(body[:1500]))
-        desc = re.search(r'(?is)<meta\s+name=["\']description["\']\s+content=["\']([^"\']{20,})', page)
-        summary = html.unescape(desc.group(1)).strip() if desc else ""
-        if not summary or lg["city"].replace(" ", "") + "公式" in summary:
-            after = body.split(title, 1)[-1] if title in body else body
-            s = re.search(r"([^。]{20,110}(補助|助成|支給|交付|支援)[^。]{0,40}。)", after)
-            summary = s.group(1).strip() if s else ""
+        summary = summary_of(page, body, title, lg)
         item = {
             "id": "lc-" + hashlib.sha1(final.encode()).hexdigest()[:12],
             "name": title if lg["city"].split(" ")[0] in title else f"【{lg['city'].replace(' ', '')}】{title}",
@@ -296,6 +364,7 @@ def main():
     found = sum(len(v) for v in results.values() if v)
     # 届いた自治体は今回の結果で置き換える。届かなかった自治体は前回の結果を残す。
     out = [p for p in old if p["cities"][0] not in reached] + [p for v in results.values() if v for p in v]
+    out = normalize(out, today)
     out.sort(key=lambda p: (p["prefs"][0], p["cities"][0], p["name"]))
     print(f"届いた {len(reached)}/{len(todo)}自治体、制度 {found}件。合計 {len(out)}件（前回 {len(old)}件）", file=sys.stderr)
     if todo and len(reached) < len(todo) * 0.3 and "--force" not in args:
