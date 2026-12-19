@@ -1,8 +1,10 @@
 import programsJson from "../data/programs.json" with { type: "json" };
+import jgrantsJson from "../data/jgrants.json" with { type: "json" };
 import offersJson from "../data/offers.json" with { type: "json" };
 import type { Audience, Offer, Program, Purpose } from "./types.ts";
 
-export const programs = programsJson as Program[];
+/** 手入力の国の制度 + Jグランツから毎日取得する受付中の補助金 */
+export const programs = [...(programsJson as Program[]), ...(jgrantsJson as Program[])];
 export const offers = offersJson as Offer[];
 
 export const purposes: Purpose[] = [
@@ -19,16 +21,36 @@ export const purposes: Purpose[] = [
   { id: "startup", audience: "business", label: "創業・承継", icon: "🚀", keywords: ["創業", "起業", "開業", "独立", "事業承継", "M&A", "会社設立"] },
   { id: "energy", audience: "business", label: "省エネ", icon: "⚡", keywords: ["省エネ", "空調", "ボイラー", "LED", "脱炭素", "電気代"] },
   { id: "sales", audience: "business", label: "販路開拓", icon: "📣", keywords: ["販路", "集客", "広告", "チラシ", "ホームページ", "展示会", "売上"] },
+  { id: "other_biz", audience: "business", label: "その他の支援", icon: "🧭", keywords: ["研究開発", "実証", "防災", "まちづくり", "地域振興"] },
 ];
 
 export const purposeById = (id: string) => purposes.find((p) => p.id === id);
 export const purposesFor = (a: Audience) => purposes.filter((p) => p.audience === a);
 
-/** 地域と目的から制度を返す。国の制度は全地域に適用するので、目的が有効なら0件にならない。 */
+const today = () => new Date().toISOString().slice(0, 10);
+
+/**
+ * 地域と目的から制度を返す。
+ * 国の制度は全地域に適用する。地域の制度は、都道府県が一致するものを返す。
+ * 市区町村を指定した場合は、別の市区町村に限定された制度を除く。
+ */
 export function searchPrograms(q: { audience: Audience; purpose: string; pref?: string; city?: string }) {
-  const national = programs.filter((p) => p.audience === q.audience && p.level === "national" && p.purposes.includes(q.purpose));
-  // 都道府県・市区町村の制度は未収集。収集後はここで地域一致の制度を足す。
-  const local: Program[] = [];
+  const now = today();
+  const pool = programs.filter((p) => p.audience === q.audience && p.purposes.includes(q.purpose) && !(p.deadline && p.deadline < now));
+  const national = pool.filter((p) => p.level === "national");
+  const cityKey = q.city?.replace(/^.+郡(?=.+[町村]$)/, "");
+  const local = !q.pref
+    ? []
+    : pool.filter((p) => {
+        if (p.level === "national" || !p.prefs?.includes(q.pref!)) return false;
+        if (p.level === "municipality" && cityKey) return !!p.areaDetail && (p.areaDetail.includes(cityKey) || cityKey.includes(p.areaDetail));
+        return true;
+      });
+  // 市区町村 → 都道府県 → 国 の順。同じ層では締切の近い順、締切のない恒常制度を先頭に置く。
+  const rank = { municipality: 0, prefecture: 1, national: 2 } as const;
+  const byDeadline = (a: Program, b: Program) => (a.deadline ?? "").localeCompare(b.deadline ?? "");
+  local.sort((a, b) => rank[a.level] - rank[b.level] || byDeadline(a, b));
+  national.sort(byDeadline);
   return { national, local, all: [...local, ...national] };
 }
 

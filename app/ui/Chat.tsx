@@ -7,6 +7,8 @@ import { ProgramCard } from "./ProgramCard";
 
 type Turn = { from: "user"; text: string } | { from: "bot"; reply: Omit<ChatReply, "research"> };
 
+const MAX_CARDS = 4;
+
 const FIRST: Turn = {
   from: "bot",
   reply: {
@@ -69,9 +71,10 @@ export function Chat() {
               ))}
               {t.reply.cards.length > 0 && (
                 <div className="chat-cards">
-                  {t.reply.cards.map((p) => (
+                  {t.reply.cards.slice(0, MAX_CARDS).map((p) => (
                     <ProgramCard key={p.id} p={p} compact />
                   ))}
+                  {t.reply.cards.length > MAX_CARDS && <p className="hint">ほか{t.reply.cards.length - MAX_CARDS}件。「選んで探す」で全件を確認できます。</p>}
                 </div>
               )}
               {t.reply.askContact && <LeadForm kind="notify" ctx={t.reply.state} label="通知を受け取るメールアドレス" />}

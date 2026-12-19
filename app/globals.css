@@ -119,3 +119,4 @@ a { color: var(--brand); }
   .chat { position: static; height: 72vh; }
   .finder { padding: 16px; }
 }
+.tag.deadline { background: #fde8e4; color: #8f2a17; }

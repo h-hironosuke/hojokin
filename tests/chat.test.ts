@@ -59,3 +59,14 @@ test("何も分からない入力でも選択肢を返す", () => {
   const b = reply("個人", a.state);
   assert.ok(b.quick.includes("介護"));
 });
+
+test("Jグランツの収集データが地域で絞れる", () => {
+  const jg = programs.filter((p) => p.source === "jgrants");
+  assert.ok(jg.length > 50);
+  const tokyo = searchPrograms({ audience: "business", purpose: "equipment", pref: "東京都" });
+  assert.ok(tokyo.local.length > 0);
+  assert.ok(tokyo.local.every((p) => p.prefs!.includes("東京都")));
+  const nara = searchPrograms({ audience: "business", purpose: "equipment", pref: "奈良県" });
+  assert.ok(nara.all.length > 0, "地域の制度が0件でも国の制度を返す");
+  assert.ok(nara.local.every((p) => p.prefs!.includes("奈良県")));
+});

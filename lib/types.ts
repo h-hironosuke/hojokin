@@ -13,6 +13,12 @@ export type Program = {
   officialUrl: string;
   window: string;
   verifiedAt: string | null;
+  /** 以下は収集データのみ */
+  source?: "jgrants";
+  prefs?: string[];
+  areaDetail?: string | null;
+  deadline?: string | null;
+  employees?: string | null;
 };
 
 export type Offer = { id: string; purposes: string[]; label: string };

@@ -25,8 +25,15 @@ npm test
 
 `SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` を設定すると Supabase に保存する。未設定なら `.data/` にJSON Linesで保存する（開発用。Vercel上では使えない）。
 
+## 制度データ
+
+- `data/programs.json` 手入力の国の制度（26件）。`verifiedAt` が空で、公式情報との照合が済んでいない。
+- `data/jgrants.json` Jグランツの公開APIから取得した受付中の補助金。`python3 scripts/collect_jgrants.py` で更新する。
+- `.github/workflows/collect.yml` が毎日 5:17（日本時間）に収集し、差分があればコミットする。定期実行はデフォルトブランチでのみ動く。
+
 ## 現状の制約
 
-- 制度は国の26件のみ。全件 `verifiedAt` が空で、公式情報との照合が済んでいない。
-- 都道府県・市区町村の制度は未収集。
+- 個人向けの都道府県・市区町村の制度は未収集。
+- Jグランツは事業者向けが中心で、掲載のある都道府県に偏りがある。
 - 送客先は提携前。クリックで連絡先を受け付けるだけ。
+- Jグランツのデータ利用は、同APIの利用規約の確認が必要。
