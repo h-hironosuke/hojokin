@@ -1,13 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { programs } from "@/lib/catalog";
 import type { ChatState } from "@/lib/chat";
 import type { Audience } from "@/lib/types";
 import { Avatar } from "./Avatar";
 import { Chat } from "./Chat";
 import { Finder, type Region } from "./Finder";
 
-export default function App() {
+export default function App({ stats }: { stats: { total: number; open: number; updated: string } }) {
   // 地域と対象者は、検索と相談窓口で共有する
   const [audience, setAudience] = useState<Audience>("individual");
   const [region, setRegion] = useState<Region | null>(null);
@@ -22,9 +21,8 @@ export default function App() {
     setChatOpen(false);
   }
   // 収集データの最終取得日。実際に更新した日だけを表示する。
-  const last = programs.reduce((m, p) => (p.fetchedAt && p.fetchedAt > m ? p.fetchedAt : m), "");
+  const last = stats.updated;
   const updated = last ? `${Number(last.slice(5, 7))}/${Number(last.slice(8, 10))}` : "随時";
-  const open = programs.filter((p) => p.status !== "ended").length;
   return (
     <>
       <header className="hero">
@@ -40,10 +38,10 @@ export default function App() {
           <p className="hero-lead">地域と目的を選ぶだけ。国・都道府県・市区町村の補助金、助成金、給付金をまとめて確認できます。</p>
           <ul className="stats">
             <li>
-              <strong>{programs.length.toLocaleString()}</strong>件を掲載
+              <strong>{stats.total.toLocaleString()}</strong>件を掲載
             </li>
             <li>
-              <strong>{open.toLocaleString()}</strong>件が受付中
+              <strong>{stats.open.toLocaleString()}</strong>件が受付中
             </li>
             <li>
               <strong>{updated}</strong>更新

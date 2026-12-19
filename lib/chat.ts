@@ -1,4 +1,4 @@
-import { offersFor, purposeById, purposes, purposesFor, searchPrograms } from "./catalog.ts";
+import { offersFor, purposeById, purposes, purposesFor, REGION_QUICK, searchPrograms } from "./catalog.ts";
 import { detectCities, detectPref, municipalities, prefNames } from "./region.ts";
 import type { Audience, Offer, Program } from "./types.ts";
 
@@ -63,8 +63,6 @@ const FOLLOWUPS: Followup[] = [
         : `${a}なら、今の時点で申請の順序を確認する必要があります。多くの補助金は、契約・着工・購入の前に申請が必要です。`,
   },
 ];
-
-export const REGION_QUICK = ["東京都", "大阪府", "神奈川県", "愛知県", "埼玉県", "福岡県", "北海道"];
 
 const NEXT = { steps: "申請の順番を知りたい", notify: "締切前に知らせてほしい", quote: "見積もり・紹介を頼みたい", other: "ほかの目的で探す" } as const;
 

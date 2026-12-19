@@ -6,8 +6,9 @@ import { LeadForm } from "../../ui/LeadForm";
 import { Offers } from "../../ui/Offers";
 import { amountParts, areaLabel, ProgramTile } from "../../ui/ProgramCard";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => programs.map((p) => ({ id: p.id }));
+// 自治体サイトの巡回で集めた分は件数が多いので、最初に開かれた時に作る
+export const dynamicParams = true;
+export const generateStaticParams = () => programs.filter((p) => p.source !== "crawl").map((p) => ({ id: p.id }));
 
 const find = (id: string) => programs.find((p) => p.id === decodeURIComponent(id));
 const date = (d?: string | null) => (d ? d.replaceAll("-", "/") : "");
@@ -51,6 +52,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             ))}
             {ended && <span className="tag closed">受付終了</span>}
             {!p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
+            {p.source === "crawl" && <span className="tag checking">自動収集</span>}
           </div>
           <h1>{p.name}</h1>
           {p.summary && <p className="detail-summary">{p.summary}</p>}
@@ -83,7 +85,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <dt>所管</dt>
             <dd>{p.agency}</dd>
             <dt>出典</dt>
-            <dd>{p.source === "jgrants" ? `Jグランツ（${date(p.fetchedAt)}取得）` : `公式ページ${p.collectedAt ? `（${date(p.collectedAt)}時点の情報。公式との照合は未実施）` : "（公式との照合は未実施）"}`}</dd>
+            <dd>{p.source === "jgrants" ? `Jグランツ（${date(p.fetchedAt)}取得）` : p.source === "crawl" ? `${p.agency}公式サイト（${date(p.fetchedAt)}に自動収集。内容の照合は未実施）` : `公式ページ${p.collectedAt ? `（${date(p.collectedAt)}時点の情報。公式との照合は未実施）` : "（公式との照合は未実施）"}`}</dd>
           </dl>
 
           <h2>申請の流れ</h2>

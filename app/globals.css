@@ -316,3 +316,13 @@ a.card-link { text-decoration: none; text-align: center; }
   .detail-main { padding: 18px; }
   .detail-key { grid-template-columns: 1fr; }
 }
+
+/* 棚のカード: 上に名前、下に金額 */
+.ptile-top { min-height: 148px; padding: 44px 14px 14px; justify-content: flex-end; }
+.ptile-top .ptile-name { font-size: 16px; font-weight: 900; line-height: 1.45; color: #fff; -webkit-line-clamp: 3; }
+.ptile-body .ptile-amount { display: block; font-size: 19px; font-weight: 900; color: var(--navy); line-height: 1.35; -webkit-line-clamp: unset; overflow: visible; }
+.ptile-amount small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.ptile-amount em { display: block; font-style: normal; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.ptile-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.ptile-tags span { font-size: 11.5px; font-weight: 700; background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.35); padding: 1px 8px; border-radius: 4px; }
+.ptile-top { min-height: 170px; }

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { ChatReply, ChatState } from "@/lib/chat";
-import { REGION_QUICK } from "@/lib/chat";
+import { REGION_QUICK } from "@/lib/defs";
 import { Avatar } from "./Avatar";
 import { toRegion, type Region } from "./Finder";
 import { Icon } from "./Icon";

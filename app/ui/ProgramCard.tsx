@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { purposeById } from "@/lib/defs";
 import type { Program } from "@/lib/types";
 
 const LEVEL = { national: "全国", prefecture: "都道府県", municipality: "市区町村" } as const;
@@ -31,6 +32,7 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
           <span className="tag area">{areaLabel(p)}</span>
           {ended && <span className="tag closed">受付終了</span>}
           {!p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
+          {p.source === "crawl" && <span className="tag checking">自動収集</span>}
         </div>
         <h3>{p.name}</h3>
         {!compact && p.summary && <p className="summary">{p.summary}</p>}
@@ -40,7 +42,7 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
             {p.employees && <span>従業員数: {p.employees}</span>}
             {p.startAt && <span>受付開始: {p.startAt.replaceAll("-", "/")}</span>}
             {p.lastDeadline && <span>前回の締切: {p.lastDeadline.replaceAll("-", "/")}</span>}
-            <span>{p.source === "jgrants" ? "出典: Jグランツ" : `所管: ${p.agency}`}</span>
+            <span>{p.source === "jgrants" ? "出典: Jグランツ" : p.source === "crawl" ? `出典: ${p.agency}公式サイト（自動収集）` : `所管: ${p.agency}`}</span>
           </p>
         )}
       </div>
@@ -73,14 +75,23 @@ export function ProgramTile({ p, fixed }: { p: Program; fixed?: boolean }) {
     <Link className={`ptile level-${p.level}${ended ? " ended" : ""}`} href={`/p/${p.id}`}>
       <span className="ptile-top">
         <span className="ptile-area">{areaLabel(p)}</span>
-        <span className="ptile-amount">{main}</span>
-        {rate && <span className="ptile-rate">補助率 {rate}</span>}
         {ended ? <span className="ptile-badge closed">受付終了</span> : left !== null ? <span className={`ptile-badge${left <= 14 ? " soon" : ""}`}>あと{left}日</span> : p.deadline ? <span className="ptile-badge">締切 {p.deadline.slice(5).replace("-", "/")}</span> : <span className="ptile-badge">随時</span>}
+        <span className="ptile-name">{p.name}</span>
+        <span className="ptile-tags">
+          <span>{p.audience === "business" ? "事業者・法人" : "個人・家庭"}</span>
+          {p.purposes.slice(0, 2).map((id) => (
+            <span key={id}>{purposeById(id)?.label}</span>
+          ))}
+        </span>
       </span>
       <span className="ptile-body">
-        <span className="ptile-name">{p.name}</span>
+        <span className="ptile-amount">
+          <small>支給・補助</small>
+          {main}
+          {rate && <em>補助率 {rate}</em>}
+        </span>
         <span className="ptile-summary">{p.summary}</span>
-        <span className="ptile-meta">{p.source === "jgrants" ? "出典: Jグランツ" : p.agency}</span>
+        <span className="ptile-meta">{p.source === "jgrants" ? "出典: Jグランツ" : p.source === "crawl" ? `出典: ${p.agency}公式サイト` : p.agency}</span>
       </span>
     </Link>
   );

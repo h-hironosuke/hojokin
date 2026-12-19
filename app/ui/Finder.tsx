@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { offersFor, programs, purposeById, purposesFor, searchPrograms } from "@/lib/catalog";
+import { offersFor, purposeById, purposesFor } from "@/lib/defs";
 import { municipalities, prefNames, suggestRegions } from "@/lib/region";
 import type { Audience, Program } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -25,6 +25,8 @@ const AREAS: [string, string[]][] = [
   ["九州・沖縄", ["福岡県", "熊本県", "鹿児島県", "長崎県", "大分県", "宮崎県", "佐賀県", "沖縄県"]],
 ];
 
+type Result = { all: Program[]; local: number; national: number };
+type Browse = { closing: Program[]; latest: Program[]; local: Program[]; byPurpose: { id: string; count: number; items: Program[] }[] };
 type Preset = { audience?: Audience; purpose?: string; n: number } | null;
 type Props = {
   audience: Audience;
@@ -137,31 +139,36 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
   const ready = !!region || skipRegion;
   const suggestions = useMemo(() => (region ? [] : suggestRegions(input)), [input, region]);
   const cities = useMemo(() => (region ? municipalities.filter((m) => m.pref === region.pref) : []), [region]);
-  const result = useMemo(() => (purpose && ready ? searchPrograms({ audience, purpose, pref: region?.pref, city: region?.city }) : null), [audience, purpose, region, ready]);
+  // 補助金のデータはサーバーから取る。件数が増えても画面の読み込みを重くしない。
+  const query = (extra: Record<string, string | undefined | null>) => {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries({ who: audience, pref: region?.pref, city: region?.city, ...extra })) if (v) q.set(k, v);
+    return q.toString();
+  };
+  const [result, setResult] = useState<Result | null>(null);
+  const [shelves, setShelves] = useState<Browse | null>(null);
+  useEffect(() => {
+    if (!restored) return;
+    if (!purpose || !ready) return setResult(null);
+    let live = true;
+    fetch(`/api/search?${query({ purpose })}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: Result | null) => live && setResult(d))
+      .catch(() => live && setResult({ all: [], local: 0, national: 0 }));
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restored, audience, purpose, region, ready]);
+  useEffect(() => {
+    if (!restored) return;
+    let live = true;
+    fetch(`/api/browse?${query({})}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: Browse | null) => live && setShelves(d))
+      .catch(() => {});
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restored, audience, region]);
   const ctx = { audience, pref: region?.pref, city: region?.city, purpose: purpose ?? undefined };
-
-  // トップの棚。目的を選ぶ前から中身を見せる。
-  const shelves = useMemo(() => {
-    const now = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    const sameCity = (a: string, b: string) => a.startsWith(b) || b.startsWith(a);
-    const pool = programs.filter(
-      (p) =>
-        p.audience === audience &&
-        p.status !== "ended" &&
-        !(p.deadline && p.deadline < now) &&
-        (p.level === "national" || !region || (p.prefs?.includes(region.pref) && (!region.city || !p.cities?.length || p.cities.some((c) => sameCity(c, region.city!))))),
-    );
-    const added = (p: Program) => p.startAt ?? p.collectedAt ?? "";
-    return {
-      closing: pool.filter((p) => p.deadline).sort((a, b) => a.deadline!.localeCompare(b.deadline!)).slice(0, SHELF),
-      latest: pool.filter((p) => added(p) && added(p) <= now).sort((a, b) => added(b).localeCompare(added(a))).slice(0, SHELF),
-      local: region ? pool.filter((p) => p.level !== "national").slice(0, SHELF) : [],
-      byPurpose: purposesFor(audience).map((pu) => {
-        const all = searchPrograms({ audience, purpose: pu.id, pref: region?.pref, city: region?.city }).all;
-        return { purpose: pu, count: all.length, items: all.slice(0, SHELF) };
-      }),
-    };
-  }, [audience, region]);
 
   function switchAudience(a: Audience) {
     setAudience(a);
@@ -174,7 +181,7 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
     setScope("all");
     setShown(PAGE);
   }, [audience, region, purpose]);
-  const list = result ? (scope === "local" ? result.local : scope === "national" ? result.national : result.all) : [];
+  const list = result ? (scope === "all" ? result.all : result.all.filter((p) => (p.level === "national") === (scope === "national"))) : [];
   const openCount = result ? result.all.filter((p) => p.status !== "ended").length : 0;
 
   function choosePurpose(id: string) {
@@ -298,8 +305,8 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
               <strong>{openCount}</strong>件{result.all.length > openCount && <small>（ほか受付終了 {result.all.length - openCount}件）</small>}
             </h2>
             <div className="chips" role="group" aria-label="絞り込み">
-              {result.local.length > 0 &&
-                ([["all", `すべて ${result.all.length}`], ["local", `地域限定 ${result.local.length}`], ["national", `全国共通 ${result.national.length}`]] as const).map(([k, label]) => (
+              {result.local > 0 &&
+                ([["all", `すべて ${result.all.length}`], ["local", `地域限定 ${result.local}`], ["national", `全国共通 ${result.national}`]] as const).map(([k, label]) => (
                   <button key={k} type="button" aria-pressed={scope === k} onClick={() => { setScope(k); setShown(PAGE); }}>
                     {label}
                   </button>
@@ -316,7 +323,7 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
               </p>
             </div>
           )}
-          {region && result.local.length === 0 && (
+          {region && result.local === 0 && (
             <div className="notice">
               <p>
                 <b>{region.label}だけで使える補助金は調査中です。</b>
@@ -339,12 +346,17 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
         </div>
       ) : (
         <div className="shelves">
-          <Shelf title={`${where}で締切が近い補助金`} items={shelves.closing} />
-          {region && <Shelf title={`${region.label}だけの補助金`} items={shelves.local} />}
-          <Shelf title="新着の補助金" items={shelves.latest} />
-          {shelves.byPurpose.map((s) => (
-            <Shelf key={s.purpose.id} icon={s.purpose.id} title={s.purpose.label} count={s.count} items={s.items} onAll={() => choosePurpose(s.purpose.id)} />
-          ))}
+          {!shelves && <p className="hint">読み込んでいます…</p>}
+          {shelves && (
+            <>
+              <Shelf title={`${where}で締切が近い補助金`} items={shelves.closing} />
+              {region && <Shelf title={`${region.label}だけの補助金`} items={shelves.local} />}
+              <Shelf title="新着の補助金" items={shelves.latest} />
+              {shelves.byPurpose.map((s) => (
+                <Shelf key={s.id} icon={s.id} title={purposeById(s.id)!.label} count={s.count} items={s.items} onAll={() => choosePurpose(s.id)} />
+              ))}
+            </>
+          )}
         </div>
       )}
     </section>
