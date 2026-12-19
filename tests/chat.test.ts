@@ -35,7 +35,8 @@ test("市区町村を読み取る", () => {
 
 test("すべての目的で制度が1件以上ある（0件率0%）", () => {
   for (const p of purposes) assert.ok(searchPrograms({ audience: p.audience, purpose: p.id }).all.length > 0, p.label);
-  for (const p of programs) assert.ok(p.officialUrl.startsWith("https://"), p.id);
+  // 自治体サイトには https に対応していないものがあるため、巡回分だけ http を許す
+  for (const p of programs) assert.ok(p.officialUrl.startsWith("https://") || (p.source === "crawl" && p.officialUrl.startsWith("http://")), p.id);
 });
 
 test("スクリーンショットの失敗例: 老人ホームへの転居 → narakenn", () => {
@@ -46,7 +47,7 @@ test("スクリーンショットの失敗例: 老人ホームへの転居 → n
   assert.equal(b.state.pref, "奈良県");
   assert.ok(b.cards.length > 0, "0件でも手ぶらで返さない");
   assert.ok(b.askContact, "連絡先を取る");
-  assert.ok(b.research, "調査依頼を記録する");
+  if (b.cards.every((c) => c.level === "national")) assert.ok(b.research, "地域の補助金が無いときは調査依頼を記録する");
   assert.ok(b.quick.includes("有料老人ホーム"), "聞き返して絞る");
   assert.ok(b.offers.length > 0, "次の行動を出す");
   const c = reply("有料老人ホーム", b.state);

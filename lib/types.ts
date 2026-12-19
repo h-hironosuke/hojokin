@@ -15,7 +15,7 @@ export type Program = {
   verifiedAt: string | null;
   /** 以下は収集データのみ */
   status?: "ended";
-  source?: "jgrants" | "crawl";
+  source?: "jgrants" | "crawl" | "mhlw";
   prefs?: string[];
   cities?: string[];
   excludeCities?: string[];

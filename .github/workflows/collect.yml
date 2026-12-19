@@ -25,6 +25,9 @@ jobs:
       - name: 事業者向け（Jグランツ）
         continue-on-error: true
         run: python3 scripts/collect_jgrants.py
+      - name: 厚生労働省の助成金・給付金
+        continue-on-error: true
+        run: python3 scripts/collect_mhlw.py
       - name: 個人・事業者向け（全国の自治体サイトを巡回）
         continue-on-error: true
         env:
@@ -32,9 +35,9 @@ jobs:
         run: python3 scripts/crawl_local.py $CRAWL_ARGS
       - name: 変更があればコミットする
         run: |
-          if git diff --quiet -- data/jgrants.json data/crawled.json; then exit 0; fi
+          if git diff --quiet -- data/jgrants.json data/crawled.json data/mhlw.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update subsidy data" -- data/jgrants.json data/crawled.json
+          git commit -m "Update subsidy data" -- data/jgrants.json data/crawled.json data/mhlw.json
           git pull --rebase
           git push

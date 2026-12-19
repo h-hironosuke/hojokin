@@ -1,5 +1,6 @@
 import jgrantsJson from "../data/jgrants.json" with { type: "json" };
 import crawledJson from "../data/crawled.json" with { type: "json" };
+import mhlwJson from "../data/mhlw.json" with { type: "json" };
 import localJson from "../data/local.json" with { type: "json" };
 import programsJson from "../data/programs.json" with { type: "json" };
 import { purposesFor } from "./defs.ts";
@@ -8,7 +9,7 @@ import type { Audience, Program } from "./types.ts";
 export * from "./defs.ts";
 
 /** 手入力の国の制度 + 手で集めた地域制度 + 自治体サイトの巡回 + Jグランツ */
-export const programs = [...(programsJson as Program[]), ...(localJson as Program[]), ...(crawledJson as Program[]), ...(jgrantsJson as Program[])];
+export const programs = [...(programsJson as Program[]), ...(localJson as Program[]), ...(crawledJson as Program[]), ...(mhlwJson as Program[]), ...(jgrantsJson as Program[])];
 
 /** 日本時間の今日（YYYY-MM-DD） */
 const today = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
