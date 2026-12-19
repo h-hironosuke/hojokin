@@ -175,8 +175,8 @@ def classify(title, body):
     return audience, [p for _, p in scored[:2]]
 
 
-CRUMB_RX = re.compile(r"ページID[：:]\s*\d+|更新日[：:]\s*\S+?更新|印刷ページ表示|本文へ|サイト内検索|現在の位置|Adobe|JavaScript")
-GENERIC_RX = re.compile(r"公式(ホームページ|サイト|ウェブサイト)|ホームページです|のページです|情報をお届け|豊かな")
+CRUMB_RX = re.compile(r"ページID[：:]\s*\d+|(最終)?更新日[：:]?\s*[0-9０-９]{4}年\s*[0-9０-９]+月\s*[0-9０-９]+日(更新)?|公開日[：:]?\s*[0-9０-９]{4}年\s*[0-9０-９]+月\s*[0-9０-９]+日|印刷ページ表示|本文へ|サイト内検索|サイトマップ|現在の位置|Adobe|JavaScript|Tweet|ツイート|シェア|LINEで送る")
+GENERIC_RX = re.compile(r"公式(ホームページ|サイト|ウェブサイト)|ホームページです|ウェブサイトです|発信しています|のページです|情報ページ|情報をお届け|豊かな")
 
 
 def summary_of(page, body, title, lg):
@@ -191,6 +191,12 @@ def summary_of(page, body, title, lg):
     for sent in re.split(r"(?<=。)", after[:4000]):
         sent = re.sub(r"\s+", " ", sent).strip()
         sent = re.split(r"[＞>]\s*", sent)[-1].strip()  # パンくずの残りを落とす
+        if title in sent:  # 見出しが文の中にあれば、その後ろから
+            sent = sent.split(title)[-1].strip()
+        words = sent.split(" ")
+        if len(words) > 4:  # メニューの単語が並ぶ部分を落とし、最後の長い塊を採る
+            sent = words[-1] if len(words[-1]) >= 20 else ""
+        sent = re.sub(r"^((について|のご案内|とは|概要|内容|事業の概要|制度の概要|目的)\s*)+", "", sent)
         if 20 <= len(sent) <= 160 and sent.endswith("。") and re.search(r"補助|助成|支給|交付|支援|給付|対象", sent) and not re.match(r"[※・●○■◆（(「0-9０-９]", sent):
             return sent[:120]
     return ""
