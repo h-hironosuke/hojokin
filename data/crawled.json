@@ -1,1 +1,1446 @@
-[]
+[
+ {
+  "id": "lc-20b80cce8856",
+  "name": "【令和6年度】明石市物価高騰対応支援給付金（令和6年度非課税世帯）",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "） 明石市物価高騰対応支援給付金（令和6年度非課税世帯）とは 令和6年11月22日に閣議決定された「国民の安心・安全と持続的な成長に向けた総合経済対策」を踏まえ、物価高の影響を特に受ける住民税非課税世帯に対して、3万円を支給します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/s_shien_sitsu/kyuhukinjigyou/20241213hikazei.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-748d3bf71739",
+  "name": "【明石市】ケアマネジャーのキャリア継続をサポート！介護支援専門員継続支援給付金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "3項目め「勤務証明書」のみのダウンロードはこちら（PDF：75KB） 修了証の写し 介護支援専門員の場合、2つの研修を受講した方は、計2枚の修了証の写しを提出してください。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/k_kaigo_shitsu/kaigohoken/sisetuseibijinzaiikusei/kaigoshiensenmoninkeizokushienkin.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-13f7f315b5f7",
+  "name": "【明石市】不妊治療ペア検査助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "不妊治療ペア検査助成事業 不妊治療ペア検査を受けられたご夫婦に対し、経済的な負担を軽減するため、検査に係る費用の一部を助成します。",
+  "amountText": "上限5万円、補助率 10分の7",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/hokensyo/h-soumu/fuiku/peakennsa.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-da83392d75f3",
+  "name": "【明石市】不妊治療費助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "不妊治療費助成事業 明石市では、不妊治療費助成事業として、一般不妊治療（人工授精、タイミング法、手術療法、薬物療法等）および特定不妊治療（体外受精、顕微授精等）にかかる費用の一部助成を開始します。",
+  "amountText": "上限2万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/hokensyo/h-soumu/fuiku/hunintiryou.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-97c0dfd0f61c",
+  "name": "【明石市】在宅介護助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "在宅介護助成制度 各種団体・制度 地域総合支援センター 福祉に関するさまざまな相談を受け付けています。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/k_kaigo_shitsu/kenko/koresha/kaigo.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-b9efde3a9218",
+  "name": "【明石市】福祉医療費助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "福祉医療費助成制度 各種制度 高齢期移行者医療費の助成 65歳～69歳までで一定の要件を満たしている人に医療費を助成します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/shimin_kenkou/chouju_ka/kenko/kenko/jose.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-468200978531",
+  "name": "【明石市】肝がん・重度肝硬変医療費助成事業について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "肝がん・重度肝硬変医療費助成事業について B型肝炎・C型肝炎ウイルスに起因する肝がん・重度肝硬変（非代償性肝硬変）による医療費の助成を行う事業です。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/hokensyo/h-yobou/kanen/kanennyuinhi.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-fcf8cb4db3b2",
+  "name": "【明石市】障害のある人の福祉 助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/shougai_fu_ka/kenko/shogaisha/jose/shogai.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-05e5d0faddbb",
+  "name": "【明石市】難病・小児慢性特定疾病（医療費助成）",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/hokensyo/h-kensui/nanbyou.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-9a4be5c514ff",
+  "name": "【明石市】高齢期移行者医療費助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "高齢期移行者医療費助成制度 65歳から69歳までの人のうち、世帯の市民税が非課税であることなどの要件を満たす人に、保険診療に係る自己負担額の一部を助成します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/shimin_kenkou/chouju_ka/kenko/koresha/jose/rojiniryo.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-955593ff9b48",
+  "name": "【明石市】高齢者の介護職就職奨励金の給付（介護・障害福祉分野）",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care",
+   "work_study"
+  ],
+  "summary": "奨励金の給付（介護・障害福祉分野） 高齢者 の生きがいづくりや社会参加の促進および介護人材確保を目的とし、介護職資格を持つ65歳以上の方が福祉サービス事業所に就職されたときや、新たに介護職資格を取得したときなどに給付金を交付しています。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/k_kaigo_shitsu/kaigohoken/sisetuseibijinzaiikusei/kaigosyokusyuusyokusyoureikin.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-30b882c2978e",
+  "name": "【明石市】高齢者補聴器購入費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "care"
+  ],
+  "summary": "下へ早期に対応し、認知症やフレイルの進行を緩やかにすることで生活の質を維持し、社会交流を図りながら、住み慣れた地域で自分らしく暮らすことができるよう、難聴により生活に支障が生じている高齢者に補聴器購入にかかる費用の一部を助成します。",
+  "amountText": "上限2万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/k_kaigo_shitsu/konenfukushi/hochoukijosei.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-8bb77586e7dc",
+  "name": "明石市障害者グループホーム新規開設推進事業補助金について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "障害者グループホーム新規開設推進事業補助金",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "明石市",
+  "officialUrl": "https://www.city.akashi.lg.jp/fukushi/shisetsu_jinzai/akasisisyougaisyaguru-puho-mu.html",
+  "window": "明石市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "兵庫県"
+  ],
+  "cities": [
+   "明石市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-18b285fb9e9a",
+  "name": "【函館市】住民税非課税世帯冬季生活支援臨時特別給付金【令和８年１２月８日時点】",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "北海道函館市の行政サービスポータルサイト。住民登録、子育て支援、高齢者福祉、保育園入園、医療保険、介護保険など、暮らしに必要な行政サービスをまとめてご案内します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "函館市",
+  "officialUrl": "https://www.city.hakodate.hokkaido.jp/docs/2026111900068/",
+  "window": "函館市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "北海道"
+  ],
+  "cities": [
+   "函館市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-3cb444c5c1b6",
+  "name": "函館市移住支援金（UIJターン新規就業支援事業）※令和８年度支給分の受付終了",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "moving",
+   "work_study"
+  ],
+  "summary": "北海道函館市の行政サービスポータルサイト。住民登録、子育て支援、高齢者福祉、保育園入園、医療保険、介護保険など、暮らしに必要な行政サービスをまとめてご案内します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "函館市",
+  "officialUrl": "https://www.city.hakodate.hokkaido.jp/docs/2020043000070/",
+  "window": "函館市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "北海道"
+  ],
+  "cities": [
+   "函館市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-e009b9d43947",
+  "name": "【川越市】医療費助成・給付",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "川越市",
+  "officialUrl": "https://www.city.kawagoe.saitama.jp/kenko/iryo/1006606/index.html",
+  "window": "川越市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "埼玉県"
+  ],
+  "cities": [
+   "川越市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-8d982062c58b",
+  "name": "令和8年度川越市住宅改修補助金制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "概要 市内の施工業者により、お住まいの住居をリフォームされる市民の方に対し、費用の一部を補助いたします。",
+  "amountText": "上限5万円、補助率 10%",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "川越市",
+  "officialUrl": "https://www.city.kawagoe.saitama.jp/kurashi/jyutaku/1003030.html",
+  "window": "川越市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "埼玉県"
+  ],
+  "cities": [
+   "川越市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-d0e67a86ef66",
+  "name": "【募集終了】奈良市地域こどもの生活支援強化事業補助金（こどもの居場所）",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child",
+   "medical_life"
+  ],
+  "summary": "5月の募集で補助を行う団体を決定しましたが、この目標に近づけるため、まだ補助団体がない小学校区で活動する団体を対象に、追加で募集を行う予定です。",
+  "amountText": "上限10万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/91/122650.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": "2027-04-10",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-323e5483ffba",
+  "name": "【受付終了】奈良市物価高騰支援給付金（市民一律5,000円）について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "要 国の「強い経済」を実現する総合経済対策において、物価高騰対応重点支援地方創生臨時交付金が拡充されたことを受け、物価高騰の影響を受ける市民の家計負担を速やかに軽減するため、奈良市民全員に1人あたり5,000円の給付金を支給します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/33/256396.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-0a78853ce6d0",
+  "name": "【奈良市】ひとり親家庭等医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "> 子育て＠なら > ひとり親家庭等医療費助成 本文 ひとり親家庭等医療費助成 更新日：2026年2月3日更新 印刷ページ表示 重要なお知らせ ひとり親家庭等医療費助成に係る適正受診のお願いについて ひとり親家庭等医療費助成制度は、医療機関",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/site/kosodate/31127.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-5a95dbacfe07",
+  "name": "【奈良市】不妊治療の治療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/life/4/29/118/",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-d65a34e3d908",
+  "name": "【奈良市】外国人高齢者特別給付金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/36/1995.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-6129747fb7a3",
+  "name": "【奈良市】子ども医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "子どもの福祉 > 子どもの福祉 > 子育て＠なら > 子ども医療費助成 本文 子ども医療費助成 更新日：2026年2月3日更新 印刷ページ表示 重要なお知らせ 子ども医療費助成に係る適正受診のお願いについて 子ども医療費助成制度は、医療機関",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/site/kosodate/31125.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-1d0881cea791",
+  "name": "【奈良市】子ども医療費助成制度・ひとり親家庭等医療費助成制度の申請手続きにマイナンバー（個人番号）の提示が必要です",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/60/31154.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-7885fd9d4816",
+  "name": "【奈良市】小児慢性特定疾病医療費助成事業について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "公費負担の範囲 申請日以降の医療保険適用後自己負担額に対して、医療費の助成が受けられます。",
+  "amountText": "上限5万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/site/kosodate/10732.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-48017b4a89f0",
+  "name": "【奈良市】心身障害者医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "対象となる人 健康保険加入者（後期高齢者医療加入者を除く）で、身体障害者手帳1・2級所持者または療育手帳所持者 助成の内容 保険診療の自己負担分から一部負担金を除いた額を助成します。",
+  "amountText": "上限1,500円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/38/9689.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-40248ce0ddc7",
+  "name": "【奈良市】指定難病の医療費助成の申請方法と各種申請",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "成の申請方法と各種申請 ページID：0179413 更新日：2025年5月21日更新 印刷ページ表示 ​「指定難病医療費助成制度」は 「難病の患者に対する医療等に関する法律」に基づき 、指定難病の治療にかかる医療の一部を助成する制度です。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/98/3026.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-44785b31df93",
+  "name": "【奈良市】精神通院精神障害者医療費助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "更新日：2026年7月8日更新 印刷ページ表示 内容 自立支援医療費（精神通院医療）の支給認定を受けている方が、自立支援医療受給者証（精神通院）に記載されている医療機関で自己負担（1割負担）した上限額までの自己負担分を助成します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/34/9687.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-f3b8baaf319b",
+  "name": "【奈良市】耐震補助事業（令和8年度）【募集終了】",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "震不適格建築物耐震診断補助金交付事業（特定既存耐震不適格建築物等） 【募集終了】奈良市既存木造住宅耐震改修設計補助金交付事業 【募集終了】奈良市既存木造住宅耐震改修工事補助金交付事業 【募集終了】奈良市ブロック塀等撤去費補助金交付事業 参考",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/117/130644.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-043ae4e84207",
+  "name": "【奈良市】重度心身障害者老人等医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "医療費助成 本文 重度心身障害者老人等医療費助成 ページID：0225515 更新日：2026年7月6日更新 印刷ページ表示 対象となる人 後期高齢者医療制度の加入者で、身体障害者手帳1・2級所持者または療育手帳所持者 助成の内容 保険診療",
+  "amountText": "上限1,500円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/38/6910.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-09c87ac9049d",
+  "name": "奈良市特定空家等除却費用補助金について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "定空家等除却費用補助金について 空き家対策 空き家対策メニュー 本文 奈良市特定空家等除却費用補助金について ページID：0115999 更新日：2026年12月10日更新 印刷ページ表示 予算の都合により、令和8年度の補助金の申請受付は終",
+  "amountText": "上限30万円、補助率 2分の1",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/site/akiya-bank/9205.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-cae4fa0d884e",
+  "name": "奈良市生殖補助医療等助成事業及び奈良市一般不妊治療等助成事業について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "​ 申請を検討されている方へ 奈良市生殖補助医療等助成事業と奈良市一般不妊治療等助成事業の申請において、それぞれ必要な書類が異なります。",
+  "amountText": "上限5万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "奈良市",
+  "officialUrl": "https://www.city.nara.lg.jp/soshiki/95/159141.html",
+  "window": "奈良市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "奈良市"
+  ],
+  "deadline": "2028-03-31",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-5e560b9bdb17",
+  "name": "【橿原市】奈良県こども食堂スタートアップ事業補助金のご紹介",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "更新日：2026年04月23日 ページID： 17696 奈良県では、こどもにとって身近な居場所となり得る、こども食堂の活動を広げる支援として、新たにこども食堂を始める団体等に対する開催支援を実施されます。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "橿原市",
+  "officialUrl": "https://www.city.kashihara.nara.jp/bosyu_news/17696.html",
+  "window": "橿原市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "奈良県"
+  ],
+  "cities": [
+   "橿原市"
+  ],
+  "deadline": "2027-03-18",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-29696295c5de",
+  "name": "【豊田市】医療費助成・支援",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "小児慢性特定疾病ガイドブック 小児慢性特定疾病について、医療費助成等の各種制度や相談機関等について掲載しています。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "豊田市",
+  "officialUrl": "https://www.city.toyota.aichi.jp/kenkoiryo/iryo/1073262/index.html",
+  "window": "豊田市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "愛知県"
+  ],
+  "cities": [
+   "豊田市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-1e2a7a7aefac",
+  "name": "【長岡市】ひとり親家庭等の医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "> 妊娠・出産 > ひとり親家庭等の医療費助成 ひとり親家庭等の医療費助成 最終更新日 2026年11月30日 概要 ひとり親家庭等の父または母や養育者（父または母に代わって児童を養育している方）及びその児童の医療費を助成します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kosodate/cate01/hitorioya.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-7606180d1ed1",
+  "name": "【長岡市】一時保育事業利用者負担軽減補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "て・教育 > 子育て > 一時保育事業利用者負担軽減補助金 トップ > 子育て・教育 > 子育て > 一時保育事業利用者負担軽減補助金 一時保育事業利用者負担軽減補助金 最終更新日 2026年6月18日 所得の低い世帯や支援が必要な児童がい",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kosodate/cate02/ichijihoiku-subsidy.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-91b1990a827b",
+  "name": "【長岡市】住居確保給付金（家賃補助）のご案内",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "moving"
+  ],
+  "summary": "（家賃補助）のご案内 トップ > 健康・福祉 > 福祉 > 住居確保給付金（家賃補助）のご案内 住居確保給付金（家賃補助）のご案内 最終更新日 2026年7月1日 転居費用の捻出でお困りの方は、 住居確保給付金（転居費用補助）のご案内 をご",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/fukushi/cate04/housing.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-8198b0a33d34",
+  "name": "【長岡市】子どもの医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "教育 > 妊娠・出産 > 子どもの医療費助成 トップ > 子育て・教育 > 妊娠・出産 > 子どもの医療費助成 子どもの医療費助成 最終更新日 2026年12月1日 概要 生まれた日または、転入の日からの子どもの医療費を助成します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kosodate/cate01/nyuyouji.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-0f784f720658",
+  "name": "【長岡市】新潟県雪国型ZEH等導入促進補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "housing_new"
+  ],
+  "summary": "新潟県では、建築主に対し雪国型ZEHや太陽光発電設備等の導入を支援する補助金の申請を受け付けています。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kurashi/cate09/kankyo-hojyo/zeh.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-be2bed3d1761",
+  "name": "【長岡市】空き家バンク登録・成約促進事業補助金のお知らせ",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "知らせ 空き家バンク登録・成約促進事業補助金のお知らせ 最終更新日 2026年8月19日 長岡市空き家バンクの活用を促進するため、長岡市空き家バンクに登録された物件を購入された方が行う、物件のリフォームに係る費用の一部を補助するものです。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kurashi/life03/vacant-register.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-f8b19fc2a0fb",
+  "name": "【長岡市】空き家対策総合支援事業補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "き家の除却を支援「空き家対策総合支援事業補助金」 最終更新日 2021年9月27日 安全安心に暮らせる住環境の形成を図るため、町内会等が老朽化が著しい空き家を除却し、跡地を地域活性化のために使用する場合、除却費用の一部を補助します。",
+  "amountText": "上限160万円、補助率 4/5",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kurashi/life03/akiya-jyokyo.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-6c6ef28f8268",
+  "name": "【長岡市】自立支援教育訓練給付金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "work_study"
+  ],
+  "summary": "就業経験や技能等からみて、講座の受講が適職に就くために必要と認められる方 • 過去に自立支援教育訓練給付金を利用したことがない方 支給額 ① 雇用保険の教育訓練給付金を受けられない方 受講料として支払った金額の60％を支給します。",
+  "amountText": "上限20万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kosodate/cate02/kyufuseido.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-4e575cea865a",
+  "name": "長岡市子どもの学力アップ応援事業補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "力アップ応援事業補助金 最終更新日 2026年9月3日 長岡市では、一定の所得基準以下の世帯の子どもたちの学習に係る経済的負担を軽減し、子どもの学力アップを応援することを目的に、市に登録のあった学習塾等の利用に係る経費を補助する「長岡市子ど",
+  "amountText": "上限10万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kosodate/cate02/improve.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-a1ae946cfe0b",
+  "name": "長岡市移住支援金について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "moving"
+  ],
+  "summary": "予算の範囲内で支援金を交付しますので、要件を満たしていても交付できない場合があります。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/sangyou/cate08/ijyu-shien.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": "2027-03-01",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-286d408f33ed",
+  "name": "長岡市結婚新生活支援補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "長岡市では、結婚に伴う新生活を支援するため、新婚世帯を対象に住宅取得や賃借、リフォーム、引越にかかる費用を補助します。",
+  "amountText": "上限60万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "長岡市",
+  "officialUrl": "https://www.city.nagaoka.niigata.jp/kurashi/life02/encounter/sinnseikatu.html",
+  "window": "長岡市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "新潟県"
+  ],
+  "cities": [
+   "長岡市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ },
+ {
+  "id": "lc-7dab6c36dc07",
+  "name": "世田谷区精神障害者ピアサポート活動団体補助事業について",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "喜多見地区 砧地区 烏山地域 烏山地域 上北沢地区 上祖師谷地区 烏山地区 閉じる ホーム 検索メニュー 混雑状況 アクセス 世田谷区トップページ > 福祉・健康 > 障害福祉 > 世田谷区精神障害者ピアサポート活動団体補助事業について こ",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "世田谷区",
+  "officialUrl": "https://www.city.setagaya.lg.jp/03655/2487.html",
+  "window": "世田谷区の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "東京都"
+  ],
+  "cities": [
+   "世田谷区"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-54675b9cd0fc",
+  "name": "【新宿区】【中小企業庁】スマートレジ導入等に関する補助金（令和9年4月からの消費税率引き下げへの対応）",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "equipment"
+  ],
+  "summary": "中小企業庁では、中小企業・個人事業主における新しい税率への対応を支援するため、スマートレジの導入やPOSレジ（※）の改修等に係る経費を補助します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "新宿区",
+  "officialUrl": "https://www.city.shinjuku.lg.jp/jigyo/sangyo01_000001_00080.html",
+  "window": "新宿区の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "東京都"
+  ],
+  "cities": [
+   "新宿区"
+  ],
+  "deadline": "2027-04-01",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-ddc3efcb9ecc",
+  "name": "新宿区子育て応援臨時給付金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "8年10月9日（金）に児童手当が入金されなかった方 2 所属庁から令和8年9月分の児童手当を受給している公務員の方 3 令和8年9月分の児童手当を受給していないが、受給要件を満たす方 対象児童 令和8年9月分の児童手当の支給対象となる児童 ",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "新宿区",
+  "officialUrl": "https://www.city.shinjuku.lg.jp/kodomo/jidoikusei01_000001_00008.html",
+  "window": "新宿区の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "東京都"
+  ],
+  "cities": [
+   "新宿区"
+  ],
+  "deadline": "2027-03-15",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-fd15dc13cc39",
+  "name": "【那覇市】母子及び父子家庭等医療費助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "給資格について 6.届出について 母子及び父子家庭等医療費助成に関連する申請書（変更届・支給申請書） 母子及び父子家庭等を対象に、医療機関などを受診した場合に窓口でお支払いされた医療費（保険診療による自己負担分）の一部を助成する制度です。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "那覇市",
+  "officialUrl": "https://www.city.naha.okinawa.jp/child/kosodateouen/1002864/1002847.html",
+  "window": "那覇市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "沖縄県"
+  ],
+  "cities": [
+   "那覇市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-e17d60c32a00",
+  "name": "金沢市農業水利施設電気料金高騰特別対策支援金の申請について",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "other_biz"
+  ],
+  "summary": "Tweet この補助金は、国の「物価高騰対応重点支援地方交付金」を活用しています。",
+  "amountText": "上限60万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金沢市",
+  "officialUrl": "https://www4.city.kanazawa.lg.jp/news/27022.html",
+  "window": "金沢市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "石川県"
+  ],
+  "cities": [
+   "金沢市"
+  ],
+  "deadline": "2027-01-31",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-91ccebbf8d80",
+  "name": "【鎌倉市】がん患者補整具（ウィッグ【かつら】）購入費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "がん患者補整具（ウィッグ）購入費助成事業 がん患者の治療と社会参加等の両立を支援し、療養生活の質の向上や経済的負担の軽減が図れるよう、ウィッグ購入費用を助成する事業を実施します。",
+  "amountText": "上限3万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "鎌倉市",
+  "officialUrl": "https://www.city.kamakura.kanagawa.jp/skenkou/wig.html",
+  "window": "鎌倉市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "神奈川県"
+  ],
+  "cities": [
+   "鎌倉市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-d81b5eebdcf2",
+  "name": "鎌倉市住宅用再生可能エネルギー・省エネ機器等設置費補助金（太陽光発電設備等の購入補助）",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "消費生活・エシカル消費 ペット・動物 人権・男女共同参画 生活環境 鎌倉お店紹介 ホーム > くらし・環境 > 生活環境 > 環境政策 > 鎌倉市住宅用再生可能エネルギー・省エネ機器等設置費補助金（太陽光発電設備等の購入補助） ページ番号：",
+  "amountText": "上限5万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "鎌倉市",
+  "officialUrl": "https://www.city.kamakura.kanagawa.jp/kankyo/saiseihojyo.html",
+  "window": "鎌倉市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "神奈川県"
+  ],
+  "cities": [
+   "鎌倉市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-fe7d98123b94",
+  "name": "【松本市】令和8年度 空き家バンク利活用促進事業補助金を受付しています",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "することにより、松本市への移住定住の促進や地域の活性化を目的として、 空き家バンクに登録するための家財処分費 、または 空き家バンクに登録された物件の取得費、改修工事費、残っている家財の処分費 の一部を 予算の範囲内 で補助します。",
+  "amountText": "上限10万円、補助率 10分の5",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "松本市",
+  "officialUrl": "https://www.city.matsumoto.nagano.jp/site/benricho/3268.html",
+  "window": "松本市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "長野県"
+  ],
+  "cities": [
+   "松本市"
+  ],
+  "deadline": "2027-03-31",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-244c79177ea6",
+  "name": "【松本市】商店街等で行うイベント等への補助金",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "other_biz"
+  ],
+  "summary": "支援 > 商店街等で行うイベント等への補助金 本文 商店街等で行うイベント等への補助金 更新日：2026年12月2日更新 印刷ページ表示 商店街づくり研究活動事業 商店街のあり方を研究する活動や商店街活動を強化する事業を支援します。",
+  "amountText": "補助率 2分の1",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "松本市",
+  "officialUrl": "https://www.city.matsumoto.nagano.jp/soshiki/75/3203.html",
+  "window": "松本市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "長野県"
+  ],
+  "cities": [
+   "松本市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-564665f9d31b",
+  "name": "令和8年度 「松本市老朽危険空家等除却費補助金」の申請受付を再開しました",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "等除却費補助金」の申請受付を再開しました 更新日：2026年11月26日更新 印刷ページ表示 令和8年度 松本市老朽危険空家等除却費補助金 事前調査の受付開始について 事前調査申込書の受付開始日 令和8年4月1日～ この補助金は、空き家が「",
+  "amountText": "上限50万円、補助率 2分の1",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "松本市",
+  "officialUrl": "https://www.city.matsumoto.nagano.jp/soshiki/85/3269.html",
+  "window": "松本市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "長野県"
+  ],
+  "cities": [
+   "松本市"
+  ],
+  "deadline": "2027-02-19",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-83c2b3498f15",
+  "name": "令和8年度松本市中小企業制度融資利子補給に係る市税調査の同意について",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "other_biz"
+  ],
+  "summary": "",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "松本市",
+  "officialUrl": "https://www.city.matsumoto.nagano.jp/soshiki/75/188538.html",
+  "window": "松本市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "長野県"
+  ],
+  "cities": [
+   "松本市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "lc-3973af850329",
+  "name": "松本市UIJターン就業・創業移住支援事業補助金",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "startup"
+  ],
+  "summary": "文 松本市UIJターン就業・創業移住支援事業補助金 更新日：2026年4月7日更新 印刷ページ表示 松本市内企業等の担い手不足の解消、地域課題の解決及び移住の促進を図るため、予算の範囲内で松本市UIJターン就業・創業移住支援事業補助金を交付",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "松本市",
+  "officialUrl": "https://www.city.matsumoto.nagano.jp/site/matsumotogurashi/4079.html",
+  "window": "松本市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "長野県"
+  ],
+  "cities": [
+   "松本市"
+  ],
+  "deadline": null,
+  "fetchedAt": "2026-12-20",
+  "status": "ended"
+ }
+]
