@@ -1,15 +1,16 @@
 import programsJson from "../data/programs.json" with { type: "json" };
 import jgrantsJson from "../data/jgrants.json" with { type: "json" };
+import localJson from "../data/local.json" with { type: "json" };
 import offersJson from "../data/offers.json" with { type: "json" };
 import type { Audience, Offer, Program, Purpose } from "./types.ts";
 
 /** 手入力の国の制度 + Jグランツから毎日取得する受付中の補助金 */
-export const programs = [...(programsJson as Program[]), ...(jgrantsJson as Program[])];
+export const programs = [...(programsJson as Program[]), ...(localJson as Program[]), ...(jgrantsJson as Program[])];
 export const offers = offersJson as Offer[];
 
 export const purposes: Purpose[] = [
   { id: "care", audience: "individual", label: "介護", icon: "🧓", keywords: ["介護", "老人ホーム", "施設入居", "特養", "老健", "デイサービス", "手すり", "バリアフリー", "要介護", "要支援", "親の"] },
-  { id: "moving", audience: "individual", label: "引っ越し・移住", icon: "🚚", keywords: ["引っ越し", "引越", "転居", "移住", "家賃", "賃貸", "Uターン", "Iターン"] },
+  { id: "moving", audience: "individual", label: "引っ越し・移住", icon: "🚚", keywords: ["引っ越", "引越", "転入", "転居", "移住", "家賃", "賃貸", "Uターン", "Iターン"] },
   { id: "housing_new", audience: "individual", label: "新築・購入", icon: "🏠", keywords: ["新築", "マイホーム", "住宅購入", "家を買", "家を建", "建売", "マンション購入", "住宅ローン"] },
   { id: "reform", audience: "individual", label: "リフォーム・省エネ", icon: "🔧", keywords: ["リフォーム", "改修", "断熱", "給湯器", "エコキュート", "エアコン", "太陽光", "蓄電池", "窓", "耐震", "水回り", "水道工事", "電気工事"] },
   { id: "marriage_child", audience: "individual", label: "結婚・子育て", icon: "👶", keywords: ["結婚", "新婚", "出産", "生まれ", "妊娠", "子育て", "育児", "育休", "子ども", "こども", "児童"] },

@@ -2,9 +2,10 @@ import type { Program } from "@/lib/types";
 
 const LEVEL = { national: "全国", prefecture: "都道府県", municipality: "市区町村" } as const;
 
+/** 締切日までの日数。日本時間の日付どうしの差で数える（当日は0）。 */
 function daysLeft(deadline: string) {
-  const end = new Date(`${deadline}T23:59:59+09:00`).getTime();
-  return Math.max(0, Math.ceil((end - Date.now()) / 86400000));
+  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  return Math.max(0, Math.round((Date.parse(deadline) - Date.parse(today)) / 86400000));
 }
 
 export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {

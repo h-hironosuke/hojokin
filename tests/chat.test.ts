@@ -121,3 +121,13 @@ test("収集データ: 地域で絞れる。市の制度は別の市に出さな
     assert.ok(!other.local.includes(p), p.name);
   }
 });
+
+test("個人向けの地域制度: 政令市で出る。別の市には出さない", () => {
+  const y = searchPrograms({ audience: "individual", purpose: "reform", pref: "神奈川県", city: "横浜市" });
+  assert.ok(y.local.some((p) => p.cities?.includes("横浜市")));
+  assert.ok(y.local.every((p) => !p.cities?.includes("川崎市")));
+  // 区を指定しても市の制度が出る
+  assert.ok(searchPrograms({ audience: "individual", purpose: "moving", pref: "福岡県", city: "福岡市博多区" }).local.length > 0);
+  const r = reply("福岡市に引っ越す");
+  assert.ok(r.cards.some((p) => p.cities?.includes("福岡市")));
+});

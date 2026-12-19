@@ -20,6 +20,8 @@ export type Program = {
   cities?: string[];
   excludeCities?: string[];
   fetchedAt?: string;
+  /** 検索で集めた日。公式ページとの照合は済んでいない。 */
+  collectedAt?: string;
   deadline?: string | null;
   employees?: string | null;
 };
