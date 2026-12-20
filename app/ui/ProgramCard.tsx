@@ -1,4 +1,4 @@
-import { judge } from "@/lib/status";
+import { judge, STAT_LABEL } from "@/lib/status";
 import { amountFallback } from "@/lib/amount";
 import Link from "next/link";
 import { purposeById } from "@/lib/defs";
@@ -24,8 +24,10 @@ export function amountParts(p: Program) {
 
 /** 一覧用の横長カード。押すとサイト内の詳細ページへ進む。 */
 export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
-  const left = p.deadline ? daysLeft(p.deadline) : null;
-  const ended = judge(p, new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)).stat === "ended";
+  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const { stat } = judge(p, today);
+  const ended = stat === "ended";
+  const left = p.deadline && p.deadline >= today && stat === "open" ? daysLeft(p.deadline) : null;
   const { main, rate } = amountParts(p);
   return (
     <article className={`card level-${p.level}${compact ? " compact" : ""}${ended ? " ended" : ""}`}>
@@ -33,7 +35,8 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
         <div className="card-tags">
           <span className="tag area">{areaLabel(p)}</span>
           {ended && <span className="tag closed">受付終了</span>}
-          {!p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
+          {!ended && compact && <span className={stat === "unknown" ? "tag checking" : "tag"}>{STAT_LABEL[stat]}</span>}
+          {!compact && !p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
           {(p.source === "crawl" || p.source === "mhlw") && <span className="tag checking">自動収集</span>}
         </div>
         <h3>{p.name}</h3>
@@ -60,8 +63,8 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
             <b>あと{left}日</b>
           </p>
         )}
-        <Link className="card-link" href={`/p/${p.id}`}>
-          詳しく見る
+        <Link className="card-link" target={compact ? "_blank" : undefined} rel={compact ? "noopener" : undefined} href={`/p/${p.id}`}>
+          {compact ? "詳細を別タブで開く" : "詳しく見る"}
         </Link>
       </div>
     </article>

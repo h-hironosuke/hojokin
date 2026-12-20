@@ -1,7 +1,8 @@
 import { offersFor, purposeById, purposes, purposesFor, REGION_QUICK, searchPrograms } from "./catalog.ts";
 import { detectCities, detectPref, municipalities, prefNames } from "./region.ts";
 import type { Audience, Offer, Program } from "./types.ts";
-import { amountLabel } from "./amount.ts";
+import { judge, STAT_LABEL } from "./status.ts";
+import { isProgramPage } from "./index.ts";
 import { GOAL_LABEL, GOALS, SIZE_OPTIONS, sizeFits, text } from "./goals.ts";
 
 export type ChatState = {
@@ -10,6 +11,7 @@ export type ChatState = {
   city?: string;
   purpose?: string;
   answers?: Record<string, string>;
+  topic?: string; // 自由入力で指定された設備など。許可した語だけを保持する
   pending?: string; // 直前に聞いた質問のID
   requested?: string; // 調査依頼を登録済みの「地域×目的」
 };
@@ -20,11 +22,12 @@ export type ChatReply = {
   cards: Program[];
   quick: string[];
   offers: Offer[];
+  showOffers?: boolean;
   askContact: boolean;
   research?: { audience: Audience; pref: string; city?: string; purpose: string };
 };
 
-/** filter は答えに合う補助金だけを残す。全部落ちるときは絞らない。 */
+/** filter は答えに合う補助金だけを残す。 */
 type Followup = { id: string; purposes: string[] | "business"; question: string; options: string[]; note: (answer: string) => string; filter?: (answer: string, p: Program) => boolean };
 
 const goalFollowups: Followup[] = Object.entries(GOALS).map(([pid, g]) => ({
@@ -44,7 +47,7 @@ const FOLLOWUPS: Followup[] = [
     options: ["特別養護老人ホーム", "介護老人保健施設", "有料老人ホーム", "自宅で介護", "まだ決めていない"],
     note: (a) =>
       a === "有料老人ホーム"
-        ? "有料老人ホームは、食費・居住費の軽減（補足給付）の対象外です。介護サービス費の自己負担には高額介護サービス費を使えます。"
+        ? "有料老人ホームは、食費・居住費の軽減（補足給付）の対象外です。高額介護サービス費の対象になるかは、介護サービスの自己負担額などで変わります。"
         : a === "自宅で介護"
           ? "自宅の改修は、介護保険の住宅改修費を使えます。着工前の申請が条件です。"
           : a === "まだ決めていない"
@@ -56,19 +59,14 @@ const FOLLOWUPS: Followup[] = [
     id: "biz_size",
     purposes: "business",
     question: "従業員数はどれに近いですか。",
-    options: SIZE_OPTIONS,
-    note: (a) =>
-      a === "5人以下"
-        ? "小規模事業者向けの補助金（持続化補助金など）の対象になる規模です。"
-        : a === "6〜20人"
-          ? "持続化補助金は、製造業などは20人以下、商業・サービス業は5人以下が対象です。業種で判定が分かれます。"
-          : "小規模事業者向けの補助金は対象外になる規模です。中小企業向けの設備投資・雇用系の補助金が中心になります。",
+    options: [...SIZE_OPTIONS, "わからない"],
+    note: (a) => a === "わからない" ? "従業員数を指定せずに探します。" : `従業員数は「${a}」ですね。制度によって対象の業種や規模が異なります。`,
     filter: sizeFits,
   },
   {
     id: "timing",
-    // 契約や着工の時期が受給を左右する目的にだけ聞く。出産や医療には聞かない。
-    purposes: ["care", "moving", "housing_new", "reform"],
+    // 契約や着工の時期が受給を左右する目的にだけ聞く。
+    purposes: ["moving", "housing_new", "reform"],
     question: "予定の時期はいつ頃ですか。",
     options: ["3か月以内", "半年以内", "1年以内", "未定"],
     note: (a) =>
@@ -79,6 +77,19 @@ const FOLLOWUPS: Followup[] = [
 ];
 
 const NEXT = { steps: "申請の順番を知りたい", notify: "締切前に知らせてほしい", quote: "見積もり・紹介を頼みたい", other: "ほかの目的で探す" } as const;
+
+// 大分類まで戻すと、店舗の空調を探す人に鉄道・航空の補助金を提案してしまう。
+const TOPIC_PURPOSES = ["energy", "equipment", "reform"];
+const TOPICS = [
+  { label: "エアコン", rx: /エアコン|空調|冷暖房/ },
+  { label: "太陽光", rx: /太陽光/ },
+  { label: "蓄電池", rx: /蓄電池/ },
+  { label: "給湯器", rx: /給湯器|エコキュート/ },
+];
+
+function applies(f: Followup, s: ChatState) {
+  return !!s.purpose && (Array.isArray(f.purposes) ? f.purposes.includes(s.purpose) : f.purposes === s.audience);
+}
 
 /** 外から届いた状態を、定義済みの値だけに正規化する。 */
 export function sanitizeState(raw: unknown): ChatState {
@@ -92,14 +103,15 @@ export function sanitizeState(raw: unknown): ChatState {
     s.purpose = p.id;
     s.audience = p.audience;
   }
+  if (s.purpose && TOPIC_PURPOSES.includes(s.purpose) && typeof r.topic === "string" && TOPICS.some((item) => item.label === r.topic)) s.topic = r.topic;
   s.answers = {};
   if (r.answers && typeof r.answers === "object") {
     for (const f of FOLLOWUPS) {
       const a = (r.answers as Record<string, unknown>)[f.id];
-      if (typeof a === "string" && f.options.includes(a)) s.answers[f.id] = a;
+      if (applies(f, s) && typeof a === "string" && f.options.includes(a)) s.answers[f.id] = a;
     }
   }
-  if (typeof r.pending === "string" && FOLLOWUPS.some((f) => f.id === r.pending)) s.pending = r.pending;
+  if (typeof r.pending === "string" && FOLLOWUPS.some((f) => f.id === r.pending && applies(f, s))) s.pending = r.pending;
   if (typeof r.requested === "string" && r.requested.length <= 60) s.requested = r.requested;
   return s;
 }
@@ -115,6 +127,8 @@ function detectAudience(text: string): Audience | undefined {
  * 対象者がこの発言で明示された場合は、別の対象者の目的に切り替えない。
  */
 function detectPurpose(text: string, audience: Audience | undefined, explicit: boolean): string | undefined {
+  // 「窓口を教えて」を窓の改修に誤分類しない。
+  text = text.replaceAll("窓口", "");
   const score = (pool: typeof purposes) => {
     let best: { id: string; score: number } | undefined;
     for (const p of pool) {
@@ -129,32 +143,91 @@ function detectPurpose(text: string, audience: Audience | undefined, explicit: b
   return score(purposesFor(audience)) ?? (explicit ? undefined : score(purposes));
 }
 
-/** 答えた追加質問で候補を絞る。1件も残らない質問は使わず、そう伝える。 */
-function narrow(res: ReturnType<typeof searchPrograms>, s: ChatState, msgs: string[], answered?: string) {
+/** 受付判定は検索一覧と共通。終了分を外し、状況が不明な候補は後ろに回す。 */
+function narrow(res: ReturnType<typeof searchPrograms>, s: ChatState, msgs: string[], today: string, answered?: string) {
   const names = new Set<string>();
-  // 同じ名前の補助金（手入力と自動収集の重複）は1件にまとめる
-  let all = res.all.filter((p) => !names.has(p.name) && names.add(p.name));
-  const before = all.length;
+  const unknown = new Set<string>();
+  let all = res.all.filter((p) => {
+    const { stat } = judge(p, today);
+    if (stat === "ended" || !isProgramPage(p)) return false;
+    if (s.answers?.care_place === "有料老人ホーム" && (p.id === "hosoku-kyufu" || /補足給付|特定入所者介護サービス費/.test(p.name))) return false;
+    if (stat === "unknown") unknown.add(p.id);
+    return true;
+  }).sort((a, b) => Number(unknown.has(a.id)) - Number(unknown.has(b.id)))
+    .filter((p) => !names.has(p.name) && names.add(p.name));
+
+  const topic = TOPICS.find((item) => item.label === s.topic);
+  if (topic) all = all.filter((p) => topic.rx.test(text(p)));
   for (const f of FOLLOWUPS) {
     const a = s.answers?.[f.id];
-    if (!a || !f.filter) continue;
-    const kept = all.filter((p) => f.filter!(a, p));
-    if (kept.length) all = kept;
-    else msgs.push(`「${a}」に合う補助金は、この条件ではまだ見つかっていません。目的に合う補助金をすべて出します。`);
+    if (!a || !f.filter || !applies(f, s)) continue;
+    const before = all.length;
+    all = all.filter((p) => f.filter!(a, p));
+    if (f.id === answered && all.length && all.length < before) msgs.push(`${before}件から${all.length}件に絞りました。`);
   }
-  if (answered && all.length < before) msgs.push(`${before}件から${all.length}件に絞りました。`);
-  const ids = new Set(all.map((p) => p.id));
-  return { ...res, all, local: res.local.filter((p) => ids.has(p.id)), national: res.national.filter((p) => ids.has(p.id)) };
+  return rankByAnswers(all, s.answers);
 }
 
-const nextFollowup = (s: ChatState) =>
-  FOLLOWUPS.find((f) => !(s.answers && f.id in s.answers) && (Array.isArray(f.purposes) ? f.purposes.includes(s.purpose!) : f.purposes === s.audience));
+const nextFollowup = (s: ChatState) => FOLLOWUPS.find((f) => !s.answers?.[f.id] && applies(f, s));
 
-/** 営業型の応答を作る。目的が分かった時点から、毎ターン必ず補助金カードを返す。 */
+function followupAnswer(f: Followup, value: string) {
+  // ボタンの値は全角括弧などを含む正式な選択肢を保持する。
+  if (f.options.includes(value)) return value;
+  const normalized = value.normalize("NFKC").replace(/[~～]/g, "〜").replace(/[ヶカ箇]月/g, "か月");
+  if (f.id === "biz_size") {
+    // 「15人以下」に「5人以下」が含まれても、5人以下とは判断しない。
+    if (f.options.includes(normalized)) return normalized;
+    if (/^(自分だけ|一人|ひとり|従業員なし|いません)(です)?[。.]?$/.test(normalized)) return SIZE_OPTIONS[0];
+    const count = normalized.match(/^(?:従業員(?:数)?(?:は|が)?)?\s*(\d{1,6})\s*(?:人|名)?(?:です|います)?[。.]?$/);
+    if (!count) return;
+    return SIZE_OPTIONS[Number(count[1]) <= 5 ? 0 : Number(count[1]) <= 20 ? 1 : 2];
+  }
+  if (/^(?:未定|まだ決めていない|わからない)$/.test(normalized)) return f.options.at(-1);
+  return f.options.find((o) => normalized.includes(o.normalize("NFKC")));
+}
+
+function deadlineLabel(p: Program, today: string) {
+  const { stat } = judge(p, today);
+  if (stat === "standing") return "常設の制度です。個別の申請期限は窓口で確認してください。";
+  if (stat === "unknown") return "受付状況と申請期限を確認できていません。";
+  const dates = (p.conditionalDeadlines ?? []).filter((c) => c.deadline >= today).map((c) => `${c.condition}は${c.deadline}まで`);
+  if (p.deadline && p.deadline >= today) dates.unshift(`${p.deadline}まで`);
+  return `${STAT_LABEL[stat]}（${dates.join("、") || "締切は公式ページで確認してください"}）`;
+}
+
+/** 絞り込みの途中でも、表示中の候補についての質問を先に受け付ける。 */
+function answerQuestion(t: string, out: ChatReply, today: string): boolean {
+  const top = out.cards.slice(0, 3);
+  const describe = (getValue: (p: Program) => string) => top.map((p) => `「${p.name}」${getValue(p)}`).join("\n");
+  const declined = /不要|いらない|要らない|しない|やめ|必要ない|希望しません/.test(t);
+  if (!declined && /知らせて|通知して|通知を希望|通知を受け取りたい|メールで教えて/.test(t)) {
+    out.askContact = true;
+    out.messages.push("通知を希望する場合はメールアドレスを登録してください。");
+  } else if (/締め?切り?|期限|いつまで|申請期間|受付期間/.test(t)) {
+    out.messages.push("候補の申請期限です。", describe((p) => deadlineLabel(p, today)));
+  } else if (/金額|いくら|上限|何円/.test(t)) {
+    out.messages.push("候補の支給額・補助額です。", describe((p) => p.amountText || "金額は公式ページで確認してください。"));
+  } else if (/順番|手順|流れ|どうやって|申請方法|申請したい|窓口/.test(t)) {
+    const steps = out.state.purpose === "care"
+      ? "利用中のサービスや入居先を窓口に伝え、対象要件と必要書類を確認して申請してください。"
+      : "対象要件と必要書類を確認して、各窓口に申請してください。";
+    const beforeWork = ["equipment", "energy", "housing_new", "reform", "it"].includes(out.state.purpose ?? "")
+      ? "工事や購入では交付決定前の契約が対象外になる場合があります。" : "";
+    out.messages.push(steps + beforeWork, describe((p) => `の窓口は${p.window || p.agency}です。`));
+  } else if (!declined && (t === NEXT.quote || /見積(?:もり|り)?(?:を)?(?:頼|取|依頼|お願|希望|ほし|欲し)|(?:業者|専門家|施設)を?紹介して/.test(t))) {
+    out.showOffers = out.offers.length > 0;
+    out.messages.push(out.offers.length ? "「費用を確認する」から希望を選んでください。" : "この目的で紹介できる提携先はまだありません。");
+  } else {
+    return false;
+  }
+  return true;
+}
+
 export function reply(text: string, prev: unknown = {}): ChatReply {
   const s = sanitizeState(prev);
   const msgs: string[] = [];
   const t = text.trim();
+  const previousPurpose = s.purpose;
 
   // 1. 直前の質問への回答
   const pending = FOLLOWUPS.find((f) => f.id === s.pending);
@@ -162,7 +235,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   s.pending = undefined;
   let answered = false;
   if (pending) {
-    const a = pending.options.find((o) => t === o || t.includes(o));
+    const a = followupAnswer(pending, t);
     if (a) {
       s.answers![pending.id] = a;
       answeredId = pending.id;
@@ -183,7 +256,11 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     s.pref = pref;
     s.city = undefined;
   }
-  const cities = answered ? [] : detectCities(t, pref ?? (detectCities(t).length ? undefined : s.pref));
+  let cities = detectCities(t, pref);
+  if (!pref && s.pref && cities.length !== 1) {
+    const local = detectCities(t, s.pref);
+    if (local.length) cities = local;
+  }
   let cityChoices: string[] = [];
   if (cities.length === 1) {
     s.pref = cities[0].pref;
@@ -195,17 +272,46 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   if (purpose && purpose !== s.purpose) {
     s.purpose = purpose;
     s.audience = purposeById(purpose)!.audience;
+  }
+  if (previousPurpose !== s.purpose) {
+    s.answers = {};
     s.requested = undefined;
+    s.topic = undefined;
+  }
+  // 事業の説明に人数が含まれる場合や、別の質問の途中で人数を答えた場合も拾う。
+  if (s.audience === "business" && s.purpose && answeredId !== "biz_size") {
+    const size = FOLLOWUPS.find((f) => f.id === "biz_size")!;
+    const inline = t.match(/従業員(?:数)?(?:は|が)?\s*[0-9０-９]+\s*(?:人|名)(?!以下|以上|未満)/);
+    const answer = inline || /人|名/.test(t) ? followupAnswer(size, inline?.[0] ?? t) : undefined;
+    if (answer) {
+      s.answers!.biz_size = answer;
+      answeredId = size.id;
+      msgs.push(size.note(answer));
+      answered = true;
+    }
+  }
+  if (s.purpose === "care" && !answered) {
+    const care = FOLLOWUPS.find((f) => f.id === "care_place")!;
+    const answer = care.options.find((o) => o !== "まだ決めていない" && t.includes(o));
+    if (answer && answer !== s.answers!.care_place) {
+      s.answers!.care_place = answer;
+      msgs.push(care.note(answer));
+    }
+  }
+  if (!answered && s.purpose && TOPIC_PURPOSES.includes(s.purpose)) {
+    const topics = TOPICS.filter((item) => item.rx.test(t));
+    if (topics.length === 1) s.topic = topics[0].label;
+    else if (purpose) s.topic = undefined;
   }
 
   const place = s.city ? `${s.pref}${s.city}` : s.pref;
 
-  // 3. 目的が未定: 選択肢を出す
+  // 3. 地域や目的が未定なら選択肢を出す
+  if (cityChoices.length) {
+    msgs.push("同じ名前の市区町村が複数あります。どちらですか。");
+    return { state: s, messages: msgs, cards: [], quick: cityChoices, offers: [], askContact: false };
+  }
   if (!s.purpose) {
-    if (cityChoices.length) {
-      msgs.push("同じ名前の市区町村が複数あります。どちらですか。");
-      return { state: s, messages: msgs, cards: [], quick: cityChoices, offers: [], askContact: false };
-    }
     if (!place) {
       // 地域を最初に聞く。地域で出せる補助金が変わるため。
       msgs.push("まず、お住まい（事業者の方は事業所）の都道府県か市区町村を教えてください。");
@@ -215,46 +321,47 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
       msgs.push(`${place}ですね。どちらの立場で探しますか。`);
       return { state: s, messages: msgs, cards: [], quick: ["個人", "事業者"], offers: [], askContact: false };
     }
-    msgs.push(place ? `${place}ですね。何に使う補助金を探しますか。` : "何に使う補助金を探しますか。近いものを選んでください。");
+    msgs.push(`${place}ですね。何に使う補助金を探しますか。`);
     return { state: s, messages: msgs, cards: [], quick: purposesFor(s.audience).map((p) => p.label), offers: [], askContact: false };
   }
 
-  // 4. 目的が確定: 必ず制度カードを返す
-  const label = purposeById(s.purpose)!.label;
-  const res = narrow(searchPrograms({ audience: s.audience!, purpose: s.purpose, pref: s.pref, city: s.city }), s, msgs, answeredId);
-  const out: ChatReply = { state: s, messages: msgs, cards: rankByAnswers(res.all, s.answers), quick: [], offers: offersFor(s.purpose), askContact: false };
+  // 4. 検索結果・件数・質問への回答に同じ候補を使う。
+  const label = s.topic ?? purposeById(s.purpose)!.label;
+  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const cards = narrow(searchPrograms({ audience: s.audience!, purpose: s.purpose, pref: s.pref, city: s.city }), s, msgs, today, answeredId);
+  const out: ChatReply = { state: s, messages: msgs, cards, quick: [], offers: offersFor(s.purpose), askContact: false };
 
-  if (cityChoices.length) {
-    msgs.push("同じ名前の市区町村が複数あります。どちらですか。");
-    out.quick = cityChoices;
-    return out;
-  }
   if (!place) {
-    msgs.push(`「${label}」で、全国どこでも使える補助金が${res.national.length}件あります。`);
-    msgs.push(s.audience === "business" ? "事業所の都道府県か市区町村を教えてください。地域独自の補助金も調べます。" : "お住まいの都道府県か市区町村を教えてください。地域独自の補助金も調べます。");
+    if (cards.length && !answered) answerQuestion(t, out, today);
+    if (cards.length) msgs.push(`「${label}」に関連する全国の制度は${cards.length}件です。`);
+    msgs.push(s.audience === "business" ? "事業所の都道府県か市区町村を教えてください。" : "お住まいの都道府県か市区町村を教えてください。");
+    out.quick = REGION_QUICK;
     return out;
   }
 
-  // 地域と目的がそろった最初のターン: 件数を伝え、連絡先を聞く
-  const key = `${place}|${s.purpose}`;
+  const key = [place, s.purpose, s.topic].filter(Boolean).join("|");
   const first = s.requested !== key;
   if (first) {
     s.requested = key;
-    out.askContact = true;
-    if (res.local.length === 0) {
-      out.research = { audience: s.audience!, pref: s.pref!, city: s.city, purpose: s.purpose };
-      msgs.push(`${place}で「${label}」に使える補助金です。まず全国共通の${res.national.length}件を出します。`);
-      msgs.push(`${place}独自の補助金は、まだ調査が済んでいません。調査リストに登録しました。連絡先を残すと、見つかった時点で知らせます。`);
-    } else {
-      msgs.push(`${place}で「${label}」に使える補助金が${res.all.length}件あります。うち${res.local.length}件は地域の補助金です。`);
-      msgs.push("連絡先を残すと、締切が近づいた補助金を知らせます。");
+    const local = cards.filter((p) => p.level !== "national").length;
+    if (!local) out.research = { audience: s.audience!, pref: s.pref!, city: s.city, purpose: s.purpose };
+    if (cards.length) {
+      const detail = local ? `うち地域の制度は${local}件です。` : "地域独自の制度が見つからないため、全国の候補を表示します。";
+      msgs.push(`${place}で「${label}」に関連する候補は${cards.length}件です。${detail}`);
     }
   }
+  if (!cards.length) {
+    msgs.push(`${place}で「${label}」の条件に合う候補が見つかりません。地域や目的を変えて探せます。`);
+    out.quick = [NEXT.other];
+    out.offers = [];
+    return out;
+  }
+  const responded = !answered && answerQuestion(t, out, today);
 
   // 該当が0件の選択肢は出さない。選べる答えが1つ以下の質問は飛ばす。
   let f = nextFollowup(s);
   while (f?.id.startsWith("goal_")) {
-    const opts = f.options.filter((o) => o === "まだ決めていない" || res.all.some((p) => f!.filter!(o, p)));
+    const opts = f.options.filter((o) => o === "まだ決めていない" || cards.some((p) => f!.filter!(o, p)));
     if (opts.length > 2) {
       out.quick = opts;
       break;
@@ -264,29 +371,20 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   }
   if (f) {
     s.pending = f.id;
+    if (!answered && !responded && !first && pending?.id === f.id && !msgs.length) {
+      msgs.push("入力を選択肢に結び付けられませんでした。下のボタンから近い回答を選んでください。別の目的で探す場合は「ほかの目的で探す」と入力できます。");
+    }
     msgs.push(f.question);
     if (!f.id.startsWith("goal_")) out.quick = f.options;
     return out;
   }
 
-  // 5. 絞り込みが済んだ後: 次の行動を選ばせる。同じ文を繰り返さない。
-  const top = rankByAnswers(res.all.filter((p) => p.status !== "ended"), s.answers).slice(0, 3);
-  if (/順番|手順|流れ|どうやって|申請/.test(t)) {
-    msgs.push("申請は次の順で進めます。①対象になるか窓口で確認 ②見積もりや必要書類をそろえる ③申請 ④交付決定の後に契約・着工・購入 ⑤完了の報告と受け取り。多くの補助金は、決定の前に契約すると対象外になります。");
-    msgs.push(top.map((p) => `「${p.name}」の窓口: ${p.window}`).join("\n"));
-  } else if (/締切|知らせ|通知|メール|連絡/.test(t)) {
-    msgs.push("下の欄にメールアドレスを入れてください。締切が近づいた補助金と、この地域で新しく見つかった補助金を知らせます。");
-    out.askContact = true;
-  } else if (/見積|紹介|業者|費用|相場/.test(t)) {
-    msgs.push(out.offers.length ? "下の「費用を確認する」から希望を選んでください。補助金の多くは、申請の時点で見積書が必要です。" : "この目的は、紹介できる提携先がまだありません。窓口への相談を先に進めてください。");
-  } else if (/金額|いくら|もらえる|上限/.test(t)) {
-    msgs.push(top.map((p) => `「${p.name}」: ${amountLabel(p)}`).join("\n"));
-    msgs.push("実際の金額は、所得・工事内容・事業規模で変わります。窓口で条件を確認してください。");
-  } else if (!first && !answered) {
+  // 5. 絞り込みが済んだ後の次の行動
+  if (!responded && !first && !answered) {
     const known = [`地域: ${place}`, `目的: ${label}`, ...Object.values(s.answers ?? {})].join(" / ");
-    msgs.push(`いま分かっていること: ${known}。該当する補助金は${res.all.length}件です。次にやることを選んでください。`);
-  } else {
-    msgs.push("ここまでの条件で絞り込みました。次にやることを選んでください。");
+    msgs.push(`いま分かっていること: ${known}。候補は${cards.length}件です。次にやることを選んでください。`);
+  } else if (!responded) {
+    msgs.push("次にやることを選んでください。");
   }
   out.quick = [NEXT.steps, NEXT.notify, ...(out.offers.length ? [NEXT.quote] : []), NEXT.other];
   return out;
@@ -302,6 +400,8 @@ const ANSWER_RX: Record<string, RegExp> = {
 function rankByAnswers(list: Program[], answers?: Record<string, string>): Program[] {
   const rxs = Object.values(answers ?? {}).map((a) => ANSWER_RX[a]).filter(Boolean);
   if (!rxs.length) return list;
-  const hit = (p: Program) => rxs.some((rx) => rx.test(p.name + " " + (p.summary ?? "")));
+  const hit = (p: Program) => rxs.some((rx) => rx.test(text(p)));
+  // 入居先が確定している場合に自宅の改修や補聴器の給付額を案内しない。
+  if (answers?.care_place === "有料老人ホーム") return list.filter(hit);
   return [...list.filter(hit), ...list.filter((p) => !hit(p))];
 }

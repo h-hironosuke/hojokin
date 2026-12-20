@@ -1,38 +1,51 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import type { Region } from "@/lib/areas";
-import type { ChatState } from "@/lib/chat";
-import { toSearch } from "@/lib/taxonomy";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Avatar } from "./Avatar";
 import { Chat } from "./Chat";
 
-/** 右下の相談窓口。?tab=chat で開いた状態で表示する。 */
 export function ChatWidget() {
-  const [open, setOpen] = useState(false);
-  const [region, setRegion] = useState<Region | null>(null);
-  const router = useRouter();
+  return <Suspense fallback={null}><ChatDialog /></Suspense>;
+}
+
+function ChatDialog() {
+  // トップ内の Link 遷移では再マウントされないため、URL の変化を購読する。
+  const fromLink = useSearchParams().get("tab") === "chat";
+  const [manual, setManual] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const open = fromLink || manual;
+
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("tab") === "chat") setOpen(true);
-  }, []);
-  const openAll = (s: ChatState) => {
-    setOpen(false);
-    router.push(`/subsidies?${toSearch({ who: s.audience ?? "", pref: s.pref, city: s.city })}`);
+    const el = dialog.current!;
+    if (open && !el.open) el.showModal();
+    if (!open && el.open) el.close();
+  }, [open]);
+
+  const close = () => {
+    setManual(false);
+    if (fromLink) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("tab");
+      // 同じリンクで次回も開けるようにする。検索条件と位置は変えない。
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
   };
+
   return (
     <>
-      {!open && (
-        <button type="button" className="chat-launcher" onClick={() => setOpen(true)}>
-          <Avatar size={52} />
-          <span>
-            <b>補助金を相談する</b>
-            <small>状況を書くだけで案内します</small>
-          </span>
-        </button>
-      )}
-      <div className={`chat-pop${open ? " open" : ""}`} aria-hidden={!open}>
-        <Chat region={region} setRegion={setRegion} onOpenAll={openAll} onClose={() => setOpen(false)} />
-      </div>
+      <button type="button" className="chat-launcher" aria-haspopup="dialog" aria-label="補助金を相談する" onClick={() => setManual(true)}>
+        <Avatar size={38} />
+        <span>補助金を相談する</span>
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label="補助金の相談窓口"
+        className="chat-pop"
+        onCancel={(e) => { e.preventDefault(); close(); }}
+        onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+      >
+        <Chat onClose={close} />
+      </dialog>
     </>
   );
 }

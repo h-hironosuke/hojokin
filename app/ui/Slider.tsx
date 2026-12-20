@@ -16,6 +16,7 @@ const Arrow = ({ d }: { d: "l" | "r" }) => (
 export function Slider() {
   const [i, setI] = useState(0);
   const [hover, setHover] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [stopped, setStopped] = useState(false);
   // 表示したことのあるスライドの画像だけ読み込む（3枚の高解像度版を同時に読まない）
   const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
@@ -30,12 +31,12 @@ export function Slider() {
     return () => clearTimeout(t);
   }, []);
   useEffect(() => {
-    if (hover || stopped) return;
+    if (hover || focused || stopped) return;
     const t = setInterval(() => go(i + 1), 6000);
     return () => clearInterval(t);
-  }, [hover, stopped, i]);
+  }, [hover, focused, stopped, i]);
   return (
-    <section className="sl" aria-roledescription="カルーセル" aria-label="サイトの案内" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
+    <section className="sl" aria-roledescription="カルーセル" aria-label="サイトの案内" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
       <div className="sl-track" style={{ transform: `translateX(-${i * 100}%)` }}>
         {SLIDES.map((s, k) => (
           <div key={s.id} className="sl-slide" style={{ background: s.color }} role="group" aria-roledescription="スライド" aria-label={`${k + 1} / ${SLIDES.length}: ${s.label}`} aria-hidden={k !== i} inert={k !== i}>
@@ -52,7 +53,7 @@ export function Slider() {
                 <img
                   src={`/images/hojokin/${s.id}-600.webp`}
                   srcSet={`/images/hojokin/${s.id}-600.webp 600w, /images/hojokin/${s.id}-1080.webp 1080w`}
-                  sizes="(max-width: 720px) min(66vw, 288px), (max-width: 1100px) min(48vw, 540px), 420px"
+                  sizes="(max-width: 720px) min(66vw, 288px, 100vw - 146px), min(50vw - 106px, 534px)"
                   width={1080}
                   height={720}
                   alt=""
