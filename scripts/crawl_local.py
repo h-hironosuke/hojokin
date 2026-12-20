@@ -226,6 +226,7 @@ APP_KW = re.compile(r"申請期間|受付期間|募集期間|申込期間|申し
 APP_AFTER = re.compile(r"^[^。]{0,14}?(まで|必着|締切|締め切り|〆切|消印|期限|をもって|で受付)")
 COMPLETION_KW = re.compile(r"完了|実績報告|竣工|しゅん工|工事期限|事業期間|支払")
 COND_KW = re.compile(r"ただし|但し|※|の場合|世帯は|方は|については|に限り")
+COND_END = re.compile(r"次第|しましたら|したら|場合|可能性|ときは|時点で|際は|予定数|見込み")
 ENDED_KW = re.compile(r"受付(は|を)?終了|受付を締め切|募集(は|を)?終了|申請(の)?受付(は|を)?終了|予算(額|の上限)?に達し|予算の上限|予算上限|募集を停止|受付を停止|受付を休止|をもって終了|終了しました|終了いたしました|締め切りました|締切りました")
 REOPEN_KW = re.compile(r"再開|延長|追加募集|二次募集|2次募集|第2次募集|第二次募集|再募集|三次募集|3次募集")
 NOISE_RX = re.compile(r"(最終)?(更新日|公開日|掲載日|作成日|登録日)[：:\s]*\S{0,4}?[0-9]{1,4}年[0-9]{1,2}月[0-9]{1,2}日")
@@ -343,8 +344,10 @@ def judge(text, today):
             i += 2
             continue
         near = before[-16:]
-        if COMPLETION_KW.search(near) or COMPLETION_KW.search(after[:6]):
+        if COMPLETION_KW.search(near) or COMPLETION_KW.search(after[:10]):
             completion.append((d, a, b))
+        elif re.search(r"例[:：]|例えば|〈例〉|（例）", before[-30:]):
+            pass  # 記入例・計算例の日付は締切ではない
         elif (STRONG_APP.search(before[-24:]) or (APP_AFTER.match(after) and STRONG_APP.search(after[:16]))) and not NOT_DEADLINE.search(before[-20:] + after[:10]):
             if APP_AFTER.match(after) or re.search(r"期限|締切|締め切り|〆切|期間", before):
                 (cond if COND_KW.search(before) and primary else primary).append((d, a, b))
@@ -358,7 +361,8 @@ def judge(text, today):
         c = re.sub(r"^(ただし|但し|※)[、,\s]*", "", c).strip(" 、,：:")
         res["conditionalDeadlines"].append({"condition": c[:60], "deadline": d.isoformat()})
 
-    ended = [m for m in ENDED_KW.finditer(t)]
+    # 「予算がなくなり次第受付を終了します」「終了する場合があります」は条件付きの予告で、終了の告知ではない
+    ended = [m for m in ENDED_KW.finditer(t) if not COND_END.search(t[max(0, m.start() - 14):m.end() + 14])]
     reopen = [m for m in REOPEN_KW.finditer(t)]
     if ended:
         # 終了の告知より後ろに再開・追加募集があり、その後に未来の締切があれば受付中

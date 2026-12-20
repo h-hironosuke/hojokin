@@ -47,8 +47,17 @@ function origin(p: Program): string {
   return "手入力の情報";
 }
 
+// 条件付きの終了予告（「予算がなくなり次第終了」「終了する場合があります」）。終了の告知ではない
+const COND_END = /次第|しましたら|したら|場合|可能性|ときは|時点で|際は|予定数|見込み/;
+const EXAMPLE = /例[:：]|例えば|〈例〉|（例）/;
+const auto = (p: Program) => !p.checkedAt && p.source === "crawl";
+
 export function judge(p: Program, today: string): Judgement {
   const src = origin(p);
+  if (p.status === "ended" && auto(p) && COND_END.test(p.basis ?? "") && !/終了しました|締め切りました|終了いたしました/.test(p.basis ?? ""))
+    return { stat: "unknown", basis: `終了の予告はあるが、終了したとは確認できない（${src}）` };
+  if (p.deadline && p.deadline < today && auto(p) && (EXAMPLE.test(p.basis ?? "") || !deadlineTrusted(p)))
+    return { stat: "unknown", basis: `過去の日付はあるが、申請の締切と確認できない（${src}）` };
   if (p.status === "ended") return { stat: "ended", basis: p.basis ?? `受付終了と判定（${src}${p.lastDeadline ? `、締切 ${ymd(p.lastDeadline)}` : ""}）` };
   const cond = (p.conditionalDeadlines ?? []).filter((c) => c.deadline >= today);
   if (p.deadline && p.deadline < today && cond.length) return { stat: "open", basis: `${cond.map((c) => `${c.condition}は ${ymd(c.deadline)} まで`).join("、")}（${src}）` };

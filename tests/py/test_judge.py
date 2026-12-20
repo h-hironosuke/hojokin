@@ -99,3 +99,24 @@ class FalseDeadlineTest(unittest.TestCase):
                 r = cl.judge(text, TODAY)
                 self.assertIsNone(r["deadline"], r)
                 self.assertNotEqual(r["status"], "open", r)
+
+
+class SecondCheckTest(unittest.TestCase):
+    """2回目の公式照合（2026-12-20、別の無作為131件）で見つかった誤り。"""
+
+    def test_conditional_end_is_not_ended(self):
+        for text in [
+            "申請締切 随時募集（ただし、予算が無くなり次第受付を終了します。）",
+            "補助金は、予算の範囲内で交付いたしますので、予定数量に達しましたら受付を終了します。",
+            "対象期間 令和6年4月1日から令和9年3月31日まで。※本補助金は、予算の範囲内での交付となり、年度途中で受付を終了する場合があります。",
+        ]:
+            with self.subTest(text):
+                self.assertNotEqual(cl.judge(text, TODAY)["status"], "ended")
+
+    def test_example_date_is_not_deadline(self):
+        r = cl.judge("購入日の翌日から起算して1年以内に申請してください。 例:令和7年10月15日に購入した場合、令和8年10月15日まで申請が可能です。", TODAY)
+        self.assertNotEqual(r["status"], "ended", r)
+
+    def test_completion_date_is_not_deadline(self):
+        r = cl.judge("申請期間 令和8年6月1日から令和9年1月29日まで 注意:令和9年2月26日までに工事を完了すること。", TODAY)
+        self.assertEqual(r["deadline"], "2027-01-29", r)

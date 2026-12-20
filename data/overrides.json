@@ -360,5 +360,332 @@
   "urlGeneric": true,
   "checkedAt": null,
   "reason": "公式リンクが制度のページではなく一覧・トップページ"
+ },
+ "lc-0009213673e6": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: ＊予算がなくなり次第終了 / 交付決定を受けた年度末の3月31日までに…支払いを完了",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-1b50dc1ad3b1": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 令和４年度から高校生等を対象に、福祉医療費受給者証を交付します",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-1be2bb6cc221": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 単身での移住の場合 ６０万円 / 世帯での移住の場合 １００万円",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-1d0881cea791": {
+  "remove": true,
+  "reason": "制度のページではない: 申請手続きにマイナンバー（個人番号）の提示が必要です",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-26a254f74b7b": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 申請期限 三世代同居・近居を開始した日から1年以内",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-2b6349201a06": {
+  "status": "upcoming",
+  "startAt": "2027-02-01",
+  "deadline": "2027-03-31",
+  "basis": "公式の記載: 申請は、年度末（2月～3月末まで）に行ってください",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-31f7b6c8e185": {
+  "remove": true,
+  "reason": "制度のページではない: 子ども未来基金事業について、これまで決定した事業は下記のとおりです",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-3c2e9846ff6e": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 申請締切 随時募集（ただし、予算が無くなり次第受付を終了します。）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-3f1316b76e3d": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 安芸太田町では、今年度もおたふくかぜ予防接種費用助成事業を行っています",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-413e2a6ae482": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 世帯での移住の場合：100万円 / 単身での移住の場合：60万円",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-4cef28effa9e": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 申請期間 東京都の助成承認決定通知書に記載された決定日から1年以内",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-4d1bb12424bf": {
+  "status": "open",
+  "deadline": "2027-03-31",
+  "basis": "公式の記載: 《交付申請書の申請期間》当該課税年度の固定資産税を完納した日から年度末（3月31日）まで",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-4de89047b52f": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 年間上限額の計算は8月1日から翌年の7月31日までの期間で行います",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-4e8fd4b3fce2": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 令和8年度の補助金の予算が残りわずかとなりました",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-5122dd313eb7": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 老人控除対象配偶者又は老人扶養親族1人につき10万円（所得制限加算額）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-5442b0773d04": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 支給対象児童1人につき1万円 ただし…特別児童扶養手当対象児童の場合には5万円",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-5476dafc1f6f": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 申請締切の記載なし（医療費助成）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-562f39bbf9f9": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 申請期間の記載が抽出されていない",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-58845e68c532": {
+  "status": "open",
+  "deadline": "2027-02-28",
+  "basis": "公式の記載: 申請期間 / 2026年4月1日～2027年2月末日まで",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-5a8cf411d989": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 対象期間 令和6年4月1日から令和9年3月31日まで。※予算の範囲内…受付を終了する場合があります",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-6002f15288eb": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 令和8年4月1日から令和9年3月31日までの間で、支払われた…費用（支払期間であり申請期限ではない）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-617c7f49cdc0": {
+  "status": "open",
+  "deadline": "2026-12-31",
+  "basis": "公式の記載: ○提出期限 / 令和8年12月31日（木）まで",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-69529e781b42": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: タイトル【受付中】／申請は、予算の範囲内で受付けます…先着順",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-6edffd8e4d5f": {
+  "status": "open",
+  "deadline": "2027-02-28",
+  "basis": "公式の記載: 【申請受付中】…補助金の申込状況について(令和8年12月11日15時時点)",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-7278345c8a7b": {
+  "status": "open",
+  "deadline": "2027-03-31",
+  "basis": "公式の記載: 治療終了日から60日以内 かつ 令和9年3月31日までの申請が必要",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-746db342453f": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 対象期間内（令和8年4月1日から令和9年3月25日まで）に実施し、支払った（支払期間）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-7601ceecd9ea": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 申請状況：約99％（残り5万円程度）（8月25日現在）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-7ba74c8471cb": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 申請期限の記載が抽出されていない（基準日 令和8年9月1日のみ）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-865f39f4e49e": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 【交付申請の提出】翌年3月末日までに…（年度毎の募集、2026年7月更新）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-8cdc36111ad2": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 申請期間・締切の記載なし（令和5年4月から…交付しています）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-98cce15696e7": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 令和8年度の募集を5月7日（木曜日）より開始（締切記載なし）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-a2d22246f1b2": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 購入日の翌日から起算して1年以内に申請…例：令和7年10月15日に購入した場合、令和8年10月15日まで",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-afdc0638782f": {
+  "status": "open",
+  "deadline": "2027-03-31",
+  "basis": "公式の記載: 毎年3月31日までに1年分の通院費用の助成申請をしてください",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-bceb52b8a741": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 申請通知・申請開始9月上旬3月上旬 / 申請期限10月上旬4月1日頃",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-be36b57d0fae": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 空き家活用の促進を図ることを目的に…予算の範囲内で補助金として交付（日付の根拠なし）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-c506a0702f24": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 申請期間 / 不妊治療期間が終了した日から起算して１年以内",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-c5bbb606f962": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 申請期間は、支払日の前月6日～当月5日までとなりますので、ひと月分まとめて申請",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-c6baa6df7380": {
+  "status": "upcoming",
+  "startAt": "2027-01-08",
+  "deadline": "2027-01-31",
+  "basis": "公式の記載: 令和9年1月8日から順次発送…令和9年1月31日までに提出 / 提出期限 令和9年1月31日（必着）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-c77889d03c13": {
+  "status": "open",
+  "deadline": "2027-02-28",
+  "basis": "公式の記載: 申請期限：毎年2月末日まで",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d01504f22189": {
+  "status": "open",
+  "deadline": "2027-01-29",
+  "basis": "公式の記載: 申請期間 令和8年6月1日から令和9年1月29日まで / 注意：令和9年2月26日までに工事を完了すること",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d06c09b91ca2": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 特定不妊治療が終了した日から１年以内に、必要な書類を提出してください",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d1331662cd91": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: こども医療費助成制度について（申請期限の記載なし）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d2b894456883": {
+  "remove": true,
+  "reason": "制度のページではない: 障がい者総合支援法に基づくサービス…（制度一覧の概要ページ）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d8377f6bc285": {
+  "status": "open",
+  "deadline": "2027-02-28",
+  "basis": "公式の記載: 補助金の交付を受けようとする年度の２月末日までに…提出 / 公開日 2026年07月01日",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d85f89d3fa58": {
+  "status": "open",
+  "deadline": "2027-01-29",
+  "basis": "公式の記載: 令和8年4月1日（水）から令和9年1月29日（金）まで…太陽光発電システムや…蓄電池などはまだ申請できます",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d8f2f909566a": {
+  "status": "open",
+  "deadline": "2027-03-05",
+  "basis": "公式の記載: 令和8年度の申請受付を開始します / 新規申請は令和9年3月5日までにお願いいたします",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-d994042a8cf2": {
+  "status": "open",
+  "deadline": "2026-12-28",
+  "basis": "公式の記載: 交付申請の受付 令和８年１２月２８日までです。（ただし、予定数に達した時点で締め切ります。）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-dd690195d6b4": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 国の特定求職者雇用開発助成金の支給決定通知を受けた日から6箇月以内に申請",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-e985e7206f1b": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 申請期間は、空き家バンクに登録となった日から1か月以内です",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-f3319a0be1b7": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: 母子(父子)家庭等医療費助成制度とは…（締切・上限額の記載なし）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-f36fdf469cca": {
+  "status": "open",
+  "deadline": "2026-12-31",
+  "basis": "公式の記載: 募集期間 / 各年度の12月末ごろまで…募集件数に達し次第締切り",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-f7c57cf7e135": {
+  "remove": true,
+  "reason": "制度のページではない: PMHを利用した医療費助成について（システム案内ページ）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-f9f1df0d4ef6": {
+  "status": "unknown",
+  "deadline": null,
+  "basis": "公式の記載: ひとり親家庭等の母子又は父子の医療費の一部を助成（締切の記載なし）",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-fb587f0b1f72": {
+  "status": "open",
+  "deadline": null,
+  "basis": "公式の記載: 申請期限 / 治療が終了した日から起算して6か月以内",
+  "checkedAt": "2026-12-20"
+ },
+ "lc-ffe32c1752a8": {
+  "remove": true,
+  "reason": "制度のページではない: 重度障害者医療費助成支給申請書ダウンロード（ダウンロード一覧ページ）",
+  "checkedAt": "2026-12-20"
  }
 }
