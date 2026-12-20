@@ -236,6 +236,9 @@ DATE_RX = re.compile(
     r"|(?P<sy>20[0-9]{2})\s*[/.\-]\s*(?P<sm>[0-9]{1,2})\s*[/.\-]\s*(?P<sd>[0-9]{1,2})(?![0-9])"
     r"|(?P<rr>[RＲ])\s*(?P<ry>[0-9]{1,2})\s*[.．/]\s*(?P<rm>[0-9]{1,2})\s*[.．/]\s*(?P<rd>[0-9]{1,2})(?![0-9])"
 )
+# 締切に見えて締切ではない日付の文脈（年齢・有効期限・閉庁・制度の変更・更新日など）
+NOT_DEADLINE = re.compile(r"歳|満[0-9０-９]|達する|生まれ|出生|有効期限|有効期間|利用可能|使用でき|閉庁|休庁|年末年始|休業|更新|改正|変更|施行|適用|以降|保険証|受給者証|資格|治療|受診|診療|対象期間|事業期間|毎年")
+STRONG_APP = re.compile(r"申請|受付|募集|申込|申し込|提出|締切|締め切|〆切|期限")
 RANGE_SEP = re.compile(r"^[^。0-9]{0,14}?(～|〜|~|－|から|より|―|ー|‐)\s*")
 
 
@@ -334,7 +337,7 @@ def judge(text, today):
             ctx = before
             if COMPLETION_KW.search(ctx[-14:]):
                 completion.append((d2, a, b2))
-            elif APP_KW.search(ctx) or APP_KW.search(t[b2:b2 + 10]):
+            elif (APP_KW.search(ctx) or APP_KW.search(t[b2:b2 + 10])) and not NOT_DEADLINE.search(ctx[-20:] + t[b2:b2 + 8]):
                 starts.append((d, a, b2))
                 (cond if COND_KW.search(ctx) else primary).append((d2, a, b2))
             i += 2
@@ -342,7 +345,7 @@ def judge(text, today):
         near = before[-16:]
         if COMPLETION_KW.search(near) or COMPLETION_KW.search(after[:6]):
             completion.append((d, a, b))
-        elif APP_KW.search(before) or APP_AFTER.match(after):
+        elif (STRONG_APP.search(before[-24:]) or (APP_AFTER.match(after) and STRONG_APP.search(after[:16]))) and not NOT_DEADLINE.search(before[-20:] + after[:10]):
             if APP_AFTER.match(after) or re.search(r"期限|締切|締め切り|〆切|期間", before):
                 (cond if COND_KW.search(before) and primary else primary).append((d, a, b))
         i += 1

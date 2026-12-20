@@ -23,6 +23,8 @@ export type Program = {
   /** 条件によって締切が違う場合 */
   conditionalDeadlines?: { condition: string; deadline: string }[];
   completionDeadline?: string | null;
+  /** 公式リンクが制度のページではなく一覧・トップページ */
+  urlGeneric?: boolean;
   source?: "jgrants" | "crawl" | "mhlw";
   prefs?: string[];
   cities?: string[];

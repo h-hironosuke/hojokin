@@ -79,3 +79,23 @@ class JudgeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FalseDeadlineTest(unittest.TestCase):
+    """公式照合（2026-12-20）で見つかった、締切でない日付を締切と読んだ例。"""
+
+    CASES = [
+        ("年齢の上限", "助成対象となる方 0歳～18歳まで（18歳に達する日以後の最初の3月31日まで）のこども"),
+        ("保険証の有効期限", "例:発行済みの健康保険証（令和7年12月1日まで利用可能）、資格確認書"),
+        ("更新日と制度の変更", "ページID:0003504 2026年4月1日更新 令和8年4月1日から、申請期限が「治療終了日の翌日から1年以内」となっています"),
+        ("制度名に付いた期間", "寡婦医療費助成制度【令和9年3月31日まで】 障害者医療費"),
+        ("年末年始の閉庁", "年末年始の閉庁 令和8年12月29日から令和9年1月3日まで"),
+        ("保守点検の対象期間", "当該年度（4月1日から翌年度の3月31日まで）に行った保守点検及び清掃に要した額の領収書の写し"),
+    ]
+
+    def test_not_deadline(self):
+        for name, text in self.CASES:
+            with self.subTest(name):
+                r = cl.judge(text, TODAY)
+                self.assertIsNone(r["deadline"], r)
+                self.assertNotEqual(r["status"], "open", r)

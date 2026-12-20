@@ -5,6 +5,7 @@ import { INDUSTRIES, USES, type Query, type Status } from "./taxonomy.ts";
 import type { Program } from "./types.ts";
 import { judge } from "./status.ts";
 
+
 export type Item = Program & { stat: Status; basis: string; amountMax: number | null; uses: string[]; industries: string[]; posted: string; tags: string[] };
 
 const today = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);

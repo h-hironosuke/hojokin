@@ -3,13 +3,30 @@ import crawledJson from "../data/crawled.json" with { type: "json" };
 import mhlwJson from "../data/mhlw.json" with { type: "json" };
 import localJson from "../data/local.json" with { type: "json" };
 import programsJson from "../data/programs.json" with { type: "json" };
+import linksJson from "../data/verify/links.json" with { type: "json" };
+import overridesJson from "../data/overrides.json" with { type: "json" };
 import { purposesFor } from "./defs.ts";
 import type { Audience, Program } from "./types.ts";
 
 export * from "./defs.ts";
 
 /** 手入力の国の制度 + 手で集めた地域制度 + 自治体サイトの巡回 + Jグランツ */
-export const programs = [...(programsJson as Program[]), ...(localJson as Program[]), ...(crawledJson as Program[]), ...(mhlwJson as Program[]), ...(jgrantsJson as Program[])];
+// 公式ページが消えている（HTTP 404・410）制度は使わない
+const gone = new Set((linksJson as { broken_items: { id: string; reason: string }[] }).broken_items.filter((b) => /http_(404|410)/.test(b.reason)).map((b) => b.id));
+export const programs = [...(programsJson as Program[]), ...(localJson as Program[]), ...(crawledJson as Program[]), ...(mhlwJson as Program[]), ...(jgrantsJson as Program[])]
+  .filter((p) => !gone.has(p.id))
+  .flatMap((p) => {
+    // 公式ページとの照合で直した内容を上書きする（data/overrides.json）
+    const o = (overridesJson as Record<string, Partial<Program> & { remove?: boolean; reason?: string }>)[p.id];
+    if (!o) return [p];
+    if (o.remove) return [];
+    const { remove: _r, reason: _x, ...rest } = o;
+    const q: Program = { ...p, ...rest };
+    if (rest.status === "ended" && p.deadline && !rest.deadline) q.lastDeadline = p.deadline;
+    if (rest.status && rest.status !== "open" && rest.status !== "upcoming") q.deadline = rest.deadline ?? null;
+    if (rest.status === "unknown" || rest.status === "open") q.startAt = rest.startAt ?? null;
+    return [q];
+  });
 
 /** 日本時間の今日（YYYY-MM-DD） */
 const today = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
