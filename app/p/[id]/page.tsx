@@ -5,7 +5,15 @@ import { notFound } from "next/navigation";
 import { offersFor, programs, purposeById } from "@/lib/catalog";
 import { LeadForm } from "../../ui/LeadForm";
 import { Offers } from "../../ui/Offers";
-import { amountParts, areaLabel, ProgramTile } from "../../ui/ProgramCard";
+import { amountParts } from "../../ui/ProgramCard";
+import { amountView, areaOf, SubsidyCard } from "../../ui/SubsidyCard";
+import { items, type Item } from "@/lib/index";
+
+const STAT = { upcoming: "公募予定", open: "公募中", ended: "公募終了" } as const;
+const key = (n: string) => n.replace(/【[^】]*】|\s/g, "");
+// items() は同名をまとめているので、id で無ければ同じ名前・地域のものを使う
+const itemOf = (p: { id: string; name: string; level: string; prefs?: string[] }): Item | undefined =>
+  items().find((q) => q.id === p.id) ?? items().find((q) => q.level === p.level && q.prefs?.[0] === p.prefs?.[0] && key(q.name) === key(p.name));
 
 // 自治体サイトの巡回で集めた分は件数が多いので、最初に開かれた時に作る
 export const dynamicParams = true;
@@ -28,10 +36,15 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const purpose = p.purposes[0];
   const ctx = { audience: p.audience, pref: p.prefs?.length === 1 ? p.prefs[0] : undefined, city: p.cities?.length === 1 ? p.cities[0] : undefined, purpose };
   const area = p.level === "national" ? "全国" : [p.prefs?.join("・"), p.cities?.join("・")].filter(Boolean).join(" ");
-  // 同じ目的で、同じ地域か全国共通のものを並べる
-  const related = programs
-    .filter((q) => q.id !== p.id && q.audience === p.audience && q.status !== "ended" && q.purposes.includes(purpose) && (q.level === "national" || q.prefs?.some((x) => p.prefs?.includes(x))))
-    .slice(0, 8);
+  const it = itemOf(p);
+  const stat = it?.stat ?? (ended ? "ended" : "open");
+  const av = it ? amountView(it) : { num: "", unit: main };
+  // 同じ都道府県か同じ利用目的で、受付中・受付予定のもの
+  const related = it
+    ? items()
+        .filter((q) => q.id !== it.id && q.audience === it.audience && q.stat !== "ended" && ((q.level !== "national" && q.prefs?.some((x) => it.prefs?.includes(x))) || q.uses.some((u) => u !== "individual" && it.uses.includes(u))))
+        .slice(0, 6)
+    : [];
   return (
     <>
       <Header />
@@ -40,18 +53,27 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <Link href="/">補助金ナビTOP</Link> <span>›</span> <Link href="/subsidies">補助金・助成金・給付金を探す</Link> <span>›</span> <b>{p.name}</b>
         </nav>
         <article className="detail-main">
-          <div className="card-tags">
-            <span className="tag area">{areaLabel(p)}</span>
-            <span className="tag">{p.audience === "business" ? "事業者・法人向け" : "個人・家庭向け"}</span>
-            {p.purposes.map((id) => (
-              <span key={id} className="tag">{purposeById(id)?.label}</span>
-            ))}
-            {ended && <span className="tag closed">受付終了</span>}
-            {!p.verifiedAt && !p.source && !ended && <span className="tag checking">内容確認中</span>}
-            {(p.source === "crawl" || p.source === "mhlw") && <span className="tag checking">自動収集</span>}
+          <header className="d-head">
+            <div className="d-title-row">
+              <span className={`s-stat st-${stat}`}>{STAT[stat]}</span>
+              <h1>{p.name}</h1>
+            </div>
+            <div className="s-meta">
+              <span className="s-area">{it ? areaOf(it) : area}</span>
+              <span>{p.audience === "business" ? "事業者・法人向け" : "個人・家庭向け"}</span>
+              {!p.verifiedAt && !p.source && !ended && <span className="d-flag">内容確認中</span>}
+            </div>
+          </header>
+          <div className="s-amount d-amount">
+            <span className="s-amount-label">上限金額</span>
+            <span className="s-amount-value">{av.num ? (<><b>{av.num}</b>{av.unit}</>) : <em>{av.unit}</em>}</span>
           </div>
-          <h1>{p.name}</h1>
           {p.summary && <p className="detail-summary">{p.summary}</p>}
+          <div className="s-tags d-tags">
+            {(it?.tags ?? []).map((t) => (<span key={t}>#{t}</span>))}
+            {p.purposes.map((id) => (<span key={id}>#{purposeById(id)?.label}</span>))}
+            {(p.source === "crawl" || p.source === "mhlw") && <span className="auto">#自動収集</span>}
+          </div>
 
           <div className="detail-key">
             <p>
@@ -108,14 +130,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </article>
 
         {related.length > 0 && (
-          <section className="shelf">
-            <header className="shelf-head">
-              <h2>同じ目的で使える補助金</h2>
-            </header>
-            <div className="shelf-row">
-              {related.map((q) => (
-                <ProgramTile key={q.id} p={q} fixed />
-              ))}
+          <section className="d-related">
+            <h2 className="bl-h">関連する補助金</h2>
+            <div className="s-grid three">
+              {related.map((q) => (<SubsidyCard key={q.id} p={q} />))}
             </div>
           </section>
         )}

@@ -548,3 +548,14 @@ fieldset.sp-row { border: 0; border-bottom: 1px solid #edf1ef; padding: 12px 0; 
 }
 html, body { overflow-x: hidden; }
 .sp-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* 詳細ページ */
+.d-head { background: var(--mint); padding: 18px 16px 12px; border-radius: 4px; margin-top: 8px; }
+.d-title-row { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 10px; border-bottom: 1px solid #c9e3d8; }
+.d-title-row h1 { margin: 0; font-size: 22px; font-weight: 900; color: var(--g-dark); line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.d-flag { color: #7a5a00; font-weight: 700; }
+.d-amount { margin-top: 14px; background: #fff; }
+.d-tags { margin: 12px 0 4px; }
+.d-related { margin-top: 40px; }
+.detail, .detail-main { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .d-title-row h1 { font-size: 18px; } }
