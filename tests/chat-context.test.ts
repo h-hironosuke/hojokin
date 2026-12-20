@@ -154,3 +154,43 @@ test("業種と従業員数を先に答えた場合、目的を選んでも人�
   assert.equal(b.state.answers?.biz_size, "6〜20人");
   assert.notEqual(b.state.pending, "biz_size");
 });
+
+test("同じ都道府県の全域を指定し直したときは市の絞り込みだけ外す", () => {
+  const a = reply("大阪府八尾市で子育て");
+  const expected = reply("大阪府で子育て");
+  assert.equal(a.state.city, "八尾市");
+  for (const message of ["大阪府全体で探して", "府内全域で探して", "大阪府"]) {
+    const b = reply(message, a.state);
+    assert.equal(b.state.city, undefined);
+    assert.equal(b.state.pref, "大阪府");
+    assert.equal(b.state.purpose, a.state.purpose);
+    assert.deepEqual(b.cards.map((p) => p.id), expected.cards.map((p) => p.id));
+  }
+  assert.equal(reply("締切は？", a.state).state.city, "八尾市");
+});
+
+test("金額と締切をまとめて聞ける。直前の質問を繰り返さず、回答の選択肢は保持する", () => {
+  const first = reply("八尾市で会社の省エネ");
+  assert.equal(first.state.pending, "biz_size");
+  const answer = reply("金額と締切は？", first.state);
+  const text = answer.messages.join("");
+  assert.doesNotMatch(text, /従業員数はどれ/);
+  assert.ok(text.includes(first.cards[0].name));
+  assert.ok(text.includes(first.cards[0].amountText || "金額は確認できていません"));
+  assert.match(text, /まで|期限|締切/);
+  assert.deepEqual(answer.quick, first.quick);
+  assert.equal(reply("10人", answer.state).state.answers?.biz_size, "6〜20人");
+});
+
+test("個別の公募ページがない未確認の一般案内しかない場合、参考情報と明示する", (t) => {
+  const item = programs.find((p) => p.id === "shoene-setsubi")!;
+  const original = programs.splice(0, programs.length, item);
+  t.after(() => { programs.splice(0, programs.length, ...original); });
+  const r = reply("八尾市のお店のエアコンを買い替えたい");
+  assert.equal(r.referenceOnly, true);
+  assert.match(r.messages.join(""), /参考情報/);
+  assert.equal(r.state.pending, undefined);
+  assert.doesNotMatch(r.messages.join(""), /従業員数/);
+  assert.equal(reply("自分だけです", r.state).state.answers?.biz_size, "5人以下");
+  assert.equal(reply("いくら？", r.state).askContact, false);
+});

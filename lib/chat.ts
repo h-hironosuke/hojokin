@@ -21,6 +21,8 @@ export type ChatReply = {
   messages: string[];
   cards: Program[];
   quick: string[];
+  referenceOnly?: boolean;
+  quickLabel?: string;
   offers: Offer[];
   showOffers?: boolean;
   askContact: boolean;
@@ -201,13 +203,15 @@ function answerQuestion(t: string, out: ChatReply, today: string): boolean {
   const top = out.cards.slice(0, 3);
   const describe = (getValue: (p: Program) => string) => top.map((p) => `「${p.name}」${getValue(p)}`).join("\n");
   const declined = /不要|いらない|要らない|しない|やめ|必要ない|希望しません/.test(t);
+  const amount = /金額|いくら|上限|何円/.test(t);
+  const deadline = /締め?切り?|期限|いつまで|申請期間|受付期間/.test(t);
   if (!declined && /知らせて|通知して|通知を希望|通知を受け取りたい|メールで教えて/.test(t)) {
     out.askContact = true;
     out.messages.push("通知を希望する場合はメールアドレスを登録してください。");
-  } else if (/締め?切り?|期限|いつまで|申請期間|受付期間/.test(t)) {
-    out.messages.push("候補の申請期限です。", describe((p) => deadlineLabel(p, today)));
-  } else if (/金額|いくら|上限|何円/.test(t)) {
-    out.messages.push("候補の支給額・補助額です。", describe((p) => p.amountText || "金額は公式ページで確認してください。"));
+  } else if (amount || deadline) {
+    out.messages.push(describe((p) =>
+      (amount ? `\n${p.amountText || "金額は確認できていません。"}` : "") +
+      (deadline ? `\n${deadlineLabel(p, today)}` : "")));
   } else if (/順番|手順|流れ|どうやって|申請方法|申請したい|窓口/.test(t)) {
     const steps = out.state.purpose === "care"
       ? "利用中のサービスや入居先を窓口に伝え、対象要件と必要書類を確認して申請してください。"
@@ -231,16 +235,21 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   const previousPurpose = s.purpose;
 
   // 1. 直前の質問への回答
+  const sizeQuestion = FOLLOWUPS.find((f) => f.id === "biz_size")!;
   const pending = FOLLOWUPS.find((f) => f.id === s.pending);
+  // 質問を省いた場合でも、従業員数だけを後から伝えられる。
+  const directSize = !pending && s.audience === "business" && /人|名|自分だけ|ひとり|従業員なし/.test(t)
+    ? followupAnswer(sizeQuestion, t) : undefined;
   let answeredId: string | undefined;
   s.pending = undefined;
   let answered = false;
-  if (pending) {
-    const a = followupAnswer(pending, t);
+  if (pending || directSize) {
+    const field = pending ?? sizeQuestion;
+    const a = directSize ?? followupAnswer(field, t);
     if (a) {
-      s.answers![pending.id] = a;
-      answeredId = pending.id;
-      msgs.push(pending.note(a));
+      s.answers![field.id] = a;
+      answeredId = field.id;
+      msgs.push(field.note(a));
       answered = true;
     }
   }
@@ -253,10 +262,11 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     if (s.purpose && purposeById(s.purpose)?.audience !== aud) s.purpose = undefined;
   }
   const pref = detectPref(t);
-  if (pref && pref !== s.pref) {
+  if (pref && (pref !== s.pref || t === pref)) {
     s.pref = pref;
     s.city = undefined;
   }
+  if (s.pref && /[都道府県](?:内)?(?:の)?(?:全域|全体)/.test(t)) s.city = undefined;
   let cities = detectCities(t, pref);
   if (!pref && s.pref && cities.length !== 1) {
     const local = detectCities(t, s.pref);
@@ -283,7 +293,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   }
   // 事業の説明に人数が含まれる場合や、別の質問の途中で人数を答えた場合も拾う。
   if (s.audience === "business" && answeredId !== "biz_size") {
-    const size = FOLLOWUPS.find((f) => f.id === "biz_size")!;
+    const size = sizeQuestion;
     const inline = t.match(/従業員(?:数)?(?:は|が)?\s*[0-9０-９]+\s*(?:人|名)(?!以下|以上|未満)/);
     const answer = inline || /人|名/.test(t) ? followupAnswer(size, inline?.[0] ?? t) : undefined;
     if (answer) {
@@ -333,10 +343,13 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   const cards = narrow(searchPrograms({ audience: s.audience!, purpose: s.purpose, pref: s.pref, city: s.city }), s, msgs, today, answeredId);
   const out: ChatReply = { state: s, messages: msgs, cards, quick: [], offers: offersFor(s.purpose), askContact: false };
+  const referenceOnly = cards.length > 0 && cards.every((p) => judge(p, today).stat === "unknown");
+  if (referenceOnly) out.referenceOnly = true;
 
   if (!place) {
     if (cards.length) answerQuestion(t, out, today);
-    if (cards.length) msgs.push(`「${label}」に関連する全国の制度は${cards.length}件です。`);
+    if (referenceOnly) msgs.push(`「${label}」に関連する全国の参考情報が${cards.length}件あります。受付状況は未確認です。`);
+    else if (cards.length) msgs.push(`「${label}」に関連する全国の制度は${cards.length}件です。`);
     msgs.push(s.audience === "business" ? "事業所の都道府県か市区町村を教えてください。" : "お住まいの都道府県か市区町村を教えてください。");
     out.quick = REGION_QUICK;
     return out;
@@ -348,7 +361,9 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     s.requested = key;
     const local = cards.filter((p) => p.level !== "national").length;
     if (!local) out.research = { audience: s.audience!, pref: s.pref!, city: s.city, purpose: s.purpose };
-    if (cards.length) {
+    if (referenceOnly) {
+      msgs.push(`${place}で「${label}」の申請を現在受け付けている制度は確認できませんでした。${local ? "" : "全国の"}参考情報が${cards.length}件あります。`);
+    } else if (cards.length) {
       const detail = local ? `うち地域の制度は${local}件です。` : "地域独自の制度が見つからないため、全国の候補を表示します。";
       msgs.push(`${place}で「${label}」に関連する候補は${cards.length}件です。${detail}`);
     }
@@ -372,17 +387,30 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     s.answers![f.id] = "まだ決めていない";
     f = nextFollowup(s);
   }
+  if (f?.id === "biz_size" && referenceOnly && cards.every((p) => !p.source && !p.verifiedAt && /^https?:\/\/[^/]+\/?$/.test(p.officialUrl))) {
+    // 所管サイトのトップにしかリンクしていない一般案内だけなら、人数は聞かない。
+    f = undefined;
+  }
   if (f) {
     s.pending = f.id;
     if (!answered && !responded && !first && pending?.id === f.id && !msgs.length) {
       msgs.push("入力を選択肢に結び付けられませんでした。下のボタンから近い回答を選んでください。別の目的で探す場合は「ほかの目的で探す」と入力できます。");
     }
-    msgs.push(f.question);
+    if (pending?.id === f.id && !first) {
+      out.quickLabel = f.id === "biz_size" ? "従業員数で絞り込む" : "条件を選んで絞り込む";
+    } else {
+      msgs.push(f.question);
+    }
     if (!f.id.startsWith("goal_")) out.quick = f.options;
     return out;
   }
 
   // 5. 絞り込みが済んだ後の次の行動
+  if (referenceOnly) {
+    if (!msgs.length) msgs.push("受付状況は未確認です。別の地域や目的を入力して探せます。");
+    out.quick = [NEXT.steps, NEXT.other];
+    return out;
+  }
   if (!responded && !first && !answered) {
     const known = [`地域: ${place}`, `目的: ${label}`, ...Object.values(s.answers ?? {})].join(" / ");
     msgs.push(`いま分かっていること: ${known}。候補は${cards.length}件です。次にやることを選んでください。`);

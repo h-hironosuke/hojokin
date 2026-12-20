@@ -261,6 +261,14 @@ a.card-link { text-decoration: none; text-align: center; }
 /* 相談窓口（ポップアップ） */
 .chat-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 6px 18px 6px 6px; border: 0; border-radius: 999px; background: var(--g-dark); color: #fff; box-shadow: 0 5px 18px #11352833; font-size: 14px; font-weight: 700; }
 .chat-launcher:hover { background: var(--g-ink); }
+/* 本文の外側に収まる場合だけ追従ボタンを出す。狭い画面では固定ヘッダーから相談できる。 */
+@media (max-width: 1680px) {
+  .chat-launcher { right: 12px; padding: 5px; }
+  .chat-launcher span { display: none; }
+}
+@media (max-width: 1399px) {
+  .chat-launcher { display: none; }
+}
 .avatar-img { border-radius: 50%; flex: none; border: 2px solid #fff; background: #ffe3d3; }
 .chat-pop { position: fixed; inset: auto 20px 20px auto; margin: 0; padding: 0; width: 420px; max-width: calc(100vw - 40px); max-height: none; overflow: hidden; color: var(--ink); background: white; border: 0; border-radius: 16px; box-shadow: 0 16px 48px #092f2640; }
 .chat-pop::backdrop { background: #092f2629; }
@@ -314,10 +322,8 @@ html:has(.chat-pop[open]), body:has(.chat-pop[open]) { overflow: hidden; }
   .shelf-head h2 { font-size: 18px; }
   .ptile { width: 236px; }
   .site-footer { padding-bottom: 110px; }
-  .chat-launcher { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 5px; }
-  .chat-launcher span { display: none; }
   .chat-pop { inset: 0; width: 100%; max-width: none; border-radius: 0; }
-  .chat-pop .chat { height: 100dvh; }
+  .chat-pop .chat { height: 100dvh; border-radius: 0; }
   .detail { padding: 12px 12px 110px; }
   .detail-main { padding: 18px; }
   .detail-key { grid-template-columns: 1fr; }
@@ -455,7 +461,7 @@ body { background: #fff; }
 .sp-row { padding: 12px 0; border-bottom: 1px solid #edf1ef; margin: 0; min-width: 0; }
 fieldset.sp-row { border: 0; border-bottom: 1px solid #edf1ef; padding: 12px 0; }
 .sp-label { display: block; font-size: 13px; font-weight: 800; color: #24312c; margin-bottom: 6px; padding: 0; }
-.sp-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sp-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .sp-who button { border: 1.5px solid #d6e2dd; background: #fff; border-radius: 8px; padding: 8px 4px; font-size: 13.5px; font-weight: 700; color: #4b5a55; min-height: 42px; }
 .sp-who button[aria-pressed="true"] { border-color: var(--g); background: var(--mint); color: var(--g-dark); }
 .sp-input { display: flex; align-items: center; gap: 8px; background: #f1f4f3; border-radius: 999px; padding: 0 16px; color: #7b8884; }
@@ -619,8 +625,14 @@ fieldset.sp-row { border: 0; border-bottom: 1px solid #edf1ef; padding: 12px 0; 
   .g-logo { gap: 6px; }
   .g-btn { padding-inline: 6px; }
 }
-html, body { overflow-x: hidden; }
-.sp-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* hidden にすると body がスクロールコンテナとなり、ヘッダーが画面外へ流れる。 */
+body { overflow-x: clip; }
+html { scroll-padding-top: 80px; }
+@media (max-width: 380px) {
+  .sp-form { padding-inline: 12px; }
+  .sp-who { grid-template-columns: .7fr 1.2fr 1fr; gap: 4px; }
+  .sp-who button { font-size: 13px; padding-inline: 2px; min-height: 44px; }
+}
 
 /* 詳細ページ */
 .d-head { background: var(--mint); padding: 18px 16px 12px; border-radius: 4px; margin-top: 8px; }

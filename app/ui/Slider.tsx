@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 // トップの3枚。イラストは public/images/hojokin の透過WebP（ペーパークラフト調）。文字とボタンはHTML。
 const SLIDES = [
   { id: "hero-updates", label: "更新情報", title: ["全国の補助金を", "更新順にチェック"], text: "国や自治体の補助金・助成金・給付金を、最近更新されたものから確認できます。", href: "/subsidies?sort=updated", cta: "更新順に見る", color: "#E8F7EE" },
-  { id: "hero-search", label: "詳細検索", title: ["地域・業種・金額を", "組み合わせて探せます"], text: "設備投資や省エネなどの利用目的や、公募状況でも絞り込めます。", href: "/subsidies", cta: "条件を指定して探す", color: "#FFF6DC" },
+  { id: "hero-search", label: "詳細検索", title: ["地域・業種・金額を", "組み合わせて探せます"], text: "利用目的や公募状況でも絞り込めます。", href: "/subsidies", cta: "条件を指定して探す", color: "#FFF6DC" },
   { id: "hero-chat", label: "相談窓口", title: ["何から探せばいい？", "チャットで相談"], text: "「お店のエアコンを買い替えたい」など、やりたいことをそのまま入力してください。", href: "/?tab=chat", cta: "チャットを始める", color: "#E9F4FB" },
 ];
 

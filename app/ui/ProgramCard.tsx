@@ -54,7 +54,7 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
       <div className="card-side">
         <p className="amount">
           <span className="amount-label">支給・補助</span>
-          <strong>{main}</strong>
+          <strong>{compact && !p.amountText ? "金額未確認" : main}</strong>
           {rate && <small>補助率 {rate}</small>}
         </p>
         {left !== null && (

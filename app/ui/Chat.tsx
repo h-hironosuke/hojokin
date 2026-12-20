@@ -126,6 +126,7 @@ export function Chat({ onClose }: { onClose: () => void }) {
             {error && <p className="error" role="alert">{error}</p>}
             {answer.askContact && <LeadForm kind="notify" ctx={answer.state} label="通知を受け取るメールアドレス" />}
             {answer.showOffers && <Offers offers={answer.offers} ctx={answer.state} />}
+            {answer.quickLabel && <p className="chat-count">{answer.quickLabel}</p>}
             {answer.quick.length > 0 && (
               <div className="quick">
                 {answer.quick.map((q) => <button key={q} type="button" onClick={() => send(q)}>{q}</button>)}
@@ -133,7 +134,11 @@ export function Chat({ onClose }: { onClose: () => void }) {
             )}
             {answer.cards.length > 0 && (
               <>
-                <p className="chat-count">候補 {Math.min(visible, answer.cards.length)}件 / 全{answer.cards.length}件</p>
+                <p className="chat-count">
+                  {answer.referenceOnly ? "参考情報" : "候補"} {answer.cards.length <= PAGE_SIZE
+                    ? `${answer.cards.length}件`
+                    : `${Math.min(visible, answer.cards.length)}件 / 全${answer.cards.length}件`}
+                </p>
                 <div className="chat-cards">
                   {answer.cards.slice(0, visible).map((p) => <ProgramCard key={p.id} p={p} compact />)}
                 </div>
