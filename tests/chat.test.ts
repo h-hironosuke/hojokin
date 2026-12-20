@@ -64,7 +64,8 @@ test("絞り込みの後は次の行動を出し、同じ文を繰り返さな�
   const steps = reply("申請の順番を知りたい", r.state);
   assert.ok(steps.messages.join("").includes("交付決定"));
   const money = reply("もらえる金額は？", r.state);
-  assert.ok(money.messages.join("").includes("20万円"));
+  assert.ok(money.messages.join("").includes("高額介護"), "施設に入る人には施設の負担軽減を先に出す");
+  assert.ok(!money.messages.join("").includes("補聴器"), "回答と関係ない補助金を先に出さない");
   const thanks = reply("ありがとう", r.state);
   assert.ok(thanks.messages.join("").includes("いま分かっていること"));
   assert.notDeepEqual(steps.messages, thanks.messages);

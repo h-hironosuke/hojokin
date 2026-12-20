@@ -222,7 +222,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   // 4. 目的が確定: 必ず制度カードを返す
   const label = purposeById(s.purpose)!.label;
   const res = narrow(searchPrograms({ audience: s.audience!, purpose: s.purpose, pref: s.pref, city: s.city }), s, msgs, answeredId);
-  const out: ChatReply = { state: s, messages: msgs, cards: res.all, quick: [], offers: offersFor(s.purpose), askContact: false };
+  const out: ChatReply = { state: s, messages: msgs, cards: rankByAnswers(res.all, s.answers), quick: [], offers: offersFor(s.purpose), askContact: false };
 
   if (cityChoices.length) {
     msgs.push("同じ名前の市区町村が複数あります。どちらですか。");
@@ -270,7 +270,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   }
 
   // 5. 絞り込みが済んだ後: 次の行動を選ばせる。同じ文を繰り返さない。
-  const top = res.all.filter((p) => p.status !== "ended").slice(0, 3);
+  const top = rankByAnswers(res.all.filter((p) => p.status !== "ended"), s.answers).slice(0, 3);
   if (/順番|手順|流れ|どうやって|申請/.test(t)) {
     msgs.push("申請は次の順で進めます。①対象になるか窓口で確認 ②見積もりや必要書類をそろえる ③申請 ④交付決定の後に契約・着工・購入 ⑤完了の報告と受け取り。多くの補助金は、決定の前に契約すると対象外になります。");
     msgs.push(top.map((p) => `「${p.name}」の窓口: ${p.window}`).join("\n"));
@@ -290,4 +290,18 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   }
   out.quick = [NEXT.steps, NEXT.notify, ...(out.offers.length ? [NEXT.quote] : []), NEXT.other];
   return out;
+}
+
+// 回答に合う補助金を先に並べる（例: 施設に入る人に補聴器の助成を先に出さない）
+const ANSWER_RX: Record<string, RegExp> = {
+  特別養護老人ホーム: /施設|入所|介護サービス費|補足給付|高額介護|合算/,
+  介護老人保健施設: /施設|入所|介護サービス費|補足給付|高額介護|合算/,
+  有料老人ホーム: /介護サービス費|高額介護|合算|入居|施設/,
+  自宅で介護: /住宅改修|改修|介護用品|おむつ|在宅|手すり/,
+};
+function rankByAnswers(list: Program[], answers?: Record<string, string>): Program[] {
+  const rxs = Object.values(answers ?? {}).map((a) => ANSWER_RX[a]).filter(Boolean);
+  if (!rxs.length) return list;
+  const hit = (p: Program) => rxs.some((rx) => rx.test(p.name + " " + (p.summary ?? "")));
+  return [...list.filter(hit), ...list.filter((p) => !hit(p))];
 }

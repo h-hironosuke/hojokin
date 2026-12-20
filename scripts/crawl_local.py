@@ -26,7 +26,8 @@ from datetime import datetime, timedelta, timezone
 JST = timezone(timedelta(hours=9))
 OUT = "data/crawled.json"
 UA = "hojokin-navi-crawler/1.0 (+https://hojokin-mu.vercel.app)"
-MAX_HUBS, MAX_PAGES, MAX_ITEMS, DELAY, TIMEOUT = 14, 30, 20, 1.0, 15
+MAX_HUBS, MAX_PAGES, MAX_ITEMS, DELAY, TIMEOUT = 24, 40, 25, 1.0, 15
+MAX_SITEMAP = 3  # 読む sitemap の数（索引からたどる子 sitemap を含む）
 SHARDS = 7
 
 MONEY = r"補助金|助成金|給付金|支援金|奨励金|応援金|祝金|祝い金|補助事業|助成事業|補助制度|助成制度|費補助|費助成|利子補給"
@@ -56,12 +57,24 @@ PURPOSES = {
         "other_biz": r"農業|漁業|林業|畜産|商店街|物価高騰|利子補給|信用保証",
     },
 }
+# 補助金の一覧や窓口ページが置かれやすいURLの語（sitemap と一覧ページ探しに使う）
+URL_HINT_RX = re.compile(r"hojo|josei|joseikin|hojokin|kyufu|shienkin|subsidy|grant", re.I)
+# 補助金をまとめたページ（優先して開く）
+STRONG_HUB_RX = re.compile(r"補助|助成|給付|支援制度|支援金|奨励")
+REASONS, _rlock = {}, threading.Lock()
+
+
+def note(reason):
+    with _rlock:
+        REASONS[reason] = REASONS.get(reason, 0) + 1
+
+
 ZEN = str.maketrans("０１２３４５６７８９，．", "0123456789,.")
 
 _last, _lock = {}, threading.Lock()
 
 
-def fetch(url):
+def fetch(url, accept="html"):
     """1つのサイトへは DELAY 秒以上あけて取得する。HTML以外と失敗は None。"""
     host = urllib.parse.urlsplit(url).netloc
     with _lock:
@@ -70,10 +83,10 @@ def fetch(url):
     if wait > 0:
         time.sleep(wait)
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html", "Accept-Language": "ja"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html" if accept == "html" else "application/xml,text/xml", "Accept-Language": "ja"})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             ctype = r.headers.get("Content-Type", "")
-            if "html" not in ctype:
+            if accept not in ctype:
                 return None
             raw = r.read(1_500_000)
             final = r.geturl()
@@ -245,22 +258,45 @@ def normalize(items, today):
     return out
 
 
+def sitemap_urls(root, sitemaps, allowed):
+    """sitemap.xml から補助金らしいURLを拾う。リンク文字が無いので URL の語で選ぶ。"""
+    out, todo, read = [], list(sitemaps) or [urllib.parse.urljoin(root, "/sitemap.xml")], 0
+    while todo and read < MAX_SITEMAP:
+        sm = todo.pop(0)
+        read += 1
+        if not allowed(sm):
+            continue
+        got = fetch(sm, accept="xml")
+        if not got:
+            continue
+        locs = re.findall(r"(?is)<loc>\s*([^<\s]+)\s*</loc>", got[1])
+        if re.search(r"(?is)<sitemapindex", got[1]):
+            todo += [u for u in locs if URL_HINT_RX.search(u)] + [u for u in locs if not URL_HINT_RX.search(u)][:1]
+            continue
+        out += [html.unescape(u) for u in locs if URL_HINT_RX.search(urllib.parse.urlsplit(u).path)]
+    return out[:200]
+
+
 def crawl_site(lg, today):
     """1自治体を巡回して制度の一覧を返す。サイトに届かなければ None（前回の結果を残す合図）。"""
     root = lg["url"]
-    host = urllib.parse.urlsplit(root).netloc
     rp = urllib.robotparser.RobotFileParser()
+    sitemaps = []
     try:
         req = urllib.request.Request(urllib.parse.urljoin(root, "/robots.txt"), headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            rp.parse(r.read(200_000).decode("utf-8", "replace").splitlines())
+            lines = r.read(200_000).decode("utf-8", "replace").splitlines()
+        rp.parse(lines)
+        sitemaps = [l.split(":", 1)[1].strip() for l in lines if l.lower().startswith("sitemap:")]
     except Exception:
         rp.parse([])
     allowed = lambda u: rp.can_fetch(UA, u)
     if not allowed(root):
+        note("robots.txt で拒否")
         return None
     top = fetch(root)
     if not top:
+        note("トップページに届かない")
         return None
     host = urllib.parse.urlsplit(top[0]).netloc  # www なしからの転送に合わせる
     seen, hubs, cands = {top[0]}, [], {}
@@ -271,15 +307,32 @@ def crawl_site(lg, today):
                 continue
             if MONEY_RX.search(label) and not SKIP_RX.search(label):
                 cands.setdefault(url, label)
-            elif HUB_RX.search(label) and len(hubs) < 60:
-                hubs.append(url)
+            elif HUB_RX.search(label) and len(hubs) < 120:
+                # 補助・助成の一覧らしいものは前へ
+                if STRONG_HUB_RX.search(label) or URL_HINT_RX.search(url):
+                    hubs.insert(sum(1 for h in hubs if h[1]), (url, True))
+                else:
+                    hubs.append((url, False))
             seen.add(url)
 
     scan(*top)
-    for url in hubs[:MAX_HUBS]:
+    opened = 0
+    while hubs and opened < MAX_HUBS:
+        url, _ = hubs.pop(0)
+        opened += 1
         got = fetch(url)
         if got:
             scan(*got)
+    # リンクから見つからないときは sitemap.xml を見る
+    if len(cands) < 5:
+        for url in sitemap_urls(root, sitemaps, allowed):
+            u = urllib.parse.urlsplit(url)
+            if u.netloc == host and url not in seen and allowed(url):
+                seen.add(url)
+                cands.setdefault(url, "")
+    if not cands:
+        note("制度ページの候補が見つからない")
+        return []
 
     items = []
     for url, label in list(cands.items())[:MAX_PAGES]:
@@ -329,6 +382,7 @@ def crawl_site(lg, today):
             items.append(item)
         if len(items) >= MAX_ITEMS:
             break
+    note("制度あり" if items else "候補はあったが制度として採れない")
     return items
 
 
@@ -362,6 +416,7 @@ def main():
             return lg, crawl_site(lg, today)
         except Exception as e:  # 1サイトの失敗で全体を止めない
             print(f"error {lg['city']}: {e}", file=sys.stderr)
+            note("例外")
             return lg, None
     with ThreadPoolExecutor(32) as ex:
         for lg, items in ex.map(work, todo):
@@ -373,6 +428,8 @@ def main():
     out = normalize(out, today)
     out.sort(key=lambda p: (p["prefs"][0], p["cities"][0], p["name"]))
     print(f"届いた {len(reached)}/{len(todo)}自治体、制度 {found}件。合計 {len(out)}件（前回 {len(old)}件）", file=sys.stderr)
+    for k, v in sorted(REASONS.items(), key=lambda kv: -kv[1]):
+        print(f"  {k}: {v}", file=sys.stderr)
     if todo and len(reached) < len(todo) * 0.3 and "--force" not in args:
         sys.exit("届いた自治体が3割未満。通信の不調を疑い、上書きしない（--force で強制）")
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

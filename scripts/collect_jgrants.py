@@ -15,7 +15,10 @@ from datetime import datetime, timedelta, timezone
 API = "https://api.jgrants-portal.go.jp/exp/v1/public/subsidies"
 OUT = "data/jgrants.json"
 JST = timezone(timedelta(hours=9))
-KEYWORDS = ["補助金", "助成金", "支援", "事業", "給付", "奨励金"]
+KEYWORDS = ["補助金", "助成金", "支援", "事業", "給付", "奨励金",
+            # 上の語に当たらない題名の制度を拾う（2文字以上でないとAPIが受け付けない）
+            "交付", "申請", "導入", "促進", "制度", "利子", "研究", "対策", "費用"]
+CLOSED_DAYS = 730  # 受付終了から何日までの公募を載せるか（毎年の公募が多く、2年分あると次回に備えやすい）
 # 新規の申請ではない受付（交付後の手続き、練習用）は載せない
 SKIP_TITLE = re.compile(r"報告|届|実績|精算|請求|変更申請|取下|撤回|練習|交付申請|共同申請|テスト")
 # 目的の判定。題名と概要の語で採点し、上位2つまでを採る。
@@ -166,17 +169,22 @@ def main():
                 skipped += 1
             else:
                 found[row["id"]] = row
-    # 直近1年に受付を終えた公募も取る。次回の公募に備える人に見せる。
-    since = (now - timedelta(days=365)).isoformat()
-    closed = {}
+    # 直近2年に受付を終えた公募も取る。次回の公募に備える人に見せる。
+    since = (now - timedelta(days=CLOSED_DAYS)).isoformat()
+    closed, upcoming = {}, {}
     for kw in KEYWORDS:
         q = urllib.parse.urlencode({"keyword": kw, "sort": "acceptance_end_datetime", "order": "DESC", "acceptance": "0"})
         for row in get(f"{API}?{q}")["result"]:
             end = row.get("acceptance_end_datetime") or ""
+            start = row.get("acceptance_start_datetime") or ""
+            if row["id"] not in found and today < start[:10] and not SKIP_TITLE.search(row["title"]):
+                upcoming[row["id"]] = row  # これから受付が始まる公募は受付中と並べて出す（startAt つき）
+                continue
             if row["id"] in found or SKIP_TITLE.search(row["title"]) or not (since[:10] <= end[:10] <= today):
                 continue
             closed[row["id"]] = row
-    print(f"一覧 受付中{len(found)}件（題名で除外 {skipped}件）、直近1年の受付終了{len(closed)}件。詳細を取得する", file=sys.stderr)
+    found.update(upcoming)
+    print(f"一覧 受付中{len(found) - len(upcoming)}件・受付前{len(upcoming)}件（題名で除外 {skipped}件）、直近{CLOSED_DAYS}日の受付終了{len(closed)}件。詳細を取得する", file=sys.stderr)
     open_ids = set(found)
     found.update(closed)
 

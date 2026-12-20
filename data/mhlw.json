@@ -514,6 +514,25 @@
   "fetchedAt": "2026-12-20"
  },
  {
+  "id": "mhlw-0fd514d9785a",
+  "name": "特定求職者雇用開発助成金（就職氷河期世代安定雇用実現コース）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "いわゆる就職氷河期に正規雇用の機会を逃したこと等により、十分なキャリア形成がなされず、正規雇用に就くことが困難な方をハローワーク等の紹介により、正規雇用労働者として雇い入れる事業主に対して助成されます。",
+  "amountText": null,
+  "deadline": null,
+  "caution": "雇用保険の適用事業主が対象。計画の提出が先に必要なコースが多い。",
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158169_00001.html",
+  "window": "都道府県労働局、ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
   "id": "mhlw-f5caf98b0092",
   "name": "特定求職者雇用開発助成金（特定就職困難者コース）",
   "audience": "business",
@@ -698,6 +717,25 @@
   "caution": null,
   "agency": "厚生労働省",
   "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html",
+  "window": "ハローワーク",
+  "verifiedAt": null,
+  "source": "mhlw",
+  "fetchedAt": "2026-12-20"
+ },
+ {
+  "id": "mhlw-3c4e60fd0b66",
+  "name": "育児休業等給付について",
+  "audience": "individual",
+  "level": "national",
+  "purposes": [
+   "work_study"
+  ],
+  "summary": "育児休業等給付として、子の年齢や養育の状況に応じて、要件を満たす場合に出生時育児休業給付金、育児休業給付金、出生後休業支援給付金、育児時短就業給付金が支給されます。",
+  "amountText": null,
+  "deadline": null,
+  "caution": null,
+  "agency": "厚生労働省",
+  "officialUrl": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000135090_00001.html",
   "window": "ハローワーク",
   "verifiedAt": null,
   "source": "mhlw",

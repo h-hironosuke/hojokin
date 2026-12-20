@@ -28,7 +28,9 @@ INDIVIDUAL = [
     "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyushokusha_shien/index.html",
     "https://www.hellowork.mhlw.go.jp/insurance/insurance_education.html",
     "https://www.hellowork.mhlw.go.jp/insurance/insurance_continue.html",
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000135090_00001.html",  # 育児休業等給付
 ]
+COURSE_RX = re.compile(r"(助成金|奨励金)[（(].{2,30}コース[）)]")
 HUB_TITLE = re.compile(r"^(事業主の方のための雇用関係助成金|各種助成金・奨励金等の制度|雇用関係助成金)$")
 NAME_RX = re.compile(r"助成金|奨励金|給付金|給付|支援金")
 SKIP = re.compile(SKIP_RX.pattern + r"|パンフレット|申請書|リーフレット|手続|Q&A|事例|動画|お知らせ|改正|変更|ページ$|審査|不正")
@@ -136,10 +138,16 @@ def main():
                 seen.add(url)
                 queue.append((url, False))
     queue += [(u, True) for u in INDIVIDUAL]
-    for url, indiv in queue[:MAX_PAGES]:
+    for url, indiv in queue:  # たどる途中で queue が伸びる
         page = get(url)
         if not page:
             continue
+        if not indiv:
+            # 助成金のページから、一覧に載っていないコース別のページをたどる
+            for u2, t2 in links(url, page, HOST):
+                if COURSE_RX.search(t2) and not SKIP.search(t2) and u2 not in seen and len(queue) < MAX_PAGES:
+                    seen.add(u2)
+                    queue.append((u2, False))
         it = item(url, page, today, indiv)
         if it and it["name"] not in {x["name"] for x in found.values()}:
             found[it["id"]] = it
