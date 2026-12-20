@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 import urllib.robotparser
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
 OUT = "data/crawled.json"
@@ -35,7 +35,6 @@ MONEY_RX = re.compile(MONEY)
 HUB_RX = re.compile(MONEY + r"|補助|助成|支援|くらし|暮らし|住まい|住宅|子育て|移住|定住|結婚|事業者|産業|商工|しごと|環境|福祉")
 # 制度そのものではないページ
 SKIP_RX = re.compile(r"交付決定|採択結果|実績|様式|要綱|Q&A|Ｑ＆Ａ|よくある質問|一覧|入札|公募型|プロポーザル|審査結果|説明会|アンケート|報告書|予算|議会|例規|指定管理|委託")
-ENDED_RX = re.compile(r"(受付|募集|申請).{0,8}(終了|締め切り|締切り|〆切)(しました|いたしました|ました)|予算.{0,10}(達し|上限).{0,12}終了")
 BUSINESS_RX = re.compile(r"事業者|中小企業|小規模企業|法人|創業|起業|開業|店舗|商店|農業|漁業|林業|畜産|企業立地|雇用|設備投資|販路|事業承継|工場|観光事業|事業所|団体|開設|施設整備|運営費")
 PURPOSES = {
     "individual": {
@@ -75,6 +74,7 @@ _last, _lock = {}, threading.Lock()
 # 取得に失敗した理由（URL → 理由）。トップページに届かない自治体の内訳に使う
 LAST_ERR = {}
 FAILURES, _flock = [], threading.Lock()
+CONN, ZERO = {}, {}  # (都道府県, 市町村) → 接続の結果 / 制度0件の理由
 
 
 def why(e):
@@ -105,14 +105,16 @@ def fetch(url, accept="html"):
     if wait > 0:
         time.sleep(wait)
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html" if accept == "html" else "application/xml,text/xml", "Accept-Language": "ja"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": {"html": "text/html", "pdf": "application/pdf"}.get(accept, "application/xml,text/xml"), "Accept-Language": "ja"})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             ctype = r.headers.get("Content-Type", "")
             if accept not in ctype:
                 LAST_ERR[url] = f"HTML以外（{ctype.split(';')[0] or '不明'}）"
                 return None
-            raw = r.read(1_500_000)
+            raw = r.read(1_500_000 if accept != "pdf" else 4_000_000)
             final = r.geturl()
+        if accept == "pdf":
+            return final, raw
     except Exception as e:
         LAST_ERR[url] = why(e)
         return None
@@ -201,6 +203,241 @@ def deadline_of(text, today):
     return best.isoformat() if best else None
 
 
+# ---- 受付状況の判定（根拠のない「公募中」は出さない） ----------------------------
+# judge(text, today) は純粋関数。ページ本文（表は「見出し：値。」の形に直したもの）から
+# status / deadline / startAt / basis / basisKind / fiscalYear / conditionalDeadlines /
+# completionDeadline を返す。根拠が読めなければ必ず status "unknown"。
+KANJI_NUM = {"〇": 0, "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+ERA = {"令和": 2018, "平成": 1988}
+APP_KW = re.compile(r"申請期間|受付期間|募集期間|申込期間|申し込み期間|申請期限|受付期限|募集期限|申込期限|申込み期限|提出期限|締切|締め切り|〆切|受付|申請|募集|申込")
+APP_AFTER = re.compile(r"^[^。]{0,14}?(まで|必着|締切|締め切り|〆切|消印|期限|をもって|で受付)")
+COMPLETION_KW = re.compile(r"完了|実績報告|竣工|しゅん工|工事期限|事業期間|支払")
+COND_KW = re.compile(r"ただし|但し|※|の場合|世帯は|方は|については|に限り")
+ENDED_KW = re.compile(r"受付(は|を)?終了|受付を締め切|募集(は|を)?終了|申請(の)?受付(は|を)?終了|予算(額|の上限)?に達し|予算の上限|予算上限|募集を停止|受付を停止|受付を休止|をもって終了|終了しました|終了いたしました|締め切りました|締切りました")
+REOPEN_KW = re.compile(r"再開|延長|追加募集|二次募集|2次募集|第2次募集|第二次募集|再募集|三次募集|3次募集")
+NOISE_RX = re.compile(r"(最終)?(更新日|公開日|掲載日|作成日|登録日)[：:\s]*\S{0,4}?[0-9]{1,4}年[0-9]{1,2}月[0-9]{1,2}日")
+FY_RX = re.compile(r"(令和|平成)\s*([0-9]{1,2}|元)\s*年度|(20[0-9]{2})\s*年度")
+DATE_RX = re.compile(
+    r"(?:(?P<era>令和|平成)\s*(?P<ey>[0-9]{1,2}|元)\s*年\s*|(?P<wy>20[0-9]{2})\s*年\s*|(?P<rel>翌年|同年|翌年度)\s*)?"
+    r"(?P<m>[0-9]{1,2})\s*月\s*(?:(?P<d>[0-9]{1,2})\s*日|(?P<end>末))"
+    r"|(?P<sy>20[0-9]{2})\s*[/.\-]\s*(?P<sm>[0-9]{1,2})\s*[/.\-]\s*(?P<sd>[0-9]{1,2})(?![0-9])"
+    r"|(?P<rr>[RＲ])\s*(?P<ry>[0-9]{1,2})\s*[.．/]\s*(?P<rm>[0-9]{1,2})\s*[.．/]\s*(?P<rd>[0-9]{1,2})(?![0-9])"
+)
+RANGE_SEP = re.compile(r"^[^。0-9]{0,14}?(～|〜|~|－|から|より|―|ー|‐)\s*")
+
+
+def _kanji(m):
+    s = m.group(1)
+    if "十" in s:
+        a, _, b = s.partition("十")
+        n = (KANJI_NUM.get(a, 1) if a else 1) * 10 + (KANJI_NUM.get(b, 0) if b else 0)
+    else:
+        n = int("".join(str(KANJI_NUM[c]) for c in s))
+    return f"{n}{m.group(2)}"
+
+
+def norm_text(text):
+    t = text.translate(str.maketrans("０１２３４５６７８９，．／－：", "0123456789,./-:"))
+    t = re.sub(r"([〇零一二三四五六七八九十]{1,3})(年度|年|月|日)", _kanji, t)
+    t = re.sub(r"(令和|平成)\s*元\s*年", lambda m: m.group(1) + "1年", t)
+    return NOISE_RX.sub(" ", t)
+
+
+def fy_of(d):
+    return d.year if d.month >= 4 else d.year - 1
+
+
+def page_fiscal_year(t):
+    found = []
+    for m in FY_RX.finditer(t):
+        y = ERA[m.group(1)] + int(m.group(2)) if m.group(1) else int(m.group(3))
+        found.append(y)
+    if not found:
+        return None
+    return max(set(found), key=lambda y: (found.count(y), y))
+
+
+def _dates(t, fy, today):
+    """本文中の日付を (位置, 終わり, date) で返す。年のない日付は前の日付か年度から補う。"""
+    out, last = [], None
+    for m in DATE_RX.finditer(t):
+        try:
+            if m.group("sy"):
+                d = date(int(m.group("sy")), int(m.group("sm")), int(m.group("sd")))
+            elif m.group("rr"):
+                d = date(2018 + int(m.group("ry")), int(m.group("rm")), int(m.group("rd")))
+            else:
+                mo = int(m.group("m"))
+                if m.group("era"):
+                    y = ERA[m.group("era")] + int(m.group("ey"))
+                elif m.group("wy"):
+                    y = int(m.group("wy"))
+                elif m.group("rel") == "翌年" and last:
+                    y = last.year + 1
+                elif m.group("rel") == "翌年度" and last:
+                    y = fy_of(last) + 1 + (1 if mo <= 3 else 0)
+                elif last:
+                    y = last.year + (1 if mo < last.month else 0)
+                else:
+                    base = fy if fy else fy_of(today)
+                    y = base + (1 if mo <= 3 else 0)
+                if m.group("end"):
+                    nxt = date(y + (mo == 12), mo % 12 + 1, 1)
+                    d = nxt - timedelta(days=1)
+                else:
+                    d = date(y, mo, int(m.group("d")))
+        except (ValueError, KeyError):
+            continue
+        if d.year < 2000 or d > today + timedelta(days=365 * 3):
+            continue
+        out.append((m.start(), m.end(), d))
+        last = d
+    return out
+
+
+def _snip(t, a, b):
+    a = max(0, a - 60)
+    s = t[a:b + 40].strip()
+    return s[:160]
+
+
+def judge(text, today):
+    t = norm_text(text or "")
+    fy = page_fiscal_year(t)
+    res = {"status": "unknown", "deadline": None, "startAt": None, "basis": None, "basisKind": "none",
+           "fiscalYear": fy, "conditionalDeadlines": [], "completionDeadline": None}
+    dates = _dates(t, fy, today)
+    primary, cond, completion, starts = [], [], [], []  # (date, pos, end)
+    i = 0
+    while i < len(dates):
+        a, b, d = dates[i]
+        before = t[max(0, a - 30):a]
+        # 直前の句点より後ろだけを文脈とする
+        before = re.split(r"[。\n]", before)[-1]
+        after = t[b:b + 20]
+        rng = RANGE_SEP.match(t[b:b + 20]) if i + 1 < len(dates) else None
+        if rng and dates[i + 1][0] <= b + rng.end() + 1:
+            a2, b2, d2 = dates[i + 1]
+            ctx = before
+            if COMPLETION_KW.search(ctx[-14:]):
+                completion.append((d2, a, b2))
+            elif APP_KW.search(ctx) or APP_KW.search(t[b2:b2 + 10]):
+                starts.append((d, a, b2))
+                (cond if COND_KW.search(ctx) else primary).append((d2, a, b2))
+            i += 2
+            continue
+        near = before[-16:]
+        if COMPLETION_KW.search(near) or COMPLETION_KW.search(after[:6]):
+            completion.append((d, a, b))
+        elif APP_KW.search(before) or APP_AFTER.match(after):
+            if APP_AFTER.match(after) or re.search(r"期限|締切|締め切り|〆切|期間", before):
+                (cond if COND_KW.search(before) and primary else primary).append((d, a, b))
+        i += 1
+    if completion:
+        res["completionDeadline"] = max(completion)[0].isoformat()
+    for d, a, b in cond:
+        seg = re.split(r"[。]", t[max(0, a - 50):a])[-1]
+        m = COND_KW.search(seg)
+        c = seg[m.start():] if m else seg
+        c = re.sub(r"^(ただし|但し|※)[、,\s]*", "", c).strip(" 、,：:")
+        res["conditionalDeadlines"].append({"condition": c[:60], "deadline": d.isoformat()})
+
+    ended = [m for m in ENDED_KW.finditer(t)]
+    reopen = [m for m in REOPEN_KW.finditer(t)]
+    if ended:
+        # 終了の告知より後ろに再開・追加募集があり、その後に未来の締切があれば受付中
+        for r in reopen:
+            fut = [p for p in primary + cond if p[1] >= r.start() - 40 and p[0] >= today]
+            if fut:
+                d, a, b = min(fut, key=lambda p: p[1])
+                res.update(status="open", deadline=d.isoformat(), basisKind="reopened", basis=_snip(t, min(a, r.start()), b))
+                st = [s for s in starts if s[2] == b]
+                if st:
+                    res["startAt"] = st[0][0].isoformat()
+                    if st[0][0] > today:
+                        res["status"] = "upcoming"
+                return res
+        e = ended[0]
+        past = [p for p in primary if p[0] <= today]
+        res.update(status="ended", basisKind="ended_notice", basis=_snip(t, e.start(), e.end()))
+        if past:
+            res["deadline"] = max(past)[0].isoformat()
+        return res
+
+    if primary:
+        d, a, b = max(primary)
+        st = [s for s in starts if s[2] == b]
+        res["deadline"] = d.isoformat()
+        res["basis"] = _snip(t, a, b)
+        res["basisKind"] = "period" if st else "deadline"
+        if st:
+            res["startAt"] = st[0][0].isoformat()
+        alive = max([d] + [date.fromisoformat(c["deadline"]) for c in res["conditionalDeadlines"]])
+        if alive < today:
+            res["status"] = "ended"
+        elif st and st[0][0] > today:
+            res["status"] = "upcoming"
+        else:
+            res["status"] = "open"
+        return res
+
+    if fy is not None:
+        m = FY_RX.search(t)
+        res["basisKind"] = "fiscal_year_only"
+        res["basis"] = _snip(t, m.start(), m.end()) if m else None
+    return res
+
+
+TABLE_HEAD_RX = re.compile(r"申請期間|受付期間|募集期間|申込期間|申請期限|締切|締め切り|受付期限|募集期限|申込期限|受付|完了期限|実績報告")
+
+
+def flatten_tables(page):
+    """表（<tr>の見出しと値、<dl>のdt/dd）から期間・期限の行だけを「見出し：値。」の文にして返す。"""
+    out = []
+    for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", page):
+        cells = [text_of(c) for c in re.findall(r"(?is)<t[hd][^>]*>(.*?)</t[hd]>", row)]
+        if len(cells) >= 2 and TABLE_HEAD_RX.search(cells[0]):
+            out.append(f"{cells[0]}：{' '.join(cells[1:])}。")
+    for dt, dd in re.findall(r"(?is)<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>", page):
+        h = text_of(dt)
+        if TABLE_HEAD_RX.search(h):
+            out.append(f"{h}：{text_of(dd)}。")
+    return " ".join(out)
+
+
+PDF_LINK_RX = re.compile(r"募集|要綱|要領|案内|チラシ")
+
+
+def pdf_judge(base, page, host, allowed, today):
+    """HTMLで決められないとき、募集案内などのPDFを1つだけ読む。pypdf が無ければ何もしない。"""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return None
+    for m in re.finditer(r'(?is)<a\s[^>]*href=["\']([^"\'#]+\.pdf)["\'][^>]*>(.*?)</a>', page):
+        if not PDF_LINK_RX.search(text_of(m.group(2))):
+            continue
+        url = urllib.parse.urljoin(base, html.unescape(m.group(1).strip()))
+        if urllib.parse.urlsplit(url).netloc != host or not allowed(url):
+            return None
+        got = fetch(url, accept="pdf")
+        if not got:
+            return None
+        try:
+            import io
+            reader = PdfReader(io.BytesIO(got[1]))
+            text = " ".join((p.extract_text() or "") for p in reader.pages[:4])
+        except Exception:
+            return None
+        v = judge(re.sub(r"\s+", " ", text), today)
+        if v["status"] == "unknown":
+            return None
+        v["basis"] = ("[PDF] " + (v["basis"] or ""))[:160]
+        v["basisUrl"] = url
+        return v
+    return None
+
+
 def classify(title, body):
     audience = "business" if BUSINESS_RX.search(title) else "individual"
     scored = []
@@ -261,19 +498,33 @@ def normalize(items, today):
             name = f"【{city}】{name}"
         name = SUFFIX_RX.sub("", name).strip()
         it["name"] = name
+        # 根拠の項目が無い古い保存データ：根拠なしとして扱う（終了だけは残す）
+        if "basisKind" not in it:
+            ended = it.get("status") == "ended"
+            it.update(status="ended" if ended else "unknown", basis=None, basisKind="none",
+                      startAt=None, fiscalYear=None, conditionalDeadlines=[], completionDeadline=None)
+            if ended:
+                it["deadline"] = None
+        if it.get("status") not in ("open", "upcoming", "ended", "unknown"):
+            it["status"] = "unknown"
         fy = re.search(r"令和\s*([0-9０-９]+|元)\s*年度", name)
         if fy:
             n = 1 if fy.group(1) == "元" else int(fy.group(1).translate(zen))
             if n < cur - 1:
                 continue
-            if n == cur - 1:
-                it["status"] = "ended"
+            if n == cur - 1 and it["status"] != "ended":
+                # 前年度の題名で、今年度の受付の根拠が無いもの → 受付状況不明
+                if not (it["status"] in ("open", "upcoming") and it.get("deadline") and it["deadline"] >= today.isoformat()):
+                    it.update(status="unknown", basisKind="fiscal_year_only", fiscalYear=2018 + n, basis=name[:160])
         if re.search(r"平成[0-9０-９]+年度", name):
             continue
         if ENDED_TITLE_RX.search(name):
-            it["status"] = "ended"
-        if it.get("status") == "ended":
-            it["deadline"] = None
+            it.update(status="ended", basisKind="ended_notice", basis=name[:160])
+        # 保存済みの締切が過ぎたものは終了へ（再判定）
+        if it["status"] in ("open", "upcoming") and it.get("deadline") and it["deadline"] < today.isoformat():
+            alive = [c for c in it.get("conditionalDeadlines") or [] if c["deadline"] >= today.isoformat()]
+            if not alive:
+                it["status"] = "ended"
         key = (city, re.sub(r"【[^】]*】|令和\S*年度|\s", "", name))
         if key in seen:
             continue
@@ -332,21 +583,28 @@ def crawl_site(lg, today):
     if not allowed(root):
         note("robots.txt で拒否")
         return None
-    top, tried = None, []
-    for url in alt_roots(root):
+    top, tried, how = None, [], None
+    for n, url in enumerate(alt_roots(root)):
         for attempt in range(2):  # 一時的な失敗に備えて、少し待ってもう一度
             top = fetch(url)
-            if top or LAST_ERR.get(url) in ("DNS", "HTTP 404", "HTTP 410"):
+            if top:
+                how = "first_try_ok" if n == 0 and attempt == 0 else "recovered_by_retry" if n == 0 else "recovered_by_alt_url"
+                break
+            if LAST_ERR.get(url) in ("DNS", "HTTP 404", "HTTP 410"):
                 break
             time.sleep(8)
         tried.append(f"{url} → {LAST_ERR.get(url, '?')}")
         if top:
             break
+    key = (lg.get("pref", ""), lg["city"].replace(" ", ""))
     if not top:
         note("トップページに届かない")
         with _flock:
+            CONN[key] = "final_fail"
             FAILURES.append({"pref": lg.get("pref", ""), "city": lg["city"], "url": root, "tried": tried})
         return None
+    with _flock:
+        CONN[key] = how
     host = urllib.parse.urlsplit(top[0]).netloc  # www なしからの転送に合わせる
     seen, hubs, cands = {top[0]}, [], {}
 
@@ -381,6 +639,8 @@ def crawl_site(lg, today):
                 cands.setdefault(url, "")
     if not cands:
         note("制度ページの候補が見つからない")
+        with _flock:
+            ZERO[key] = "制度ページの候補が見つからない"
         return []
 
     items = []
@@ -404,7 +664,9 @@ def crawl_site(lg, today):
         audience, purposes = classify(title, body)
         if not purposes:
             continue
-        ended = bool(ENDED_RX.search(body[:1500]))
+        verdict = judge(flatten_tables(page) + " " + body, today)
+        if verdict["status"] == "unknown":
+            verdict = pdf_judge(final, page, host, allowed, today) or verdict
         summary = summary_of(page, body, title, lg)
         item = {
             "id": "lc-" + hashlib.sha1(final.encode()).hexdigest()[:12],
@@ -422,31 +684,73 @@ def crawl_site(lg, today):
             "source": "crawl",
             "prefs": [lg["pref"]],
             "cities": [lg["city"].replace(" ", "")],
-            "deadline": None if ended else deadline_of(body, today),
             "fetchedAt": today.isoformat(),
         }
-        if ended:
-            item["status"] = "ended"
+        item.update(verdict)
         if not any(i["name"] == item["name"] or i["officialUrl"] == final for i in items):
             items.append(item)
         if len(items) >= MAX_ITEMS:
             break
     note("制度あり" if items else "候補はあったが制度として採れない")
+    if not items:
+        with _flock:
+            ZERO[key] = "候補はあったが制度として採れない"
     return items
+
+
+def excluded_rows(all_rows):
+    """巡回しない行の内訳。URLが無い行・政令市の区・その他。"""
+    nourl = [r for r in all_rows if not r["url"].startswith("http")]
+    rest = [r for r in all_rows if r["url"].startswith("http")]
+    wards = [r for r in rest if re.search(r"市 .+区$", r["city"])]
+    by_city = {}
+    for r in wards:
+        c = f"{r['pref']}{r['city'].split(' ')[0]}"
+        by_city[c] = by_city.get(c, 0) + 1
+    return {
+        "total": len(nourl) + len(wards),
+        "no_http_url": [f"{r['pref']} {r['city']}（{r['url'] or '空'}）" for r in nourl],
+        "designated_city_wards": len(wards),
+        "wards_by_city": by_city,
+        "others": [],
+    }
+
+
+def item_stats(items, today):
+    st = {"open": 0, "upcoming": 0, "ended": 0, "unknown": 0}
+    kinds = {}
+    for p in items:
+        st[p.get("status", "unknown")] = st.get(p.get("status", "unknown"), 0) + 1
+        kinds[p.get("basisKind", "none")] = kinds.get(p.get("basisKind", "none"), 0) + 1
+    n = len(items) or 1
+    return {
+        "total": len(items),
+        "status": st,
+        "basisKind": kinds,
+        "deadline_rate": round(sum(1 for p in items if p.get("deadline")) / n, 4),
+        "amount_rate": round(sum(1 for p in items if p.get("amountText")) / n, 4),
+        "open_with_basis": sum(1 for p in items if p.get("status") == "open" and p.get("basis")),
+        "fetched_today": sum(1 for p in items if p.get("fetchedAt") == today.isoformat()),
+    }
 
 
 def main():
     today = datetime.now(JST).date()
     args = sys.argv[1:]
     opt = lambda k: args[args.index(k) + 1] if k in args else None
-    rows = [r for r in csv.DictReader(open("data/localgov.csv", encoding="utf-8-sig")) if r["url"].startswith("http")]
+    all_rows = list(csv.DictReader(open("data/localgov.csv", encoding="utf-8-sig")))
+    excluded = excluded_rows(all_rows)
+    rows = [r for r in all_rows if r["url"].startswith("http")]
     # 政令市の区は市のサイトの一部なので、市だけを回る
     rows = [r for r in rows if not re.search(r"市 .+区$", r["city"])]
     try:
         old = json.load(open(OUT, encoding="utf-8"))
     except FileNotFoundError:
         old = []
-    known = {p["cities"][0] for p in old}
+    # 同名の市町村（伊達市・府中市など）があるので、都道府県と組で見分ける
+    pkey = lambda p: (p["prefs"][0], p["cities"][0])
+    rkey = lambda r: (r["pref"], r["city"].replace(" ", ""))
+    known = {pkey(p) for p in old}
     shard = today.toordinal() % SHARDS
     if opt("--only"):
         names = set(opt("--only").split(","))
@@ -454,7 +758,7 @@ def main():
     elif "--all" in args:
         todo = rows
     else:
-        todo = [r for r in rows if int(r["lgcode"] or 0) % SHARDS == shard or r["city"].replace(" ", "") in known]
+        todo = [r for r in rows if int(r["lgcode"] or 0) % SHARDS == shard or rkey(r) in known]
     if opt("--limit"):
         todo = todo[: int(opt("--limit"))]
     print(f"{today} 組{shard}: {len(todo)}自治体を巡回する（全{len(rows)}）", file=sys.stderr)
@@ -466,14 +770,16 @@ def main():
         except Exception as e:  # 1サイトの失敗で全体を止めない
             print(f"error {lg['city']}: {e}", file=sys.stderr)
             note("例外")
+            with _flock:
+                CONN.setdefault(rkey(lg), "exception")
             return lg, None
     with ThreadPoolExecutor(32) as ex:
         for lg, items in ex.map(work, todo):
-            results[lg["city"].replace(" ", "")] = items
+            results[rkey(lg)] = items
     reached = {c for c, v in results.items() if v is not None}
     found = sum(len(v) for v in results.values() if v)
     # 届いた自治体は今回の結果で置き換える。届かなかった自治体は前回の結果を残す。
-    out = [p for p in old if p["cities"][0] not in reached] + [p for v in results.values() if v for p in v]
+    out = [p for p in old if pkey(p) not in reached] + [p for v in results.values() if v for p in v]
     out = normalize(out, today)
     out.sort(key=lambda p: (p["prefs"][0], p["cities"][0], p["name"]))
     print(f"届いた {len(reached)}/{len(todo)}自治体、制度 {found}件。合計 {len(out)}件（前回 {len(old)}件）", file=sys.stderr)
@@ -488,10 +794,35 @@ def main():
     for f in FAILURES:
         k = f["tried"][0].split(" → ")[-1].split(":")[0] if f["tried"] else "?"
         kinds[k] = kinds.get(k, 0) + 1
+    conn = {k: 0 for k in ("first_try_ok", "recovered_by_retry", "recovered_by_alt_url", "final_fail", "exception")}
+    for v in CONN.values():
+        conn[v] = conn.get(v, 0) + 1
+    zero = {}
+    for v in ZERO.values():
+        zero[v] = zero.get(v, 0) + 1
+    had = {pkey(p) for p in old}
+    lost = sorted(f"{p} {c}" for (p, c) in had if (p, c) in results and results[(p, c)] is None)
+    stats = {
+        "attempted": len(todo),
+        "connection": conn,
+        "final_fail_reasons": kinds,
+        "reached_zero_items": {"total": sum(zero.values()), "by_reason": zero},
+        "lost_since_last": lost,
+        "excluded": excluded,
+        "items": item_stats(out, today),
+    }
+    print("接続: " + "、".join(f"{k} {v}" for k, v in conn.items()), file=sys.stderr)
     for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]):
         print(f"  届かない理由 {k}: {v}", file=sys.stderr)
-    json.dump({"date": str(today), "reasons": kinds, "sites": FAILURES}, open("data/crawl_failures.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
+    print(f"届いたが制度0件: {stats['reached_zero_items']}", file=sys.stderr)
+    print(f"前回は制度があり今回届かない（前回の結果を残した）: {len(lost)}件 {lost[:50]}", file=sys.stderr)
+    print(f"巡回しない行: 計{excluded['total']}（URLなし {len(excluded['no_http_url'])}: {excluded['no_http_url']}、"
+          f"政令市の区 {excluded['designated_city_wards']}: {excluded['wards_by_city']}、その他 {excluded['others']}）", file=sys.stderr)
+    it = stats["items"]
+    print(f"制度 {it['total']}件 受付状況 {it['status']} 根拠の種類 {it['basisKind']} "
+          f"締切取得率 {it['deadline_rate']:.1%} 金額取得率 {it['amount_rate']:.1%}", file=sys.stderr)
+    json.dump({"date": str(today), "reasons": kinds, "sites": FAILURES, "stats": stats},
+              open("data/crawl_failures.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,81 @@
+"""crawl_local.judge の表形式テスト。python3 -m unittest discover tests/py"""
+import os
+import sys
+import unittest
+from datetime import date
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "scripts"))
+import crawl_local as cl  # noqa: E402
+
+TODAY = date(2026, 12, 20)
+
+CASES = [
+    # (名前, 本文, 期待する項目)
+    ("札幌・木造住宅耐震改修（受付終了）",
+     "令和8年度 札幌市木造住宅耐震改修工事等補助制度。補助金の申請受付は令和8年9月11日（金曜日）をもって終了しました。多数のお申込みありがとうございました。",
+     {"status": "ended", "basisKind": "ended_notice", "fiscalYear": 2026, "deadline": "2026-09-11"}),
+    ("横浜・既存住宅断熱改修（最終締切）",
+     "令和8年度 横浜市既存住宅省エネ改修補助事業。申請受付期間：令和8年5月7日（木曜日）から令和9年1月31日（日曜日）まで。予算の範囲内で先着順に受け付けます。工事完了後に実績報告を提出してください。",
+     {"status": "open", "deadline": "2027-01-31", "startAt": "2026-05-07", "basisKind": "period"}),
+    ("横浜・複数回締切（最終締切を採る）",
+     "第1回締切：2026年7月31日。第2回締切：2026年10月30日。最終締切：2027年1月31日（必着）。",
+     {"status": "open", "deadline": "2027-01-31"}),
+    ("仙台・結婚新生活支援（条件別締切）",
+     "仙台市結婚新生活支援事業。申請期限：令和8年12月31日（木曜日）まで。ただし、令和8年12月に婚姻した世帯は令和9年1月31日（日曜日）まで申請できます。",
+     {"status": "open", "deadline": "2026-12-31",
+      "conditionalDeadlines": [{"deadline": "2027-01-31"}]}),
+    ("日付なし", "住宅のリフォーム費用の一部を補助します。対象者や申請方法は担当課へお問い合わせください。",
+     {"status": "unknown", "basisKind": "none", "deadline": None}),
+    ("令和7年度・日付なし", "令和7年度 生ごみ処理機購入費補助金のご案内。対象者は市内在住の方です。",
+     {"status": "unknown", "basisKind": "fiscal_year_only", "fiscalYear": 2025}),
+    ("受付終了のあと二次募集",
+     "一次募集の受付は終了しました。二次募集を行います。二次募集の受付期間：令和8年12月1日から令和9年1月29日まで。",
+     {"status": "open", "basisKind": "reopened", "deadline": "2027-01-29", "startAt": "2026-12-01"}),
+    ("工事完了期限と申請期限",
+     "申請期限：令和8年12月26日（土曜日）まで。工事完了期限：令和9年2月末日まで。",
+     {"status": "open", "deadline": "2026-12-26", "completionDeadline": "2027-02-28"}),
+    ("工事完了期限（月末）",
+     "工事完了期限は令和9年2月末、申請期限は令和8年12月26日です。",
+     {"deadline": "2026-12-26", "completionDeadline": "2027-02-28"}),
+    ("過ぎた締切", "申請期限：令和8年10月30日（金曜日）必着", {"status": "ended", "deadline": "2026-10-30", "basisKind": "deadline"}),
+    ("これから始まる", "受付期間 令和9年4月1日～令和9年6月30日", {"status": "upcoming", "startAt": "2027-04-01"}),
+    ("西暦スラッシュ", "申請期間：2026/4/1～2027/3/31", {"status": "open", "deadline": "2027-03-31"}),
+    ("西暦ドット", "申込期限 2027.2.15 まで", {"status": "open", "deadline": "2027-02-15"}),
+    ("年のない日付は年度から", "令和8年度 申請期間：4月1日から翌年2月26日まで", {"status": "open", "deadline": "2027-02-26", "startAt": "2026-04-01"}),
+    ("年のない1〜3月は翌年", "令和8年度の補助です。申請期限：3月13日（金曜日）", {"status": "open", "deadline": "2027-03-13"}),
+    ("全角数字・元年", "受付期間：令和元年５月７日～令和元年１２月２７日", {"status": "ended", "deadline": "2019-12-27"}),
+    ("漢数字", "申請期限 令和九年一月二十九日まで", {"status": "open", "deadline": "2027-01-29"}),
+    ("予算上限で終了", "申請額が予算額に達したため、受付を終了しました。", {"status": "ended", "basisKind": "ended_notice"}),
+    ("随時受付だけでは公募中にしない", "令和8年度 随時受け付けています。", {"status": "unknown"}),
+    ("更新日だけは締切にしない", "更新日：2026年12月1日 補助制度のお知らせ", {"status": "unknown", "deadline": None}),
+    ("表から読む", cl.flatten_tables("<table><tr><th>受付期間</th><td>令和8年6月1日～令和9年2月27日</td></tr></table>"),
+     {"status": "open", "deadline": "2027-02-27", "basisKind": "period"}),
+    ("dlから読む", cl.flatten_tables("<dl><dt>申請期限</dt><dd>2027年1月15日</dd></dl>"),
+     {"status": "open", "deadline": "2027-01-15"}),
+]
+
+
+class JudgeTest(unittest.TestCase):
+    def test_cases(self):
+        for name, text, want in CASES:
+            with self.subTest(name):
+                got = cl.judge(text, TODAY)
+                for k, v in want.items():
+                    if k == "conditionalDeadlines":
+                        self.assertEqual([c["deadline"] for c in got[k]], [c["deadline"] for c in v], got)
+                        self.assertTrue(all("婚姻" in c["condition"] for c in got[k]), got)
+                    else:
+                        self.assertEqual(got[k], v, f"{k}: {got}")
+                if got["status"] in ("open", "upcoming", "ended") and got["basisKind"] != "ended_notice":
+                    self.assertTrue(got["basis"], got)
+                self.assertLessEqual(len(got["basis"] or ""), 160)
+
+    def test_never_open_without_basis(self):
+        for name, text, _ in CASES:
+            got = cl.judge(text, TODAY)
+            if got["status"] == "open":
+                self.assertTrue(got["basis"] and got["deadline"], name)
+
+
+if __name__ == "__main__":
+    unittest.main()

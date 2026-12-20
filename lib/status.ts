@@ -39,10 +39,13 @@ function origin(p: Program): string {
 export function judge(p: Program, today: string): Judgement {
   const src = origin(p);
   if (p.status === "ended") return { stat: "ended", basis: p.basis ?? `受付終了と判定（${src}${p.lastDeadline ? `、締切 ${ymd(p.lastDeadline)}` : ""}）` };
+  const cond = (p.conditionalDeadlines ?? []).filter((c) => c.deadline >= today);
+  if (p.deadline && p.deadline < today && cond.length) return { stat: "open", basis: `${cond.map((c) => `${c.condition}は ${ymd(c.deadline)} まで`).join("、")}（${src}）` };
   if (p.deadline && p.deadline < today) return { stat: "ended", basis: `締切 ${ymd(p.deadline)} を過ぎている（${src}）` };
   if (ENDED_NAME.test(p.name)) return { stat: "ended", basis: `題名に受付終了の表示がある（${src}）` };
   if (p.startAt && p.startAt > today) return { stat: "upcoming", basis: `受付開始 ${ymd(p.startAt)}（${src}）` };
   if (UPCOMING_NAME.test(p.name)) return { stat: "upcoming", basis: `題名に受付開始前の表示がある（${src}）` };
+  if (p.status === "unknown") return { stat: "unknown", basis: p.basis ? `受付状況を判定できない: ${p.basis}（${src}）` : `締切・受付期間を確認できていない（${src}）` };
   if (p.deadline) return { stat: "open", basis: `締切 ${ymd(p.deadline)}（${src}）` };
   if (STANDING_IDS.has(p.id)) return { stat: "standing", basis: "法令に基づく常設の制度（募集期間なし。申請期限は個人ごとに異なる）" };
   if (p.status === "open" && p.basis) return { stat: "open", basis: p.basis };

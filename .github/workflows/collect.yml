@@ -32,7 +32,7 @@ jobs:
         continue-on-error: true
         env:
           CRAWL_ARGS: ${{ inputs.crawl_args }}
-        run: python3 scripts/crawl_local.py $CRAWL_ARGS
+        run: pip install -q pypdf && python3 scripts/crawl_local.py $CRAWL_ARGS
       - name: 変更があればコミットする
         run: |
           if git diff --quiet -- data/jgrants.json data/crawled.json data/mhlw.json data/crawl_failures.json; then exit 0; fi
