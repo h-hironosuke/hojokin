@@ -1,3 +1,4 @@
+import { judge } from "@/lib/status";
 import { amountFallback } from "@/lib/amount";
 import Link from "next/link";
 import { purposeById } from "@/lib/defs";
@@ -24,7 +25,7 @@ export function amountParts(p: Program) {
 /** 一覧用の横長カード。押すとサイト内の詳細ページへ進む。 */
 export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
   const left = p.deadline ? daysLeft(p.deadline) : null;
-  const ended = p.status === "ended";
+  const ended = judge(p, new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)).stat === "ended";
   const { main, rate } = amountParts(p);
   return (
     <article className={`card level-${p.level}${compact ? " compact" : ""}${ended ? " ended" : ""}`}>
@@ -70,13 +71,13 @@ export function ProgramCard({ p, compact }: { p: Program; compact?: boolean }) {
 /** 横スクロールの棚に並べる縦長カード。fixed を付けると残り日数を出さない（事前生成のページ用）。 */
 export function ProgramTile({ p, fixed }: { p: Program; fixed?: boolean }) {
   const left = p.deadline && !fixed ? daysLeft(p.deadline) : null;
-  const ended = p.status === "ended";
+  const ended = judge(p, new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)).stat === "ended";
   const { main, rate } = amountParts(p);
   return (
     <Link className={`ptile level-${p.level}${ended ? " ended" : ""}`} href={`/p/${p.id}`}>
       <span className="ptile-top">
         <span className="ptile-area">{areaLabel(p)}</span>
-        {ended ? <span className="ptile-badge closed">受付終了</span> : left !== null ? <span className={`ptile-badge${left <= 14 ? " soon" : ""}`}>あと{left}日</span> : p.deadline ? <span className="ptile-badge">締切 {p.deadline.slice(5).replace("-", "/")}</span> : <span className="ptile-badge">随時</span>}
+        {ended ? <span className="ptile-badge closed">受付終了</span> : left !== null ? <span className={`ptile-badge${left <= 14 ? " soon" : ""}`}>あと{left}日</span> : p.deadline ? <span className="ptile-badge">締切 {p.deadline.slice(5).replace("-", "/")}</span> : <span className="ptile-badge unknown">締切不明</span>}
         <span className="ptile-name">{p.name}</span>
         <span className="ptile-tags">
           <span>{p.audience === "business" ? "事業者・法人" : "個人・家庭"}</span>

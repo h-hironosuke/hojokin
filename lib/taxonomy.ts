@@ -84,6 +84,8 @@ export const INDUSTRIES: Option[] = [
 export const STATUSES = [
   { id: "upcoming", label: "公募予定" },
   { id: "open", label: "公募中" },
+  { id: "standing", label: "常設の制度" },
+  { id: "unknown", label: "受付状況不明" },
   { id: "ended", label: "公募終了" },
 ] as const;
 export type Status = (typeof STATUSES)[number]["id"];
@@ -99,7 +101,7 @@ export type Sort = (typeof SORTS)[number]["id"];
 /** 検索条件。URL の検索パラメータと相互に変換する。 */
 export type Query = { q: string; pref: string; city: string; uses: string[]; industries: string[]; statuses: Status[]; min: string; max: string; sort: Sort; page: number; who: "" | "individual" | "business" };
 
-export const DEFAULT_STATUSES: Status[] = ["upcoming", "open"];
+export const DEFAULT_STATUSES: Status[] = ["upcoming", "open", "standing", "unknown"];
 
 export function parseQuery(sp: URLSearchParams | Record<string, string | string[] | undefined>): Query {
   const get = (k: string) => {

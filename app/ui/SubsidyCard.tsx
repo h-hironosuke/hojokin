@@ -3,7 +3,7 @@ import { amountFallback } from "@/lib/amount";
 import type { Item } from "@/lib/index";
 
 const ymd = (d?: string | null) => (d ? `${d.slice(0, 4)}年${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日` : "");
-const STAT = { upcoming: "公募予定", open: "公募中", ended: "公募終了" } as const;
+import { STAT_LABEL as STAT } from "@/lib/status";
 
 export function areaOf(p: Item) {
   if (p.level === "national") return "全国";
@@ -23,7 +23,7 @@ export function amountView(p: Item) {
 /** 一覧のカード。見出し帯（状態・名称・地域・申請期間）→ 上限金額 → 概要 → タグ。 */
 export function SubsidyCard({ p, isNew }: { p: Item; isNew?: boolean }) {
   const a = amountView(p);
-  const period = p.startAt || p.deadline ? `${ymd(p.startAt)}〜${ymd(p.deadline)}` : p.stat === "ended" && p.lastDeadline ? `〜${ymd(p.lastDeadline)}（終了）` : "随時・公式で確認";
+  const period = periodText(p);
   return (
     <article className={`s-card st-${p.stat}`}>
       <Link href={`/p/${encodeURIComponent(p.id)}`} className="s-card-link">
@@ -66,4 +66,12 @@ export function SubsidyCard({ p, isNew }: { p: Item; isNew?: boolean }) {
       </Link>
     </article>
   );
+}
+
+/** 申請期間の表示。締切が分からないときに「随時」と書かない。 */
+export function periodText(p: Item) {
+  if (p.startAt || p.deadline) return `${ymd(p.startAt)}〜${ymd(p.deadline)}`;
+  if (p.stat === "ended") return p.lastDeadline ? `〜${ymd(p.lastDeadline)}（終了）` : "受付終了";
+  if (p.stat === "standing") return "常設（募集期間なし）";
+  return "締切不明・公式で確認";
 }

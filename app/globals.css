@@ -559,3 +559,10 @@ html, body { overflow-x: hidden; }
 .d-related { margin-top: 40px; }
 .detail, .detail-main { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 720px) { .d-title-row h1 { font-size: 18px; } }
+
+/* 受付状況（根拠つき） */
+.s-stat.st-unknown { background: #b07a00; } .s-stat.st-standing { background: #4b6a8a; }
+.d-basis { border: 1.5px solid #d6e2dd; border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: 14px; line-height: 1.7; background: #fafcfb; }
+.d-basis.st-unknown { border-color: #e2b84a; background: #fff8e6; }
+.d-basis.st-ended { border-color: #c9cfcc; background: #f3f5f4; }
+.d-basis p { margin: 2px 0; }

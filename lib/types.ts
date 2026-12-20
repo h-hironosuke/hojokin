@@ -14,7 +14,15 @@ export type Program = {
   window: string;
   verifiedAt: string | null;
   /** 以下は収集データのみ */
-  status?: "ended";
+  status?: "ended" | "open" | "upcoming" | "unknown";
+  /** 受付状況の根拠となる公式の記載 */
+  basis?: string | null;
+  basisUrl?: string | null;
+  /** 公式ページと照合した日（YYYY-MM-DD）。照合していなければ無い */
+  checkedAt?: string | null;
+  /** 条件によって締切が違う場合 */
+  conditionalDeadlines?: { condition: string; deadline: string }[];
+  completionDeadline?: string | null;
   source?: "jgrants" | "crawl" | "mhlw";
   prefs?: string[];
   cities?: string[];

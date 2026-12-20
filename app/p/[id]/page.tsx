@@ -9,7 +9,7 @@ import { amountParts } from "../../ui/ProgramCard";
 import { amountView, areaOf, SubsidyCard } from "../../ui/SubsidyCard";
 import { items, type Item } from "@/lib/index";
 
-const STAT = { upcoming: "公募予定", open: "公募中", ended: "公募終了" } as const;
+import { STAT_LABEL as STAT, judge } from "@/lib/status";
 const key = (n: string) => n.replace(/【[^】]*】|\s/g, "");
 // items() は同名をまとめているので、id で無ければ同じ名前・地域のものを使う
 const itemOf = (p: { id: string; name: string; level: string; prefs?: string[] }): Item | undefined =>
@@ -37,7 +37,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const ctx = { audience: p.audience, pref: p.prefs?.length === 1 ? p.prefs[0] : undefined, city: p.cities?.length === 1 ? p.cities[0] : undefined, purpose };
   const area = p.level === "national" ? "全国" : [p.prefs?.join("・"), p.cities?.join("・")].filter(Boolean).join(" ");
   const it = itemOf(p);
-  const stat = it?.stat ?? (ended ? "ended" : "open");
+  const j = it ? { stat: it.stat, basis: it.basis } : judge(p, new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10));
+  const stat = j.stat;
   const av = it ? amountView(it) : { num: "", unit: main };
   // 同じ都道府県か同じ利用目的で、受付中・受付予定のもの
   const related = it
@@ -61,7 +62,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <div className="s-meta">
               <span className="s-area">{it ? areaOf(it) : area}</span>
               <span>{p.audience === "business" ? "事業者・法人向け" : "個人・家庭向け"}</span>
-              {!p.verifiedAt && !p.source && !ended && <span className="d-flag">内容確認中</span>}
+              {!p.checkedAt && <span className="d-flag">公式と未照合</span>}
             </div>
           </header>
           <div className="s-amount d-amount">
@@ -82,10 +83,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               {rate && <small>補助率 {rate}</small>}
             </p>
             <p>
-              <span>{ended ? "前回の締切" : "締切"}</span>
-              <strong>{ended ? date(p.lastDeadline) || "受付終了" : date(p.deadline) || "随時・通年"}</strong>
-              {ended && <small>次回の公募は公式サイトで確認</small>}
+              <span>{stat === "ended" ? "前回の締切" : "申請の締切"}</span>
+              <strong>{stat === "ended" ? date(p.lastDeadline ?? p.deadline) || "受付終了" : date(p.deadline) || (stat === "standing" ? "常設（募集期間なし）" : "締切不明")}</strong>
+              {stat === "ended" && <small>次回の公募は公式サイトで確認</small>}
+              {stat === "unknown" && <small>締切を確認できていません。申請前に公式ページで必ず確認してください。</small>}
             </p>
+          </div>
+
+          <div className={`d-basis st-${stat}`}>
+            <p><b>受付状況: {STAT[stat]}</b>　根拠: {j.basis}</p>
+            {p.conditionalDeadlines?.map((c) => (<p key={c.condition}>条件別の締切: {c.condition} → {date(c.deadline)}</p>))}
+            {p.completionDeadline && <p>工事・事業の完了期限: {date(p.completionDeadline)}（申請の締切とは別）</p>}
+            <p>公式情報との照合: {p.checkedAt ? `${date(p.checkedAt)}に照合済み` : "未実施"}{p.fetchedAt ? `／情報の取得日: ${date(p.fetchedAt)}` : p.collectedAt ? `／情報の取得日: ${date(p.collectedAt)}` : ""}</p>
           </div>
 
           {p.caution && (
@@ -103,7 +112,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <dt>所管</dt>
             <dd>{p.agency}</dd>
             <dt>出典</dt>
-            <dd>{p.source === "jgrants" ? `Jグランツ（${date(p.fetchedAt)}取得）` : (p.source === "crawl" || p.source === "mhlw") ? `${p.agency}公式サイト（${date(p.fetchedAt)}に自動収集。内容の照合は未実施）` : `公式ページ${p.collectedAt ? `（${date(p.collectedAt)}時点の情報。公式との照合は未実施）` : "（公式との照合は未実施）"}`}</dd>
+            <dd>{p.source === "jgrants" ? `Jグランツ（${date(p.fetchedAt)}取得）` : (p.source === "crawl" || p.source === "mhlw") ? `${p.agency}公式サイト（${date(p.fetchedAt)}に自動収集）` : "公式ページ（手入力）"}</dd>
           </dl>
 
           <h2>申請の流れ</h2>

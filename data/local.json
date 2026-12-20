@@ -1,751 +1,771 @@
 [
- {
-  "id": "local-yokohama-dannetsu",
-  "name": "【横浜市】既存住宅断熱改修補助",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "戸建ての既存住宅を断熱改修し、市内に定住する人に工事費を補助する。",
-  "amountText": "子育て世帯の住替えは最大150万円",
-  "caution": "個人は直接申請できない。登録事業者が申請する。国の窓リノベ・給湯省エネと併用できる。",
-  "agency": "横浜市",
-  "officialUrl": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/jutaku/sien/shoene/event/r8kizondannetuhojo.html",
-  "window": "横浜市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "神奈川県"
-  ],
-  "cities": [
-   "横浜市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-yokohama-akiya",
-  "name": "【横浜市】空家を活用した子育て世代転入・定住促進補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new",
-   "moving"
-  ],
-  "summary": "市内の空家を購入して転居する子育て世代に、購入費の一部を補助する。",
-  "amountText": "購入費の半額、または基礎額100万円＋加算額の小さい方",
-  "caution": "令和8年度の交付申請期限（11月27日）は過ぎた。次年度の実施は市に確認が必要。",
-  "agency": "横浜市",
-  "officialUrl": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/jutaku/sien/akiya/akiyatennyuuteijyuu.html",
-  "window": "横浜市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "神奈川県"
-  ],
-  "cities": [
-   "横浜市"
-  ],
-  "collectedAt": "2026-12-19",
-  "status": "ended"
- },
- {
-  "id": "local-sapporo-eco",
-  "name": "【札幌市】住宅エコリフォーム補助制度",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "省エネ改修・バリアフリー改修の費用の一部を補助する。",
-  "amountText": "上限50万円、補助率 10%",
-  "caution": "令和8年度の受付は予算上限に達して終了した。",
-  "agency": "札幌市",
-  "officialUrl": "https://www.city.sapporo.jp/s098/28517.html",
-  "window": "札幌市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "北海道"
-  ],
-  "cities": [
-   "札幌市"
-  ],
-  "collectedAt": "2026-12-19",
-  "status": "ended"
- },
- {
-  "id": "local-sapporo-jisedai",
-  "name": "【札幌市】札幌版次世代住宅補助",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new"
-  ],
-  "summary": "断熱性能が上位等級（プラチナ・ゴールド）の住宅を新築する人に建築費を補助する。",
-  "amountText": "金額は等級で変わります",
-  "caution": "登録申請は締切済み。交付申請は登録済みの人が対象。",
-  "agency": "札幌市",
-  "officialUrl": "https://www.city.sapporo.jp/toshi/jutaku/10shien/zisedai/zisedaihojo.html",
-  "window": "札幌市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "北海道"
-  ],
-  "cities": [
-   "札幌市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-03-05"
- },
- {
-  "id": "local-sapporo-taishin",
-  "name": "【札幌市】木造住宅耐震改修工事等補助",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "木造住宅の耐震改修工事の費用を補助する。",
-  "amountText": "金額は工事内容で変わります",
-  "caution": "市税の滞納がないことが条件。",
-  "agency": "札幌市",
-  "officialUrl": "https://www.city.sapporo.jp/toshi/k-shido/taishin/mokuzou.html",
-  "window": "札幌市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "北海道"
-  ],
-  "cities": [
-   "札幌市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-sendai-zentai",
-  "name": "【仙台市】せんだい健幸省エネ住宅補助金（全体改修）",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "既存住宅の断熱性能を高める改修工事に補助する。",
-  "amountText": "上限120万円",
-  "caution": "令和8年度の申請（12月15日まで）は終了した。国の補助金と併用できないものが多い。",
-  "agency": "仙台市",
-  "officialUrl": "https://www.city.sendai.jp/ondanka/kodannetsu/zentaikaishuhojo.html",
-  "window": "仙台市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "宮城県"
-  ],
-  "cities": [
-   "仙台市"
-  ],
-  "collectedAt": "2026-12-19",
-  "status": "ended"
- },
- {
-  "id": "local-sendai-shinchiku",
-  "name": "【仙台市】せんだい健幸省エネ住宅補助金（新築）",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new"
-  ],
-  "summary": "ZEH水準などを満たす新築住宅の取得に補助する。",
-  "amountText": "金額は性能で変わります",
-  "caution": "令和8年度の申請（12月15日まで）は終了した。引き渡し前の交付決定が必要。",
-  "agency": "仙台市",
-  "officialUrl": "https://www.city.sendai.jp/ondanka/kodannetsu/sintikuhozyo.html",
-  "window": "仙台市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "宮城県"
-  ],
-  "cities": [
-   "仙台市"
-  ],
-  "collectedAt": "2026-12-19",
-  "status": "ended"
- },
- {
-  "id": "local-sendai-sumikae",
-  "name": "【仙台市】若年・子育て世帯住み替え支援事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "moving",
-   "housing_new"
-  ],
-  "summary": "若年・子育て世帯の住み替えにかかる費用を補助する。",
-  "amountText": "金額は条件で変わります",
-  "caution": "通常型の第2回は令和9年1月8日まで。国の子育て向け住宅支援事業とは併用できない。",
-  "agency": "仙台市",
-  "officialUrl": "https://www.city.sendai.jp/jutakutaisaku/kosodate/shien.html",
-  "window": "仙台市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "宮城県"
-  ],
-  "cities": [
-   "仙台市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-01-08"
- },
- {
-  "id": "local-sendai-kekkon",
-  "name": "【仙台市】結婚新生活支援事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "marriage_child",
-   "moving"
-  ],
-  "summary": "令和8年中に婚姻した夫婦の家賃・住宅購入費・リフォーム費・引越費用を補助する。",
-  "amountText": "夫婦とも29歳以下は上限60万円",
-  "caution": "所得と年齢の要件がある。住民登録が市内にあることが条件。",
-  "agency": "仙台市",
-  "officialUrl": "https://www.city.sendai.jp/kodomo-wakamonokikaku/wakamono/documents/kekkonsinseikatutirasi.pdf",
-  "window": "仙台市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "宮城県"
-  ],
-  "cities": [
-   "仙台市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-saitama-shoene",
-  "name": "【さいたま市】省エネ・断熱住宅普及促進補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform",
-   "housing_new"
-  ],
-  "summary": "新築のZEH、高効率給湯機、断熱改修の費用を補助する。",
-  "amountText": "上限30万円（設備で変わる）",
-  "caution": "断熱改修は受付終了。高効率給湯機は抽選。先着順で予算がなくなり次第終了。",
-  "agency": "さいたま市",
-  "officialUrl": "https://www.city.saitama.lg.jp/001/009/015/010/002/p119491.html",
-  "window": "さいたま市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "埼玉県"
-  ],
-  "cities": [
-   "さいたま市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-chiba-danchi",
-  "name": "【千葉市】団地住替え支援事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "moving",
-   "reform",
-   "marriage_child"
-  ],
-  "summary": "子育て世帯・新婚世帯が市内の高経年住宅団地へ転居するとき、住居費・引越費用・リフォーム費を補助する。",
-  "amountText": "最大30万円（夫婦とも29歳以下は最大60万円）",
-  "caution": "対象の団地が決まっている。予算に達した時点で終了。",
-  "agency": "千葉市",
-  "officialUrl": "https://www.city.chiba.jp/toshi/kenchiku/jutakuseisaku/kosodatesetaisumikaeshien.html",
-  "window": "千葉市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "千葉県"
-  ],
-  "cities": [
-   "千葉市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-02-28"
- },
- {
-  "id": "local-chiba-taishin",
-  "name": "【千葉市】木造住宅耐震改修費補助",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "平成12年5月31日以前の基準で建てた木造住宅の耐震改修工事費を補助する。",
-  "amountText": "工事費の5分の4、上限115万円",
-  "caution": "消費税は対象外。",
-  "agency": "千葉市",
-  "officialUrl": "https://www.city.chiba.jp/toshi/kenchiku/shido/03_kaisyu.html",
-  "window": "千葉市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "千葉県"
-  ],
-  "cities": [
-   "千葉市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-kawasaki-taiyoko",
-  "name": "【川崎市】太陽光発電設備等設置費補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform",
-   "housing_new"
-  ],
-  "summary": "市内の個人住宅に太陽光発電・蓄電池・ZEHなどを新たに設置する人に補助する。",
-  "amountText": "金額は設備で変わります",
-  "caution": "電子申請。予算額に達した時点で締め切る。",
-  "agency": "川崎市",
-  "officialUrl": "https://www.city.kawasaki.jp/300/cmsfiles/contents/0000185/185300/260424_sinsei_tebiki_kojin.pdf",
-  "window": "川崎市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "神奈川県"
-  ],
-  "cities": [
-   "川崎市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2026-12-28"
- },
- {
-  "id": "local-niigata-kenko",
-  "name": "【新潟市】健幸すまいリフォーム助成事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "バリアフリー・省エネ・子育て対応のリフォーム工事に助成する。",
-  "amountText": "上限10万円",
-  "caution": "先着順。窓の断熱改修など一部の工事は子育て世帯だけが申請できる。",
-  "agency": "新潟市",
-  "officialUrl": "https://www.city.niigata.lg.jp/kurashi/jyutaku/jukankyo/yushi_josei/kenkosumai_r8.files/R8kenko-chirashi.pdf",
-  "window": "新潟市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "新潟県"
-  ],
-  "cities": [
-   "新潟市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-niigata-saiene",
-  "name": "【新潟市】住宅用再生可能エネルギー等導入促進事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "住宅に太陽光発電や蓄電池を設置する個人に補助する。",
-  "amountText": "太陽光は1kWあたり2万円で最大10万円、蓄電池は最大10万円",
-  "caution": "国の補助金と併用できる。",
-  "agency": "新潟市",
-  "officialUrl": "https://www.city.niigata.lg.jp/kurashi/kankyo/datutanso/shien/saiene2026.files/tirashi_R8-2.pdf",
-  "window": "新潟市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "新潟県"
-  ],
-  "cities": [
-   "新潟市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-hamamatsu-hamalife",
-  "name": "【浜松市】ハマライフ住宅取得費等助成事業費補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "moving",
-   "housing_new",
-   "reform"
-  ],
-  "summary": "市外から移住する人の住宅取得・リフォーム・引越費用を補助する。",
-  "amountText": "最大100万円",
-  "caution": "移住から2年以内、世帯所得1,000万円以下などの要件がある。",
-  "agency": "浜松市",
-  "officialUrl": "https://www.city.hamamatsu.shizuoka.jp/hamalife/oshirase/hamalifejyutakusyutokuhitouhojyokin.html",
-  "window": "浜松市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "静岡県"
-  ],
-  "cities": [
-   "浜松市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-02-26"
- },
- {
-  "id": "local-hamamatsu-machinaka",
-  "name": "【浜松市】まちなか定住促進・子育て応援環境づくり補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new",
-   "reform"
-  ],
-  "summary": "新たにまちなかに住む人・多世帯で住む人の新築・取得・改修費に上乗せで補助する。",
-  "amountText": "金額は条件で変わります",
-  "caution": "ハマライフ補助などの交付決定を受けた人が対象。先着順。",
-  "agency": "浜松市",
-  "officialUrl": "https://www.city.hamamatsu.shizuoka.jp/jutaku/matinaka_kosodate.html",
-  "window": "浜松市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "静岡県"
-  ],
-  "cities": [
-   "浜松市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-hamamatsu-smart",
-  "name": "【浜松市】創エネ・省エネ・蓄エネ型住宅推進事業費補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "家庭用蓄電池などの省エネ設備の設置に補助する。",
-  "amountText": "金額は設備で変わります",
-  "caution": "設置後に申請する。",
-  "agency": "浜松市",
-  "officialUrl": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/smart_hojyo/hojokin.html",
-  "window": "浜松市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "静岡県"
-  ],
-  "cities": [
-   "浜松市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-03-15"
- },
- {
-  "id": "local-nagoya-datsutanso",
-  "name": "【名古屋市】住宅等の脱炭素化促進補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform",
-   "housing_new"
-  ],
-  "summary": "断熱窓改修、蓄電システム、ZEH・GX志向型住宅などに補助する。",
-  "amountText": "断熱窓改修は上限10万円",
-  "caution": "令和8年度から工事完了後の申請に変わった。先着順。",
-  "agency": "名古屋市",
-  "officialUrl": "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/012/445/r8mado_tebiki0703.pdf",
-  "window": "名古屋市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "愛知県"
-  ],
-  "cities": [
-   "名古屋市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-02-12"
- },
- {
-  "id": "local-kyoto-ouenkin",
-  "name": "【京都市】京都安心すまい応援金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new",
-   "reform",
-   "moving"
-  ],
-  "summary": "未就学の子どもがいる世帯が既存住宅を購入しリフォームするとき、費用を補助する。",
-  "amountText": "最大200万円（基本額100万円＋加算）",
-  "caution": "築5年以上・購入価格500万円以上の既存住宅が対象。リフォームは市内事業者の施工が条件。",
-  "agency": "京都市",
-  "officialUrl": "https://www.city.kyoto.lg.jp/tokei/cmsfiles/contents/0000330/330039/ouenkin_r8.pdf",
-  "window": "京都市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "京都府"
-  ],
-  "cities": [
-   "京都市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-osaka-rishi",
-  "name": "【大阪市】新婚・子育て世帯向け分譲住宅購入融資利子補給制度",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new",
-   "marriage_child"
-  ],
-  "summary": "市内で初めて分譲住宅を買う新婚世帯・子育て世帯の住宅ローン利子を補給する。",
-  "amountText": "金額は融資額で変わります",
-  "caution": "新婚世帯は夫婦とも40歳未満。予算の範囲内で先着順。",
-  "agency": "大阪市",
-  "officialUrl": "https://www.city.osaka.lg.jp/toshiseibi/cmsfiles/contents/0000110/110240/R8.08.03_leaf.pdf",
-  "window": "大阪市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "大阪府"
-  ],
-  "cities": [
-   "大阪市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-osaka-akiya",
-  "name": "【大阪市】空家利活用改修補助事業（住宅再生型）",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "空き家の性能向上に資する改修工事費を補助する。",
-  "amountText": "上限75万円、補助率 2分の1",
-  "caution": "区分で締切が違う。一部の区分は12月15日で締め切った。",
-  "agency": "大阪市",
-  "officialUrl": "https://www.city.osaka.lg.jp/toshiseibi/cmsfiles/contents/0000470/470652/R8_akiyaleaf.pdf",
-  "window": "大阪市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "大阪府"
-  ],
-  "cities": [
-   "大阪市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2026-12-28"
- },
- {
-  "id": "local-sakai-teiju",
-  "name": "【堺市】子育て世帯等空き家活用定住支援事業補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new",
-   "moving"
-  ],
-  "summary": "市内の空き家を購入し、市外から転入した子育て世帯などに購入費の一部を補助する。",
-  "amountText": "金額は条件で変わります",
-  "caution": "予算がなくなり次第終了。",
-  "agency": "堺市",
-  "officialUrl": "https://www.city.sakai.lg.jp/kurashi/jutaku/jutaku/akiya_rikatsuyou/teiju_hojo.html",
-  "window": "堺市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "大阪府"
-  ],
-  "cities": [
-   "堺市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-01-29"
- },
- {
-  "id": "local-sakai-smart",
-  "name": "【堺市】スマートハウス化支援事業補助金",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform",
-   "housing_new"
-  ],
-  "summary": "太陽光発電、ZEH、エコキュートなどの導入に補助する。",
-  "amountText": "金額は設備で変わります",
-  "caution": "先着順。予算額に達した時点で終了。",
-  "agency": "堺市",
-  "officialUrl": "https://www.city.sakai.lg.jp/kurashi/gomi/ondanka/smarthouse/sumarthouse/",
-  "window": "堺市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "大阪府"
-  ],
-  "cities": [
-   "堺市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-kobe-oyako",
-  "name": "【神戸市】親・子世帯の近居・同居住み替え助成",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "moving"
-  ],
-  "summary": "親世帯と子世帯が近居・同居するための住み替え費用を助成する。",
-  "amountText": "子世帯が市外から転入は20万円、それ以外は10万円",
-  "caution": "住民票の異動後に申請する。予算に達し次第終了。",
-  "agency": "神戸市",
-  "officialUrl": "https://www.city.kobe.lg.jp/a01110/kurashi/sumai/jutaku/information/shinkonportal/index.html",
-  "window": "神戸市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "兵庫県"
-  ],
-  "cities": [
-   "神戸市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-okayama-smart",
-  "name": "【岡山市】住宅用スマートエネルギー導入促進補助事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform",
-   "housing_new"
-  ],
-  "summary": "太陽光発電、蓄電池、窓断熱、V2Hなどの導入に補助する。",
-  "amountText": "金額は機器で変わります",
-  "caution": "太陽光と蓄電池は「あっ晴れ岡山エコクラブ」への入会が条件。",
-  "agency": "岡山市",
-  "officialUrl": "https://www.city.okayama.jp/ondankataisaku/0000042045.html",
-  "window": "岡山市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "岡山県"
-  ],
-  "cities": [
-   "岡山市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2027-02-28"
- },
- {
-  "id": "local-kitakyushu-taishin",
-  "name": "【北九州市】木造住宅の耐震補強・省エネ改修補助",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "木造住宅の耐震補強工事と省エネ改修工事の費用を補助する。",
-  "amountText": "最大140万6千円",
-  "caution": "事前相談が必須。先着順で予算上限に達し次第終了。",
-  "agency": "北九州市",
-  "officialUrl": "https://www.city.kitakyushu.lg.jp/ken-to/06700117.html",
-  "window": "北九州市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "福岡県"
-  ],
-  "cities": [
-   "北九州市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-fukuoka-hikkoshi",
-  "name": "【福岡市】子育て世帯市内引越し応援事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "moving",
-   "housing_new",
-   "marriage_child"
-  ],
-  "summary": "市内で転居する子育て世帯の住宅取得費・家賃・引越し費用を支援する。",
-  "amountText": "最大120万円",
-  "caution": "令和8年度の交付申請は12月25日で受付を終了する。窓口相談は事前予約が必要。",
-  "agency": "福岡市",
-  "officialUrl": "https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/life/kosodatehikkoshi.html",
-  "window": "福岡市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "福岡県"
-  ],
-  "cities": [
-   "福岡市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2026-12-25"
- },
- {
-  "id": "local-fukuoka-sansedai",
-  "name": "【福岡市】三世代同居・近居住替え支援事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "moving"
-  ],
-  "summary": "同居・近居のために市内へ転居する子育て世帯・親世帯の費用を支援する。",
-  "amountText": "金額は条件で変わります",
-  "caution": "令和8年4月1日以降の転居が対象。",
-  "agency": "福岡市",
-  "officialUrl": "https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/life/sansedaisumikae.html",
-  "window": "福岡市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "福岡県"
-  ],
-  "cities": [
-   "福岡市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-fukuoka-energy",
-  "name": "【福岡市】住宅用エネルギーシステム導入支援事業",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "reform"
-  ],
-  "summary": "自家消費型の住宅用エネルギーシステムの設置費の一部を助成する。",
-  "amountText": "金額は設備で変わります",
-  "caution": "対象設備と要件は公式ページで確認する。",
-  "agency": "福岡市",
-  "officialUrl": "https://www.city.fukuoka.lg.jp/kankyo/j-suishin/hp/energy-system_reiwa.html",
-  "window": "福岡市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "福岡県"
-  ],
-  "cities": [
-   "福岡市"
-  ],
-  "collectedAt": "2026-12-19"
- },
- {
-  "id": "local-kumamoto-chuko",
-  "name": "【熊本市】中古住宅購入補助金（移住者・転居者向け）",
-  "audience": "individual",
-  "level": "municipality",
-  "purposes": [
-   "housing_new",
-   "moving"
-  ],
-  "summary": "県外からの移住者と、居住誘導区域内へ転居する子育て世帯・若者夫婦世帯の中古住宅購入費を補助する。",
-  "amountText": "最大50万円",
-  "caution": "売買契約の前に交付決定が必要。約20件の先着順で、残りわずか。",
-  "agency": "熊本市",
-  "officialUrl": "https://www.city.kumamoto.jp/kiji00328017/index.html",
-  "window": "熊本市の担当課（公式ページに記載）",
-  "verifiedAt": null,
-  "prefs": [
-   "熊本県"
-  ],
-  "cities": [
-   "熊本市"
-  ],
-  "collectedAt": "2026-12-19",
-  "deadline": "2026-12-25"
- }
+  {
+    "id": "local-yokohama-dannetsu",
+    "name": "【横浜市】既存住宅断熱改修補助",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "戸建ての既存住宅を断熱改修し、市内に定住する人に工事費を補助する。",
+    "amountText": "子育て世帯の住替えは最大150万円",
+    "caution": "個人は直接申請できない。登録事業者が申請する。国の窓リノベ・給湯省エネと併用できる。",
+    "agency": "横浜市",
+    "officialUrl": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/jutaku/sien/shoene/event/r8kizondannetuhojo.html",
+    "window": "横浜市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "神奈川県"
+    ],
+    "cities": [
+      "横浜市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-01-31",
+    "basis": "最終締切 2027年1月31日（横浜市公式ページ。2026年12月20日に利用者が照合）",
+    "basisUrl": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/jutaku/sien/shoene/event/r8kizondannetuhojo.html",
+    "checkedAt": "2026-12-20"
+  },
+  {
+    "id": "local-yokohama-akiya",
+    "name": "【横浜市】空家を活用した子育て世代転入・定住促進補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new",
+      "moving"
+    ],
+    "summary": "市内の空家を購入して転居する子育て世代に、購入費の一部を補助する。",
+    "amountText": "購入費の半額、または基礎額100万円＋加算額の小さい方",
+    "caution": "令和8年度の交付申請期限（11月27日）は過ぎた。次年度の実施は市に確認が必要。",
+    "agency": "横浜市",
+    "officialUrl": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/jutaku/sien/akiya/akiyatennyuuteijyuu.html",
+    "window": "横浜市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "神奈川県"
+    ],
+    "cities": [
+      "横浜市"
+    ],
+    "collectedAt": "2026-12-19",
+    "status": "ended"
+  },
+  {
+    "id": "local-sapporo-eco",
+    "name": "【札幌市】住宅エコリフォーム補助制度",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "省エネ改修・バリアフリー改修の費用の一部を補助する。",
+    "amountText": "上限50万円、補助率 10%",
+    "caution": "令和8年度の受付は予算上限に達して終了した。",
+    "agency": "札幌市",
+    "officialUrl": "https://www.city.sapporo.jp/s098/28517.html",
+    "window": "札幌市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "北海道"
+    ],
+    "cities": [
+      "札幌市"
+    ],
+    "collectedAt": "2026-12-19",
+    "status": "ended"
+  },
+  {
+    "id": "local-sapporo-jisedai",
+    "name": "【札幌市】札幌版次世代住宅補助",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new"
+    ],
+    "summary": "断熱性能が上位等級（プラチナ・ゴールド）の住宅を新築する人に建築費を補助する。",
+    "amountText": "金額は等級で変わります",
+    "caution": "登録申請は締切済み。交付申請は登録済みの人が対象。",
+    "agency": "札幌市",
+    "officialUrl": "https://www.city.sapporo.jp/toshi/jutaku/10shien/zisedai/zisedaihojo.html",
+    "window": "札幌市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "北海道"
+    ],
+    "cities": [
+      "札幌市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-03-05"
+  },
+  {
+    "id": "local-sapporo-taishin",
+    "name": "【札幌市】木造住宅耐震改修工事等補助",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "木造住宅の耐震改修工事の費用を補助する。",
+    "amountText": "金額は工事内容で変わります",
+    "caution": "市税の滞納がないことが条件。",
+    "agency": "札幌市",
+    "officialUrl": "https://www.city.sapporo.jp/s102/24238.html",
+    "window": "札幌市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "北海道"
+    ],
+    "cities": [
+      "札幌市"
+    ],
+    "collectedAt": "2026-12-19",
+    "status": "ended",
+    "lastDeadline": "2026-09-11",
+    "deadline": null,
+    "basis": "令和8年度の受付は2026年9月11日で終了（札幌市公式ページ。2026年12月20日に利用者が照合）",
+    "basisUrl": "https://www.city.sapporo.jp/s102/24238.html",
+    "checkedAt": "2026-12-20"
+  },
+  {
+    "id": "local-sendai-zentai",
+    "name": "【仙台市】せんだい健幸省エネ住宅補助金（全体改修）",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "既存住宅の断熱性能を高める改修工事に補助する。",
+    "amountText": "上限120万円",
+    "caution": "令和8年度の申請（12月15日まで）は終了した。国の補助金と併用できないものが多い。",
+    "agency": "仙台市",
+    "officialUrl": "https://www.city.sendai.jp/ondanka/kodannetsu/zentaikaishuhojo.html",
+    "window": "仙台市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "宮城県"
+    ],
+    "cities": [
+      "仙台市"
+    ],
+    "collectedAt": "2026-12-19",
+    "status": "ended"
+  },
+  {
+    "id": "local-sendai-shinchiku",
+    "name": "【仙台市】せんだい健幸省エネ住宅補助金（新築）",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new"
+    ],
+    "summary": "ZEH水準などを満たす新築住宅の取得に補助する。",
+    "amountText": "金額は性能で変わります",
+    "caution": "令和8年度の申請（12月15日まで）は終了した。引き渡し前の交付決定が必要。",
+    "agency": "仙台市",
+    "officialUrl": "https://www.city.sendai.jp/ondanka/kodannetsu/sintikuhozyo.html",
+    "window": "仙台市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "宮城県"
+    ],
+    "cities": [
+      "仙台市"
+    ],
+    "collectedAt": "2026-12-19",
+    "status": "ended"
+  },
+  {
+    "id": "local-sendai-sumikae",
+    "name": "【仙台市】若年・子育て世帯住み替え支援事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "moving",
+      "housing_new"
+    ],
+    "summary": "若年・子育て世帯の住み替えにかかる費用を補助する。",
+    "amountText": "金額は条件で変わります",
+    "caution": "通常型の第2回は令和9年1月8日まで。国の子育て向け住宅支援事業とは併用できない。",
+    "agency": "仙台市",
+    "officialUrl": "https://www.city.sendai.jp/jutakutaisaku/kosodate/shien.html",
+    "window": "仙台市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "宮城県"
+    ],
+    "cities": [
+      "仙台市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-01-08"
+  },
+  {
+    "id": "local-sendai-kekkon",
+    "name": "【仙台市】結婚新生活支援事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "marriage_child",
+      "moving"
+    ],
+    "summary": "令和8年中に婚姻した夫婦の家賃・住宅購入費・リフォーム費・引越費用を補助する。",
+    "amountText": "夫婦とも29歳以下は上限60万円",
+    "caution": "所得と年齢の要件がある。住民登録が市内にあることが条件。",
+    "agency": "仙台市",
+    "officialUrl": "https://www.city.sendai.jp/kodomo-wakamonokikaku/wakamono/kekkonsinseikatu.html",
+    "window": "仙台市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "宮城県"
+    ],
+    "cities": [
+      "仙台市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2026-12-31",
+    "conditionalDeadlines": [
+      {
+        "condition": "2026年12月に婚姻した世帯",
+        "deadline": "2027-01-31"
+      }
+    ],
+    "basis": "原則 2026年12月31日締切。12月に婚姻した世帯は2027年1月31日（仙台市公式ページ。2026年12月20日に利用者が照合）",
+    "basisUrl": "https://www.city.sendai.jp/kodomo-wakamonokikaku/wakamono/kekkonsinseikatu.html",
+    "checkedAt": "2026-12-20"
+  },
+  {
+    "id": "local-saitama-shoene",
+    "name": "【さいたま市】省エネ・断熱住宅普及促進補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform",
+      "housing_new"
+    ],
+    "summary": "新築のZEH、高効率給湯機、断熱改修の費用を補助する。",
+    "amountText": "上限30万円（設備で変わる）",
+    "caution": "断熱改修は受付終了。高効率給湯機は抽選。先着順で予算がなくなり次第終了。",
+    "agency": "さいたま市",
+    "officialUrl": "https://www.city.saitama.lg.jp/001/009/015/010/002/p119491.html",
+    "window": "さいたま市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "埼玉県"
+    ],
+    "cities": [
+      "さいたま市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-chiba-danchi",
+    "name": "【千葉市】団地住替え支援事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "moving",
+      "reform",
+      "marriage_child"
+    ],
+    "summary": "子育て世帯・新婚世帯が市内の高経年住宅団地へ転居するとき、住居費・引越費用・リフォーム費を補助する。",
+    "amountText": "最大30万円（夫婦とも29歳以下は最大60万円）",
+    "caution": "対象の団地が決まっている。予算に達した時点で終了。",
+    "agency": "千葉市",
+    "officialUrl": "https://www.city.chiba.jp/toshi/kenchiku/jutakuseisaku/kosodatesetaisumikaeshien.html",
+    "window": "千葉市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "千葉県"
+    ],
+    "cities": [
+      "千葉市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-02-28"
+  },
+  {
+    "id": "local-chiba-taishin",
+    "name": "【千葉市】木造住宅耐震改修費補助",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "平成12年5月31日以前の基準で建てた木造住宅の耐震改修工事費を補助する。",
+    "amountText": "工事費の5分の4、上限115万円",
+    "caution": "消費税は対象外。",
+    "agency": "千葉市",
+    "officialUrl": "https://www.city.chiba.jp/toshi/kenchiku/shido/03_kaisyu.html",
+    "window": "千葉市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "千葉県"
+    ],
+    "cities": [
+      "千葉市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-kawasaki-taiyoko",
+    "name": "【川崎市】太陽光発電設備等設置費補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform",
+      "housing_new"
+    ],
+    "summary": "市内の個人住宅に太陽光発電・蓄電池・ZEHなどを新たに設置する人に補助する。",
+    "amountText": "金額は設備で変わります",
+    "caution": "電子申請。予算額に達した時点で締め切る。",
+    "agency": "川崎市",
+    "officialUrl": "https://www.city.kawasaki.jp/300/cmsfiles/contents/0000185/185300/260424_sinsei_tebiki_kojin.pdf",
+    "window": "川崎市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "神奈川県"
+    ],
+    "cities": [
+      "川崎市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2026-12-28"
+  },
+  {
+    "id": "local-niigata-kenko",
+    "name": "【新潟市】健幸すまいリフォーム助成事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "バリアフリー・省エネ・子育て対応のリフォーム工事に助成する。",
+    "amountText": "上限10万円",
+    "caution": "先着順。窓の断熱改修など一部の工事は子育て世帯だけが申請できる。",
+    "agency": "新潟市",
+    "officialUrl": "https://www.city.niigata.lg.jp/kurashi/jyutaku/jukankyo/yushi_josei/kenkosumai_r8.files/R8kenko-chirashi.pdf",
+    "window": "新潟市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "新潟県"
+    ],
+    "cities": [
+      "新潟市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-niigata-saiene",
+    "name": "【新潟市】住宅用再生可能エネルギー等導入促進事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "住宅に太陽光発電や蓄電池を設置する個人に補助する。",
+    "amountText": "太陽光は1kWあたり2万円で最大10万円、蓄電池は最大10万円",
+    "caution": "国の補助金と併用できる。",
+    "agency": "新潟市",
+    "officialUrl": "https://www.city.niigata.lg.jp/kurashi/kankyo/datutanso/shien/saiene2026.files/tirashi_R8-2.pdf",
+    "window": "新潟市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "新潟県"
+    ],
+    "cities": [
+      "新潟市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-hamamatsu-hamalife",
+    "name": "【浜松市】ハマライフ住宅取得費等助成事業費補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "moving",
+      "housing_new",
+      "reform"
+    ],
+    "summary": "市外から移住する人の住宅取得・リフォーム・引越費用を補助する。",
+    "amountText": "最大100万円",
+    "caution": "移住から2年以内、世帯所得1,000万円以下などの要件がある。",
+    "agency": "浜松市",
+    "officialUrl": "https://www.city.hamamatsu.shizuoka.jp/hamalife/oshirase/hamalifejyutakusyutokuhitouhojyokin.html",
+    "window": "浜松市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "静岡県"
+    ],
+    "cities": [
+      "浜松市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-02-26"
+  },
+  {
+    "id": "local-hamamatsu-machinaka",
+    "name": "【浜松市】まちなか定住促進・子育て応援環境づくり補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new",
+      "reform"
+    ],
+    "summary": "新たにまちなかに住む人・多世帯で住む人の新築・取得・改修費に上乗せで補助する。",
+    "amountText": "金額は条件で変わります",
+    "caution": "ハマライフ補助などの交付決定を受けた人が対象。先着順。",
+    "agency": "浜松市",
+    "officialUrl": "https://www.city.hamamatsu.shizuoka.jp/jutaku/matinaka_kosodate.html",
+    "window": "浜松市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "静岡県"
+    ],
+    "cities": [
+      "浜松市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-hamamatsu-smart",
+    "name": "【浜松市】創エネ・省エネ・蓄エネ型住宅推進事業費補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "家庭用蓄電池などの省エネ設備の設置に補助する。",
+    "amountText": "金額は設備で変わります",
+    "caution": "設置後に申請する。",
+    "agency": "浜松市",
+    "officialUrl": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/smart_hojyo/hojokin.html",
+    "window": "浜松市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "静岡県"
+    ],
+    "cities": [
+      "浜松市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-03-15"
+  },
+  {
+    "id": "local-nagoya-datsutanso",
+    "name": "【名古屋市】住宅等の脱炭素化促進補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform",
+      "housing_new"
+    ],
+    "summary": "断熱窓改修、蓄電システム、ZEH・GX志向型住宅などに補助する。",
+    "amountText": "断熱窓改修は上限10万円",
+    "caution": "令和8年度から工事完了後の申請に変わった。先着順。",
+    "agency": "名古屋市",
+    "officialUrl": "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/012/445/r8mado_tebiki0703.pdf",
+    "window": "名古屋市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "愛知県"
+    ],
+    "cities": [
+      "名古屋市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-02-12"
+  },
+  {
+    "id": "local-kyoto-ouenkin",
+    "name": "【京都市】京都安心すまい応援金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new",
+      "reform",
+      "moving"
+    ],
+    "summary": "未就学の子どもがいる世帯が既存住宅を購入しリフォームするとき、費用を補助する。",
+    "amountText": "最大200万円（基本額100万円＋加算）",
+    "caution": "築5年以上・購入価格500万円以上の既存住宅が対象。リフォームは市内事業者の施工が条件。",
+    "agency": "京都市",
+    "officialUrl": "https://www.city.kyoto.lg.jp/tokei/cmsfiles/contents/0000330/330039/ouenkin_r8.pdf",
+    "window": "京都市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "京都府"
+    ],
+    "cities": [
+      "京都市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-osaka-rishi",
+    "name": "【大阪市】新婚・子育て世帯向け分譲住宅購入融資利子補給制度",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new",
+      "marriage_child"
+    ],
+    "summary": "市内で初めて分譲住宅を買う新婚世帯・子育て世帯の住宅ローン利子を補給する。",
+    "amountText": "金額は融資額で変わります",
+    "caution": "新婚世帯は夫婦とも40歳未満。予算の範囲内で先着順。",
+    "agency": "大阪市",
+    "officialUrl": "https://www.city.osaka.lg.jp/toshiseibi/cmsfiles/contents/0000110/110240/R8.08.03_leaf.pdf",
+    "window": "大阪市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "大阪府"
+    ],
+    "cities": [
+      "大阪市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-osaka-akiya",
+    "name": "【大阪市】空家利活用改修補助事業（住宅再生型）",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "空き家の性能向上に資する改修工事費を補助する。",
+    "amountText": "上限75万円、補助率 2分の1",
+    "caution": "区分で締切が違う。一部の区分は12月15日で締め切った。",
+    "agency": "大阪市",
+    "officialUrl": "https://www.city.osaka.lg.jp/toshiseibi/cmsfiles/contents/0000470/470652/R8_akiyaleaf.pdf",
+    "window": "大阪市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "大阪府"
+    ],
+    "cities": [
+      "大阪市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2026-12-28"
+  },
+  {
+    "id": "local-sakai-teiju",
+    "name": "【堺市】子育て世帯等空き家活用定住支援事業補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new",
+      "moving"
+    ],
+    "summary": "市内の空き家を購入し、市外から転入した子育て世帯などに購入費の一部を補助する。",
+    "amountText": "金額は条件で変わります",
+    "caution": "予算がなくなり次第終了。",
+    "agency": "堺市",
+    "officialUrl": "https://www.city.sakai.lg.jp/kurashi/jutaku/jutaku/akiya_rikatsuyou/teiju_hojo.html",
+    "window": "堺市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "大阪府"
+    ],
+    "cities": [
+      "堺市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-01-29"
+  },
+  {
+    "id": "local-sakai-smart",
+    "name": "【堺市】スマートハウス化支援事業補助金",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform",
+      "housing_new"
+    ],
+    "summary": "太陽光発電、ZEH、エコキュートなどの導入に補助する。",
+    "amountText": "金額は設備で変わります",
+    "caution": "先着順。予算額に達した時点で終了。",
+    "agency": "堺市",
+    "officialUrl": "https://www.city.sakai.lg.jp/kurashi/gomi/ondanka/smarthouse/sumarthouse/",
+    "window": "堺市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "大阪府"
+    ],
+    "cities": [
+      "堺市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-kobe-oyako",
+    "name": "【神戸市】親・子世帯の近居・同居住み替え助成",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "moving"
+    ],
+    "summary": "親世帯と子世帯が近居・同居するための住み替え費用を助成する。",
+    "amountText": "子世帯が市外から転入は20万円、それ以外は10万円",
+    "caution": "住民票の異動後に申請する。予算に達し次第終了。",
+    "agency": "神戸市",
+    "officialUrl": "https://www.city.kobe.lg.jp/a01110/kurashi/sumai/jutaku/information/shinkonportal/index.html",
+    "window": "神戸市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "兵庫県"
+    ],
+    "cities": [
+      "神戸市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-okayama-smart",
+    "name": "【岡山市】住宅用スマートエネルギー導入促進補助事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform",
+      "housing_new"
+    ],
+    "summary": "太陽光発電、蓄電池、窓断熱、V2Hなどの導入に補助する。",
+    "amountText": "金額は機器で変わります",
+    "caution": "太陽光と蓄電池は「あっ晴れ岡山エコクラブ」への入会が条件。",
+    "agency": "岡山市",
+    "officialUrl": "https://www.city.okayama.jp/ondankataisaku/0000042045.html",
+    "window": "岡山市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "岡山県"
+    ],
+    "cities": [
+      "岡山市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2027-02-28"
+  },
+  {
+    "id": "local-kitakyushu-taishin",
+    "name": "【北九州市】木造住宅の耐震補強・省エネ改修補助",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "木造住宅の耐震補強工事と省エネ改修工事の費用を補助する。",
+    "amountText": "最大140万6千円",
+    "caution": "事前相談が必須。先着順で予算上限に達し次第終了。",
+    "agency": "北九州市",
+    "officialUrl": "https://www.city.kitakyushu.lg.jp/ken-to/06700117.html",
+    "window": "北九州市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "福岡県"
+    ],
+    "cities": [
+      "北九州市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-fukuoka-hikkoshi",
+    "name": "【福岡市】子育て世帯市内引越し応援事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "moving",
+      "housing_new",
+      "marriage_child"
+    ],
+    "summary": "市内で転居する子育て世帯の住宅取得費・家賃・引越し費用を支援する。",
+    "amountText": "最大120万円",
+    "caution": "令和8年度の交付申請は12月25日で受付を終了する。窓口相談は事前予約が必要。",
+    "agency": "福岡市",
+    "officialUrl": "https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/life/kosodatehikkoshi.html",
+    "window": "福岡市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "福岡県"
+    ],
+    "cities": [
+      "福岡市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2026-12-25"
+  },
+  {
+    "id": "local-fukuoka-sansedai",
+    "name": "【福岡市】三世代同居・近居住替え支援事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "moving"
+    ],
+    "summary": "同居・近居のために市内へ転居する子育て世帯・親世帯の費用を支援する。",
+    "amountText": "金額は条件で変わります",
+    "caution": "令和8年4月1日以降の転居が対象。",
+    "agency": "福岡市",
+    "officialUrl": "https://www.city.fukuoka.lg.jp/jutaku-toshi/jigyochosei/life/sansedaisumikae.html",
+    "window": "福岡市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "福岡県"
+    ],
+    "cities": [
+      "福岡市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-fukuoka-energy",
+    "name": "【福岡市】住宅用エネルギーシステム導入支援事業",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "reform"
+    ],
+    "summary": "自家消費型の住宅用エネルギーシステムの設置費の一部を助成する。",
+    "amountText": "金額は設備で変わります",
+    "caution": "対象設備と要件は公式ページで確認する。",
+    "agency": "福岡市",
+    "officialUrl": "https://www.city.fukuoka.lg.jp/kankyo/j-suishin/hp/energy-system_reiwa.html",
+    "window": "福岡市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "福岡県"
+    ],
+    "cities": [
+      "福岡市"
+    ],
+    "collectedAt": "2026-12-19"
+  },
+  {
+    "id": "local-kumamoto-chuko",
+    "name": "【熊本市】中古住宅購入補助金（移住者・転居者向け）",
+    "audience": "individual",
+    "level": "municipality",
+    "purposes": [
+      "housing_new",
+      "moving"
+    ],
+    "summary": "県外からの移住者と、居住誘導区域内へ転居する子育て世帯・若者夫婦世帯の中古住宅購入費を補助する。",
+    "amountText": "最大50万円",
+    "caution": "売買契約の前に交付決定が必要。約20件の先着順で、残りわずか。",
+    "agency": "熊本市",
+    "officialUrl": "https://www.city.kumamoto.jp/kiji00328017/index.html",
+    "window": "熊本市の担当課（公式ページに記載）",
+    "verifiedAt": null,
+    "prefs": [
+      "熊本県"
+    ],
+    "cities": [
+      "熊本市"
+    ],
+    "collectedAt": "2026-12-19",
+    "deadline": "2026-12-25"
+  }
 ]

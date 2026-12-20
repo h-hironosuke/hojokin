@@ -3,8 +3,9 @@ import { AREAS } from "./areas.ts";
 import { programs } from "./catalog.ts";
 import { INDUSTRIES, USES, type Query, type Status } from "./taxonomy.ts";
 import type { Program } from "./types.ts";
+import { judge } from "./status.ts";
 
-export type Item = Program & { stat: Status; amountMax: number | null; uses: string[]; industries: string[]; posted: string; tags: string[] };
+export type Item = Program & { stat: Status; basis: string; amountMax: number | null; uses: string[]; industries: string[]; posted: string; tags: string[] };
 
 const today = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
@@ -21,8 +22,6 @@ export function amountMaxOf(text?: string | null): number | null {
 const dedupeKey = (p: Program) => p.name.replace(/【[^】]*】|\s/g, "");
 
 // 名前に出る「受付終了」「申請開始は…から」と、制度でないページ（様式・お知らせ）を扱う
-const ENDED_NAME = /受付終了|募集終了|受付を終了|終了しました|締め切りました/;
-const UPCOMING_NAME = /申請開始は|受付開始は|から受付|受付予定|募集予定/;
 const NOT_PROGRAM = /届出書|申請書$|様式|方法が変わ|変更について|のお知らせ$|Q&A|よくある質問/;
 const SITE_SUFFIX = /\s*[：:|｜\-－]\s*[^：:|｜]*(公式ウェブサイト|公式ホームページ|ホームページ|公式サイト)\s*$/;
 
@@ -33,12 +32,7 @@ export function isProgramPage(p: Program): boolean {
 function enrich(raw: Program, now: string): Item {
   const p = { ...raw, name: raw.name.replace(SITE_SUFFIX, "") };
   const text = `${p.name} ${p.summary ?? ""}`;
-  const stat: Status =
-    p.status === "ended" || (p.deadline && p.deadline < now) || ENDED_NAME.test(p.name)
-      ? "ended"
-      : (p.startAt && p.startAt > now) || UPCOMING_NAME.test(p.name)
-        ? "upcoming"
-        : "open";
+  const { stat, basis } = judge(p, now);
   const uses = USES.filter((u) => u.rx.test(text)).map((u) => u.id);
   if (p.audience === "individual") uses.push("individual");
   const industries = p.audience === "business" ? INDUSTRIES.filter((u) => u.rx.test(text)).map((u) => u.id) : [];
@@ -46,6 +40,7 @@ function enrich(raw: Program, now: string): Item {
   return {
     ...p,
     stat,
+    basis,
     amountMax: amountMaxOf(p.amountText),
     uses,
     industries,
@@ -110,7 +105,9 @@ export function search(q: Query) {
     updated: (a, b) => (b.fetchedAt ?? b.collectedAt ?? "").localeCompare(a.fetchedAt ?? a.collectedAt ?? ""),
   };
   // 地域を選んだときは、その地域の補助金を先に並べる
-  hit.sort((a, b) => (q.pref ? local(a) - local(b) : 0) || cmp[q.sort](a, b));
+  // 根拠のある制度（公募中・予定・常設）を、受付状況不明より先に並べる
+  const sure = (p: Item) => (p.stat === "unknown" || p.stat === "ended" ? 1 : 0);
+  hit.sort((a, b) => sure(a) - sure(b) || (q.pref ? local(a) - local(b) : 0) || cmp[q.sort](a, b));
   return { total: hit.length, all: items().length, page: q.page, pages: Math.max(1, Math.ceil(hit.length / PER_PAGE)), items: hit.slice((q.page - 1) * PER_PAGE, q.page * PER_PAGE) };
 }
 
@@ -118,7 +115,7 @@ export const latest = (n: number) => items().filter((p) => p.stat === "open").so
 
 /** 都道府県ごとの受付中・予定の件数（その県の地域補助金 + 全国の補助金）。 */
 export function prefCounts(): Record<string, number> {
-  const live = items().filter((p) => p.stat !== "ended");
+  const live = items().filter((p) => p.stat === "open" || p.stat === "upcoming" || p.stat === "standing");
   const national = live.filter((p) => p.level === "national").length;
   const out: Record<string, number> = {};
   for (const p of live) if (p.level !== "national") for (const pref of p.prefs ?? []) out[pref] = (out[pref] ?? 0) + 1;

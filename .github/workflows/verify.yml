@@ -1,0 +1,49 @@
+name: 公式ページとの照合用の証拠を集める
+
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "verify_official.py の引数（抽出）"
+        default: "--random 120"
+        required: false
+      links_all:
+        description: "全公式リンクの死活確認も行う"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抽出した制度の公式ページを取得して証拠を保存
+        continue-on-error: true
+        env:
+          VERIFY_ARGS: ${{ inputs.args }}
+        run: python3 scripts/verify_official.py $VERIFY_ARGS
+      - name: 全公式リンクの死活確認
+        if: ${{ inputs.links_all }}
+        continue-on-error: true
+        timeout-minutes: 80
+        run: python3 scripts/verify_official.py --links-all
+      - name: 変更があればコミットする
+        run: |
+          git add data/verify/*.json 2>/dev/null || exit 0
+          if git diff --cached --quiet -- data/verify; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update verification evidence" -- data/verify
+          git pull --rebase
+          git push
