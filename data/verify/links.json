@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-20T20:23:39+09:00",
+ "total": 11089,
+ "uniqueUrls": 11076,
+ "ok": 9748,
+ "broken": 19,
+ "skippedRobots": 1322,
+ "by_reason": {
+  "robots_disallow": 1322,
+  "http_404": 12,
+  "http_503": 5,
+  "http_502": 1,
+  "timeout": 1
+ },
+ "broken_items": [
+  {
+   "id": "lc-0a9d6f7dece1",
+   "file": "crawled",
+   "name": "【新見市】介護職員等定着奨励金給付制度",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/32021",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-116146f8123c",
+   "file": "crawled",
+   "name": "【新見市】雇用・労働助成制度",
+   "url": "https://www.city.niimi.okayama.jp/business/business_detail/index/23",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-1fd0caaee1bd",
+   "file": "crawled",
+   "name": "【新見市】子育て支援金",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/1027",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-23e8e005652c",
+   "file": "crawled",
+   "name": "【新見市】空き家の購入・改修・家財整理の経費を助成（空き家活用推進事業補助金）",
+   "url": "https://www.city.niimi.okayama.jp/gyosei/gyosei_detail/index/35",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-26615d6760b8",
+   "file": "crawled",
+   "name": "【新見市】子育て支援医療費助成制度の対象年齢を18歳までに拡大しました",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/11847",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-4cd9fef8562f",
+   "file": "crawled",
+   "name": "【新見市】個人用・事業者用 脱炭素化促進事業補助金",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/42161",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-77bd448c7d26",
+   "file": "crawled",
+   "name": "新見市創業・事業承継支援事業補助金",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/1294",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-ce46f9aad3a8",
+   "file": "crawled",
+   "name": "新見市結婚新生活支援事業補助金",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/25689",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-def0db25252f",
+   "file": "crawled",
+   "name": "新見市妊娠・出産応援給付金支給事業",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/38055",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-ed6eca836d0b",
+   "file": "crawled",
+   "name": "新見市難聴高齢者補聴器購入費助成事業",
+   "url": "https://www.city.niimi.okayama.jp/kurashi/kurashi_detail/index/37948",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-f810f1292426",
+   "file": "crawled",
+   "name": "【新見市】資格取得費支援補助金",
+   "url": "https://www.city.niimi.okayama.jp/business/business_detail/index/226",
+   "reason": "http_404"
+  },
+  {
+   "id": "local-kawasaki-taiyoko",
+   "file": "local",
+   "name": "【川崎市】太陽光発電設備等設置費補助金",
+   "url": "https://www.city.kawasaki.jp/300/cmsfiles/contents/0000185/185300/260424_sinsei_tebiki_kojin.pdf",
+   "reason": "http_404"
+  },
+  {
+   "id": "lc-d9d828e1c3a9",
+   "file": "crawled",
+   "name": "【斑鳩町】子ども医療費助成制度",
+   "url": "https://www.town.ikaruga.nara.jp/0000000036.html",
+   "reason": "http_502"
+  },
+  {
+   "id": "hosoku-kyufu",
+   "file": "programs",
+   "name": "特定入所者介護サービス費（補足給付）",
+   "url": "https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html",
+   "reason": "http_503"
+  },
+  {
+   "id": "kaigo-jutaku-kaishu",
+   "file": "programs",
+   "name": "介護保険の住宅改修費",
+   "url": "https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html",
+   "reason": "http_503"
+  },
+  {
+   "id": "kogaku-kaigo",
+   "file": "programs",
+   "name": "高額介護サービス費",
+   "url": "https://www.kaigokensaku.mhlw.go.jp/commentary/fee.html",
+   "reason": "http_503"
+  },
+  {
+   "id": "lc-739c544e6e6e",
+   "file": "crawled",
+   "name": "熊野市企業立地促進雇用創出奨励金",
+   "url": "https://www.city.kumano.lg.jp/life/?content=697",
+   "reason": "http_503"
+  },
+  {
+   "id": "lc-df56164b5750",
+   "file": "crawled",
+   "name": "【熊野市】保育所広域入所保護者負担金軽減補助金",
+   "url": "https://www.city.kumano.lg.jp/childcare/?content=503",
+   "reason": "http_503"
+  },
+  {
+   "id": "lc-25e8e7b5dba9",
+   "file": "crawled",
+   "name": "【加賀市】ひとり親家庭医療費助成を受けるには(更新手続き)",
+   "url": "https://www.city.kaga.ishikawa.jp/kosodate_kyoiku/hitorioyakatei/3970.html",
+   "reason": "timeout"
+  }
+ ]
+}
