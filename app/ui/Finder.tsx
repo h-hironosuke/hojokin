@@ -7,6 +7,7 @@ import { Icon } from "./Icon";
 import { LeadForm } from "./LeadForm";
 import { Offers } from "./Offers";
 import { ProgramCard, ProgramTile } from "./ProgramCard";
+import { GOAL_LABEL, GOALS, goalFits, SIZE_OPTIONS, sizeFits } from "@/lib/goals";
 
 const PAGE = 10;
 const SHELF = 14;
@@ -177,12 +178,25 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
 
   const [scope, setScope] = useState<"all" | "local" | "national">("all");
   const [shown, setShown] = useState(PAGE);
+  const [goal, setGoal] = useState<string | null>(null);
+  const [size, setSize] = useState<string | null>(null);
   useEffect(() => {
     setScope("all");
     setShown(PAGE);
+    setGoal(null);
   }, [audience, region, purpose]);
-  const list = result ? (scope === "all" ? result.all : result.all.filter((p) => (p.level === "national") === (scope === "national"))) : [];
-  const openCount = result ? result.all.filter((p) => p.status !== "ended").length : 0;
+  // 同じ名前の補助金は1件にまとめ、やりたいこと・従業員数で絞る
+  const base = useMemo(() => {
+    if (!result) return [];
+    const names = new Set<string>();
+    return result.all.filter((p) => !names.has(p.name) && names.add(p.name));
+  }, [result]);
+  const fits = (p: Program, g = goal, z = size) => (!g || !purpose || goalFits(purpose, g, p)) && (!z || audience !== "business" || sizeFits(z, p));
+  const narrowed = base.filter((p) => fits(p));
+  const list = scope === "all" ? narrowed : narrowed.filter((p) => (p.level === "national") === (scope === "national"));
+  const goals = purpose && audience === "business" ? Object.keys(GOALS[purpose] ?? {}).map((g) => [g, base.filter((p) => fits(p, g)).length] as const).filter(([, n]) => n > 0) : [];
+  const sizes = audience === "business" ? SIZE_OPTIONS.map((z) => [z, base.filter((p) => fits(p, goal, z)).length] as const) : [];
+  const openCount = narrowed.filter((p) => p.status !== "ended").length;
 
   function choosePurpose(id: string) {
     setPurpose(id);
@@ -302,11 +316,11 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
             <h2>
               <span className="results-where">{where}</span>
               「{purposeById(purpose)!.label}」に使える補助金・給付金
-              <strong>{openCount}</strong>件{result.all.length > openCount && <small>（ほか受付終了 {result.all.length - openCount}件）</small>}
+              <strong>{openCount}</strong>件{narrowed.length > openCount && <small>（ほか受付終了 {narrowed.length - openCount}件）</small>}
             </h2>
             <div className="chips" role="group" aria-label="絞り込み">
               {result.local > 0 &&
-                ([["all", `すべて ${result.all.length}`], ["local", `地域限定 ${result.local}`], ["national", `全国共通 ${result.national}`]] as const).map(([k, label]) => (
+                ([["all", `すべて ${narrowed.length}`], ["local", `地域限定 ${narrowed.filter((p) => p.level !== "national").length}`], ["national", `全国共通 ${narrowed.filter((p) => p.level === "national").length}`]] as const).map(([k, label]) => (
                   <button key={k} type="button" aria-pressed={scope === k} onClick={() => { setScope(k); setShown(PAGE); }}>
                     {label}
                   </button>
@@ -316,6 +330,40 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
               </button>
             </div>
           </div>
+          {(goals.length > 0 || sizes.length > 0) && (
+            <div className="narrow" role="group" aria-label="条件で絞り込む">
+              {goals.length > 0 && (
+                <div className="narrow-row">
+                  <p className="narrow-q">{GOAL_LABEL[purpose]}</p>
+                  <div className="chips">
+                    {goals.map(([g, n]) => (
+                      <button key={g} type="button" aria-pressed={goal === g} onClick={() => { setGoal(goal === g ? null : g); setShown(PAGE); }}>
+                        {g} <span className="chip-n">{n}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {sizes.length > 0 && (
+                <div className="narrow-row">
+                  <p className="narrow-q">従業員数はどれに近いですか。</p>
+                  <div className="chips">
+                    {sizes.map(([z, n]) => (
+                      <button key={z} type="button" aria-pressed={size === z} onClick={() => { setSize(size === z ? null : z); setShown(PAGE); }}>
+                        {z} <span className="chip-n">{n}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {(goal || size) && (
+                <p className="narrow-result">
+                  {base.length}件から<b>{narrowed.length}件</b>に絞りました。
+                  <button type="button" className="linkish" onClick={() => { setGoal(null); setSize(null); }}>条件を外す</button>
+                </p>
+              )}
+            </div>
+          )}
           {!region && (
             <div className="notice">
               <p>

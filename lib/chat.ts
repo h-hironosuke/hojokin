@@ -2,6 +2,7 @@ import { offersFor, purposeById, purposes, purposesFor, REGION_QUICK, searchProg
 import { detectCities, detectPref, municipalities, prefNames } from "./region.ts";
 import type { Audience, Offer, Program } from "./types.ts";
 import { amountLabel } from "./amount.ts";
+import { GOAL_LABEL, GOALS, SIZE_OPTIONS, sizeFits, text } from "./goals.ts";
 
 export type ChatState = {
   audience?: Audience;
@@ -26,39 +27,6 @@ export type ChatReply = {
 /** filter は答えに合う補助金だけを残す。全部落ちるときは絞らない。 */
 type Followup = { id: string; purposes: string[] | "business"; question: string; options: string[]; note: (answer: string) => string; filter?: (answer: string, p: Program) => boolean };
 
-const text = (p: Program) => `${p.name} ${p.summary ?? ""}`;
-// 「やりたいこと」ごとに、名前と要約で照合する語
-const GOALS: Record<string, Record<string, RegExp>> = {
-  employment: {
-    "正社員を新しく採用したい": /採用|雇入|雇い入|トライアル|中途|特定求職者|地域雇用|就職困難|若者|UIJ/,
-    "パート・有期を正社員にしたい": /キャリアアップ|正社員化|正規雇用|無期/,
-    "賃上げしたい": /賃上げ|賃金|業務改善|最低賃金|処遇改善/,
-    "社員に研修を受けさせたい": /研修|人材開発|教育訓練|リスキリング|スキルアップ|育成|人材育成/,
-    "休み・働き方を整えたい": /働き方|労働時間|年休|インターバル|テレワーク|雇用管理|雇用環境|受動喫煙/,
-    "育児・介護と両立させたい": /両立|育児|介護離職|出生時|育休/,
-    "高年齢者・障害者を雇いたい": /65歳|高年齢|障害|難病|発達障害/,
-  },
-  equipment: {
-    "機械・設備を入れたい": /設備|機械|機器|導入|省力化|ものづくり/,
-    "店舗・建物を改装したい": /店舗|改装|改修|空き店舗|リフォーム|施設/,
-    "省エネ・脱炭素の設備": /省エネ|脱炭素|太陽光|蓄電|LED|高効率|再エネ/,
-  },
-  it: {
-    "会計・受発注などのソフト": /IT導入|ソフト|クラウド|会計|受発注|インボイス/,
-    "キャッシュレス・EC": /キャッシュレス|EC|ネット販売|通販|オンライン/,
-    "DX・業務のデジタル化": /DX|デジタル|システム|IoT|AI/,
-  },
-  sales: {
-    "展示会・商談会に出る": /展示会|商談|見本市/,
-    "海外に売りたい": /海外|輸出|インバウンド|外国/,
-    "広告・チラシ・HP": /広告|チラシ|ホームページ|HP|販路開拓|持続化/,
-  },
-  startup: {
-    "これから創業する": /創業|起業|開業|スタートアップ/,
-    "事業を引き継ぐ": /事業承継|引継|M&A|後継/,
-  },
-};
-const GOAL_LABEL: Record<string, string> = { employment: "人について、やりたいことはどれですか。", equipment: "何に使いたいですか。", it: "どんなITを入れたいですか。", sales: "販路の広げ方はどれですか。", startup: "どちらに近いですか。" };
 const goalFollowups: Followup[] = Object.entries(GOALS).map(([pid, g]) => ({
   id: `goal_${pid}`,
   purposes: [pid],
@@ -88,14 +56,14 @@ const FOLLOWUPS: Followup[] = [
     id: "biz_size",
     purposes: "business",
     question: "従業員数はどれに近いですか。",
-    options: ["5人以下", "6〜20人", "21人以上"],
+    options: SIZE_OPTIONS,
     note: (a) =>
       a === "5人以下"
         ? "小規模事業者向けの補助金（持続化補助金など）の対象になる規模です。"
         : a === "6〜20人"
           ? "持続化補助金は、製造業などは20人以下、商業・サービス業は5人以下が対象です。業種で判定が分かれます。"
           : "小規模事業者向けの補助金は対象外になる規模です。中小企業向けの設備投資・雇用系の補助金が中心になります。",
-    filter: (a, p) => a !== "21人以上" || !/小規模事業者|持続化/.test(text(p)),
+    filter: sizeFits,
   },
   {
     id: "timing",
