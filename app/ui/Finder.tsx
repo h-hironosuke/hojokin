@@ -194,7 +194,7 @@ export function Finder({ audience, setAudience, region, setRegion, preset }: Pro
   const fits = (p: Program, g = goal, z = size) => (!g || !purpose || goalFits(purpose, g, p)) && (!z || audience !== "business" || sizeFits(z, p));
   const narrowed = base.filter((p) => fits(p));
   const list = scope === "all" ? narrowed : narrowed.filter((p) => (p.level === "national") === (scope === "national"));
-  const goals = purpose && audience === "business" ? Object.keys(GOALS[purpose] ?? {}).map((g) => [g, base.filter((p) => fits(p, g)).length] as const).filter(([, n]) => n > 0) : [];
+  const goals = purpose ? Object.keys(GOALS[purpose] ?? {}).map((g) => [g, base.filter((p) => fits(p, g)).length] as const).filter(([, n]) => n > 0) : [];
   const sizes = audience === "business" ? SIZE_OPTIONS.map((z) => [z, base.filter((p) => fits(p, goal, z)).length] as const) : [];
   const openCount = narrowed.filter((p) => p.status !== "ended").length;
 

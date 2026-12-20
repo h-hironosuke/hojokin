@@ -58,6 +58,7 @@ test("スクリーンショットの失敗例: 老人ホームへの転居 → n
 test("絞り込みの後は次の行動を出し、同じ文を繰り返さない", () => {
   let r = reply("奈良県で親が老人ホームに入る");
   r = reply("有料老人ホーム", r.state);
+  if (r.quick.includes("まだ決めていない") && !r.quick.includes("3か月以内")) r = reply("まだ決めていない", r.state);
   r = reply("3か月以内", r.state);
   assert.ok(r.quick.includes("申請の順番を知りたい"));
   const steps = reply("申請の順番を知りたい", r.state);
@@ -148,4 +149,17 @@ test("事業者の絞り込み質問: やりたいことと従業員数で候補
   assert.ok(b.quick.includes("21人以上"), "次に従業員数を聞く");
   const c = reply("21人以上", b.state);
   assert.ok(c.cards.every((p) => !/持続化/.test(p.name)), "21人以上には持続化補助金を出さない");
+});
+
+test("個人の絞り込み質問: 答えで候補が減り、0件の選択肢は出さない", () => {
+  let st = reply("個人").state;
+  st = reply("東京都", st).state;
+  const a = reply("子育て", st);
+  assert.ok(a.quick.includes("子どもの医療費"), "使い道を聞く");
+  const b = reply("子どもの医療費", a.state);
+  assert.ok(b.cards.length > 0 && b.cards.length < a.cards.length, "候補が減る");
+  assert.ok(b.cards.every((p) => /医療費|医療助成/.test(`${p.name} ${p.summary ?? ""}`)));
+  const c = reply("介護", reply("奈良県", reply("個人").state).state);
+  for (const o of c.quick.filter((o) => o !== "まだ決めていない"))
+    assert.ok(reply(o, c.state).messages.every((m) => !m.includes("まだ見つかっていません")), `0件の選択肢を出さない: ${o}`);
 });

@@ -37,7 +37,6 @@ const goalFollowups: Followup[] = Object.entries(GOALS).map(([pid, g]) => ({
 }));
 
 const FOLLOWUPS: Followup[] = [
-  ...goalFollowups,
   {
     id: "care_place",
     purposes: ["care"],
@@ -52,6 +51,7 @@ const FOLLOWUPS: Followup[] = [
             ? "施設の種類で使える軽減のしくみが変わります。特養・老健は食費と居住費の軽減があり、有料老人ホームにはありません。"
             : `${a}は、食費・居住費の軽減（補足給付）の対象施設です。所得と預貯金の要件を市区町村で確認してください。`,
   },
+  ...goalFollowups,
   {
     id: "biz_size",
     purposes: "business",
@@ -251,11 +251,21 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     }
   }
 
-  const f = nextFollowup(s);
+  // 該当が0件の選択肢は出さない。選べる答えが1つ以下の質問は飛ばす。
+  let f = nextFollowup(s);
+  while (f?.id.startsWith("goal_")) {
+    const opts = f.options.filter((o) => o === "まだ決めていない" || res.all.some((p) => f!.filter!(o, p)));
+    if (opts.length > 2) {
+      out.quick = opts;
+      break;
+    }
+    s.answers![f.id] = "まだ決めていない";
+    f = nextFollowup(s);
+  }
   if (f) {
     s.pending = f.id;
     msgs.push(f.question);
-    out.quick = f.options;
+    if (!f.id.startsWith("goal_")) out.quick = f.options;
     return out;
   }
 
