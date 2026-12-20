@@ -20,9 +20,25 @@ export function amountMaxOf(text?: string | null): number | null {
 
 const dedupeKey = (p: Program) => p.name.replace(/【[^】]*】|\s/g, "");
 
-function enrich(p: Program, now: string): Item {
+// 名前に出る「受付終了」「申請開始は…から」と、制度でないページ（様式・お知らせ）を扱う
+const ENDED_NAME = /受付終了|募集終了|受付を終了|終了しました|締め切りました/;
+const UPCOMING_NAME = /申請開始は|受付開始は|から受付|受付予定|募集予定/;
+const NOT_PROGRAM = /届出書|申請書$|様式|方法が変わ|変更について|のお知らせ$|Q&A|よくある質問/;
+const SITE_SUFFIX = /\s*[：:|｜\-－]\s*[^：:|｜]*(公式ウェブサイト|公式ホームページ|ホームページ|公式サイト)\s*$/;
+
+export function isProgramPage(p: Program): boolean {
+  return !NOT_PROGRAM.test(p.name);
+}
+
+function enrich(raw: Program, now: string): Item {
+  const p = { ...raw, name: raw.name.replace(SITE_SUFFIX, "") };
   const text = `${p.name} ${p.summary ?? ""}`;
-  const stat: Status = p.status === "ended" || (p.deadline && p.deadline < now) ? "ended" : p.startAt && p.startAt > now ? "upcoming" : "open";
+  const stat: Status =
+    p.status === "ended" || (p.deadline && p.deadline < now) || ENDED_NAME.test(p.name)
+      ? "ended"
+      : (p.startAt && p.startAt > now) || UPCOMING_NAME.test(p.name)
+        ? "upcoming"
+        : "open";
   const uses = USES.filter((u) => u.rx.test(text)).map((u) => u.id);
   if (p.audience === "individual") uses.push("individual");
   const industries = p.audience === "business" ? INDUSTRIES.filter((u) => u.rx.test(text)).map((u) => u.id) : [];
@@ -47,6 +63,7 @@ export function items(): Item[] {
   const seen = new Set<string>();
   const out: Item[] = [];
   for (const p of programs) {
+    if (!isProgramPage(p)) continue;
     const k = `${p.level}|${p.prefs?.[0] ?? ""}|${dedupeKey(p)}`;
     if (seen.has(k)) continue;
     seen.add(k);
