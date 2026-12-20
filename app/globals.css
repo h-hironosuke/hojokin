@@ -566,3 +566,58 @@ html, body { overflow-x: hidden; }
 .d-basis.st-unknown { border-color: #e2b84a; background: #fff8e6; }
 .d-basis.st-ended { border-color: #c9cfcc; background: #f3f5f4; }
 .d-basis p { margin: 2px 0; }
+
+/* トップのスライド（ペーパークラフトのイラスト） */
+.sl { border-color: #dcebe3; }
+.sl-slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "text art" "cta art"; grid-template-rows: auto 1fr; align-items: start; column-gap: 16px; padding: 44px 72px 48px 84px; min-height: 380px; }
+.sl-text { grid-area: text; }
+.sl-tag { display: inline-flex; align-items: center; gap: 5px; background: #FFD248; color: #0A3B30; padding: 4px 12px; }
+.sl-text h2 { color: #0A3B30; font-size: 34px; line-height: 1.4; letter-spacing: .02em; }
+.sl-text p { color: #3d4b46; line-height: 1.75; }
+.sl-art { grid-area: art; align-self: center; width: 100%; max-height: none; aspect-ratio: 3 / 2; display: block; }
+.sl-art img { display: block; width: min(100%, 540px); height: auto; aspect-ratio: 3 / 2; object-fit: contain; margin-inline: auto; pointer-events: none; }
+.sl-cta { grid-area: cta; justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: 14px; background: #087A5D; margin-top: 20px; padding: 14px 26px; min-height: 48px; }
+.sl-nav { display: grid; place-items: center; font-size: 0; }
+.sl-nav.prev { left: 16px; } .sl-nav.next { right: 16px; }
+.sl-dots { bottom: 10px; align-items: center; gap: 0; }
+.sl-dots button { width: 28px; height: 44px; min-height: 44px; background: none; display: grid; place-items: center; border-radius: 0; }
+.sl-dots button i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #b9cfc6; }
+.sl-dots button[aria-current="true"] { width: 36px; background: none; }
+.sl-dots button[aria-current="true"] i { width: 24px; border-radius: 5px; background: #087A5D; }
+.sl-dots .sl-stop { width: 44px; color: #4b6a5f; }
+@media (max-width: 1100px) {
+  .sl-text h2 { font-size: 28px; }
+}
+@media (max-width: 720px) {
+  .sl-slide { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "art" "cta"; grid-template-rows: auto auto auto; justify-items: center; text-align: center; padding: 28px 60px 64px; min-height: 0; row-gap: 6px; }
+  .sl-art { display: block; width: min(100%, 66vw, 288px); }
+  .sl-art img { width: 100%; }
+  .sl-text h2 { font-size: 21px; margin-top: 12px; }
+  .sl-text p { font-size: 13.5px; }
+  .sl-cta { justify-self: center; margin-top: 4px; }
+  .sl-nav { top: 52%; }
+  .sl-nav.prev { left: 8px; } .sl-nav.next { right: 8px; }
+}
+
+/* 検索結果0件 */
+.empty-search { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: center; border: 1px solid #e1ebe6; background: #F7FAF8; border-radius: 16px; padding: 28px 36px; margin: 16px 0; }
+.empty-search img { width: 100%; height: auto; aspect-ratio: 3 / 2; display: block; }
+.empty-search h2 { font-size: 21px; color: #0A3B30; font-weight: 900; }
+.empty-search p { margin-top: 8px; color: #3d4b46; line-height: 1.7; }
+.empty-search .es-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.empty-search .es-btn { display: inline-flex; align-items: center; gap: 12px; background: #087A5D; color: #fff; border: 0; border-radius: 999px; padding: 13px 24px; min-height: 48px; font-weight: 800; font-size: 15px; cursor: pointer; }
+.empty-search .es-drop { color: #087A5D; font-weight: 700; font-size: 14px; }
+@media (max-width: 720px) {
+  .empty-search { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 24px 18px; gap: 12px; }
+  .empty-search img { width: 150px; }
+  .empty-search .es-actions { justify-content: center; }
+}
+
+.sl-text h2, .sl-text p, .empty-search p, .empty-search h2 { word-break: auto-phrase; text-wrap: pretty; }
+@media (min-width: 721px) {
+  .sl-slide { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); padding: 40px 68px 52px 80px; column-gap: 8px; }
+  .sl-art { margin-right: -12px; }
+}
+.sl-text h2 span { display: block; white-space: nowrap; }
+@media (min-width: 721px) { .sl-text h2 { font-size: clamp(22px, 2.1vw, 30px); } }
+@media (max-width: 360px) { .sl-text h2 { font-size: 18px; } }

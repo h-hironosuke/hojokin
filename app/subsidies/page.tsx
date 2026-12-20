@@ -1,7 +1,8 @@
+import { EmptySearch } from "@/app/ui/EmptySearch";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prefCounts, search } from "@/lib/index";
-import { INDUSTRIES, parseQuery, toSearch, USES } from "@/lib/taxonomy";
+import { INDUSTRIES, parseQuery, toSearch, USES, type Query } from "@/lib/taxonomy";
 import { BrowseLinks } from "../ui/Browse";
 import { SearchPanel } from "../ui/SearchPanel";
 import { Footer, Header } from "../ui/Site";
@@ -63,12 +64,7 @@ export default async function List({ searchParams }: { searchParams: SP }) {
                 ))}
               </div>
             ) : (
-              <div className="empty">
-                <p>条件に合う補助金が見つかりません。条件を減らすか、公募ステータスに「公募終了」を加えてください。</p>
-                <Link href="/subsidies" className="pill">
-                  条件を解除する
-                </Link>
-              </div>
+              <EmptySearch {...emptyHint(q)} />
             )}
             {r.pages > 1 && (
               <nav className="pager" aria-label="ページ送り">
@@ -98,4 +94,16 @@ export default async function List({ searchParams }: { searchParams: SP }) {
       <Footer />
     </>
   );
+}
+
+/** 0件のとき、実際に選ばれている条件から外す候補を1つ選ぶ。 */
+function emptyHint(q: Query) {
+  const keep = { ...q, page: 1 };
+  const href = (x: Query) => `/subsidies?${toSearch(x)}`;
+  if (q.min || q.max) return { hint: "地域や目的はそのままで、金額の指定を外してみてください。", dropHref: href({ ...keep, min: "", max: "" }), dropLabel: "金額の指定を外して探す" };
+  if (q.industries.length) return { hint: "地域や目的はそのままで、業種の指定を外してみてください。", dropHref: href({ ...keep, industries: [] }), dropLabel: "業種の指定を外して探す" };
+  if (q.q) return { hint: `キーワード「${q.q}」を外すか、短い言葉にしてみてください。`, dropHref: href({ ...keep, q: "" }), dropLabel: "キーワードを外して探す" };
+  if (q.uses.length > 0) return { hint: "地域はそのままで、利用目的の指定を外してみてください。", dropHref: href({ ...keep, uses: [] }), dropLabel: "利用目的の指定を外して探す" };
+  if (q.city) return { hint: `${q.city}だけでなく、${q.pref}全体で探してみてください。`, dropHref: href({ ...keep, city: "" }), dropLabel: `${q.pref}全体で探す` };
+  return { hint: "条件をひとつ減らして、もう一度検索してみてください。" };
 }

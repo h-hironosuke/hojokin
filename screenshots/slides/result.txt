@@ -1,0 +1,29 @@
+320px #1: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=211px 画像幅=174
+320px #2: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=211px 画像幅=174
+320px #3: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=211px 画像幅=174
+320px 検索欄の上下ずれ=0px 横はみ出し=0
+390px #1: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=257px 画像幅=244
+390px #2: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=257px 画像幅=244
+390px #3: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=257px 画像幅=244
+390px 検索欄の上下ずれ=0px 横はみ出し=0
+768px #1: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=368px 画像幅=303
+768px #2: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=368px 画像幅=303
+768px #3: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=368px 画像幅=303
+768px 検索欄の上下ずれ=0px 横はみ出し=0
+1280px #1: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=420px 画像幅=349
+1280px #2: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=420px 画像幅=349
+1280px #3: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=420px 画像幅=349
+1280px 検索欄の上下ずれ=0px 横はみ出し=0
+1440px #1: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=420px 画像幅=349
+1440px #2: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=420px 画像幅=349
+1440px #3: 矢印と見出し重なり=false 矢印と画像=false 矢印とボタン=false 画像=420px 画像幅=349
+1440px 検索欄の上下ずれ=0px 横はみ出し=0
+ボタン1 → /subsidies?sort=updated チャット表示=true
+ボタン2 → /subsidies チャット表示=true
+ボタン3 → /?tab=chat チャット表示=true
+非表示スライドでフォーカスできるリンク=0
+0件表示=true 文言=地域や目的はそのままで、金額の指定を外してみてください。
+見直し後 details開=true 件数表示=0件/10,276件中 URL保持=/subsidies?pref=大阪府&city=八尾市&industry=manufacturing&min=9999999
+結果ありで0件表示=0
+初期表示で読んだ画像=hero-updates-600.webp
+errors []
