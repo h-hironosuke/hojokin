@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 // トップの3枚。イラストは public/images/hojokin の透過WebP（ペーパークラフト調）。文字とボタンはHTML。
 const SLIDES = [
   { id: "hero-updates", label: "更新情報", title: ["全国の補助金を", "更新順にチェック"], text: "国や自治体の補助金・助成金・給付金を、最近更新されたものから確認できます。", href: "/subsidies?sort=updated", cta: "更新順に見る", color: "#E8F7EE" },
-  { id: "hero-search", label: "詳細検索", title: ["地域・業種・金額を", "組み合わせて探せます"], text: "設備投資や省エネなどの利用目的や、公募状況でも絞り込めます。", href: "/subsidies", cta: "条件を指定して探す", color: "#FFF6DC" },
+  { id: "hero-search", label: "詳細検索", title: ["地域・業種・金額を", "組み合わせて探せます"], text: "利用目的や公募状況でも絞り込めます。", href: "/subsidies", cta: "条件を指定して探す", color: "#FFF6DC" },
   { id: "hero-chat", label: "相談窓口", title: ["何から探せばいい？", "チャットで相談"], text: "「お店のエアコンを買い替えたい」など、やりたいことをそのまま入力してください。", href: "/?tab=chat", cta: "チャットを始める", color: "#E9F4FB" },
 ];
 
@@ -16,6 +16,7 @@ const Arrow = ({ d }: { d: "l" | "r" }) => (
 export function Slider() {
   const [i, setI] = useState(0);
   const [hover, setHover] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [stopped, setStopped] = useState(false);
   // 表示したことのあるスライドの画像だけ読み込む（3枚の高解像度版を同時に読まない）
   const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
@@ -30,12 +31,12 @@ export function Slider() {
     return () => clearTimeout(t);
   }, []);
   useEffect(() => {
-    if (hover || stopped) return;
+    if (hover || focused || stopped) return;
     const t = setInterval(() => go(i + 1), 6000);
     return () => clearInterval(t);
-  }, [hover, stopped, i]);
+  }, [hover, focused, stopped, i]);
   return (
-    <section className="sl" aria-roledescription="カルーセル" aria-label="サイトの案内" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>
+    <section className="sl" aria-roledescription="カルーセル" aria-label="サイトの案内" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
       <div className="sl-track" style={{ transform: `translateX(-${i * 100}%)` }}>
         {SLIDES.map((s, k) => (
           <div key={s.id} className="sl-slide" style={{ background: s.color }} role="group" aria-roledescription="スライド" aria-label={`${k + 1} / ${SLIDES.length}: ${s.label}`} aria-hidden={k !== i} inert={k !== i}>
@@ -52,7 +53,7 @@ export function Slider() {
                 <img
                   src={`/images/hojokin/${s.id}-600.webp`}
                   srcSet={`/images/hojokin/${s.id}-600.webp 600w, /images/hojokin/${s.id}-1080.webp 1080w`}
-                  sizes="(max-width: 720px) min(66vw, 288px), (max-width: 1100px) min(48vw, 540px), 420px"
+                  sizes="(max-width: 720px) min(66vw, 288px, 100vw - 146px), min(50vw - 106px, 534px)"
                   width={1080}
                   height={720}
                   alt=""

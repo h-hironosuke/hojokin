@@ -46,7 +46,7 @@ test("スクリーンショットの失敗例: 老人ホームへの転居 → n
   const b = reply("narakenn", a.state);
   assert.equal(b.state.pref, "奈良県");
   assert.ok(b.cards.length > 0, "0件でも手ぶらで返さない");
-  assert.ok(b.askContact, "連絡先を取る");
+  assert.equal(b.askContact, false, "調査依頼の記録と通知希望は区別する");
   if (b.cards.every((c) => c.level === "national")) assert.ok(b.research, "地域の補助金が無いときは調査依頼を記録する");
   assert.ok(b.quick.includes("有料老人ホーム"), "聞き返して絞る");
   assert.ok(b.offers.length > 0, "次の行動を出す");
@@ -62,7 +62,8 @@ test("絞り込みの後は次の行動を出し、同じ文を繰り返さな�
   r = reply("3か月以内", r.state);
   assert.ok(r.quick.includes("申請の順番を知りたい"));
   const steps = reply("申請の順番を知りたい", r.state);
-  assert.ok(steps.messages.join("").includes("交付決定"));
+  assert.match(steps.messages.join(""), /入居先|サービス/);
+  assert.doesNotMatch(steps.messages.join(""), /契約・着工|工事や購入/);
   const money = reply("もらえる金額は？", r.state);
   assert.ok(money.messages.join("").includes("高額介護"), "施設に入る人には施設の負担軽減を先に出す");
   assert.ok(!money.messages.join("").includes("補聴器"), "回答と関係ない補助金を先に出さない");
@@ -95,8 +96,8 @@ test("解釈", () => {
   assert.ok(!birth.messages.join("").includes("予定の時期"));
   // 同名の区は聞き返す
   assert.ok(reply("北区").quick.length > 5);
-  // 地域の制度がある場合も連絡先を聞く
-  assert.ok(reply("東京都で会社の設備投資").askContact);
+  // 通知の希望がない段階では連絡先を聞かない
+  assert.equal(reply("東京都で会社の設備投資").askContact, false);
 });
 
 test("何も分からない入力でも選択肢を返す", () => {

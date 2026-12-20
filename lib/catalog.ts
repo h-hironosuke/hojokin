@@ -41,7 +41,9 @@ const sameCity = (a: string, b: string) => a === b || a.startsWith(b) || b.start
  */
 export function searchPrograms(q: { audience: Audience; purpose: string; pref?: string; city?: string }) {
   const now = today();
-  const pool = programs.filter((p) => p.audience === q.audience && p.purposes.includes(q.purpose) && !(p.deadline && p.deadline < now));
+  // 通常の申請期間が終わっていても、対象世帯により延長される制度は残す。
+  const pool = programs.filter((p) => p.audience === q.audience && p.purposes.includes(q.purpose) &&
+    (!p.deadline || p.deadline >= now || p.conditionalDeadlines?.some((c) => c.deadline >= now)));
   const national = pool.filter((p) => p.level === "national");
   const local = !q.pref
     ? []

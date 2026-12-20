@@ -24,26 +24,22 @@ export default function Home() {
     <>
       <Header />
       <main className="top">
-        <div className="top-hero">
-          <div className="top-hero-main">
-            <Slider />
-            <div className="notice-list">
-              <p className="notice-item important">
-                <span>重要なお知らせ</span>
-                掲載情報は国・自治体の公開情報から自動で集めています。金額・締切は公式ページで必ず確認してください。
-              </p>
-            </div>
-          </div>
-          <aside className="top-search" aria-label="補助金を探す">
-            <div className="tabs">
-              <span className="tab on">補助金を探す</span>
-              <Link href="/?tab=chat" className="tab">
-                相談窓口に聞く
-              </Link>
-            </div>
-            <SearchPanel />
-          </aside>
+        <Slider />
+        <div className="notice-list">
+          <p className="notice-item important">
+            <span>重要なお知らせ</span>
+            掲載情報は国・自治体の公開情報から自動で集めています。金額・締切は公式ページで必ず確認してください。
+          </p>
         </div>
+        <section className="top-search" aria-label="補助金を探す">
+          <div className="tabs">
+            <span className="tab on">補助金を探す</span>
+            <Link href="/?tab=chat" className="tab">
+              相談窓口に聞く
+            </Link>
+          </div>
+          <SearchPanel />
+        </section>
 
         <section className="sec">
           <div className="sec-h">
