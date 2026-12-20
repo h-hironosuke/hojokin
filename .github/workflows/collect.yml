@@ -35,9 +35,9 @@ jobs:
         run: python3 scripts/crawl_local.py $CRAWL_ARGS
       - name: 変更があればコミットする
         run: |
-          if git diff --quiet -- data/jgrants.json data/crawled.json data/mhlw.json; then exit 0; fi
+          if git diff --quiet -- data/jgrants.json data/crawled.json data/mhlw.json data/crawl_failures.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update subsidy data" -- data/jgrants.json data/crawled.json data/mhlw.json
+          git commit -m "Update subsidy data" -- data/jgrants.json data/crawled.json data/mhlw.json data/crawl_failures.json
           git pull --rebase
           git push

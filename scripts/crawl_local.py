@@ -72,6 +72,28 @@ def note(reason):
 ZEN = str.maketrans("０１２３４５６７８９，．", "0123456789,.")
 
 _last, _lock = {}, threading.Lock()
+# 取得に失敗した理由（URL → 理由）。トップページに届かない自治体の内訳に使う
+LAST_ERR = {}
+FAILURES, _flock = [], threading.Lock()
+
+
+def why(e):
+    """例外を短い理由に直す。"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    r = getattr(e, "reason", e)
+    t = f"{type(r).__name__} {r}"
+    if "CERTIFICATE" in t or "SSL" in t:
+        return "SSL証明書"
+    if "timed out" in t or isinstance(r, TimeoutError):
+        return "時間切れ"
+    if "Name or service not known" in t or "getaddrinfo" in t or "NXDOMAIN" in t:
+        return "DNS"
+    if "refused" in t:
+        return "接続拒否"
+    if "reset" in t or "RemoteDisconnected" in t:
+        return "切断"
+    return f"{type(r).__name__}: {str(r)[:60]}"
 
 
 def fetch(url, accept="html"):
@@ -87,10 +109,12 @@ def fetch(url, accept="html"):
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             ctype = r.headers.get("Content-Type", "")
             if accept not in ctype:
+                LAST_ERR[url] = f"HTML以外（{ctype.split(';')[0] or '不明'}）"
                 return None
             raw = r.read(1_500_000)
             final = r.geturl()
-    except Exception:
+    except Exception as e:
+        LAST_ERR[url] = why(e)
         return None
     m = re.search(r"charset=([\w-]+)", ctype) or re.search(rb"charset=[\"']?([\w-]+)", raw[:3000])
     enc = (m.group(1).decode() if m and isinstance(m.group(1), bytes) else m.group(1) if m else "utf-8").lower()
@@ -277,6 +301,20 @@ def sitemap_urls(root, sitemaps, allowed):
     return out[:200]
 
 
+def alt_roots(root):
+    """登録URLのほか、https/http と www の有無を入れ替えたURLも試す。"""
+    u = urllib.parse.urlsplit(root)
+    host = u.netloc
+    other = host[4:] if host.startswith("www.") else "www." + host
+    out = []
+    for scheme in (u.scheme, "https" if u.scheme == "http" else "http"):
+        for h in (host, other):
+            v = urllib.parse.urlunsplit((scheme, h, u.path or "/", u.query, ""))
+            if v not in out:
+                out.append(v)
+    return out[:3]
+
+
 def crawl_site(lg, today):
     """1自治体を巡回して制度の一覧を返す。サイトに届かなければ None（前回の結果を残す合図）。"""
     root = lg["url"]
@@ -294,9 +332,20 @@ def crawl_site(lg, today):
     if not allowed(root):
         note("robots.txt で拒否")
         return None
-    top = fetch(root)
+    top, tried = None, []
+    for url in alt_roots(root):
+        for attempt in range(2):  # 一時的な失敗に備えて、少し待ってもう一度
+            top = fetch(url)
+            if top or LAST_ERR.get(url) in ("DNS", "HTTP 404", "HTTP 410"):
+                break
+            time.sleep(8)
+        tried.append(f"{url} → {LAST_ERR.get(url, '?')}")
+        if top:
+            break
     if not top:
         note("トップページに届かない")
+        with _flock:
+            FAILURES.append({"pref": lg.get("pref", ""), "city": lg["city"], "url": root, "tried": tried})
         return None
     host = urllib.parse.urlsplit(top[0]).netloc  # www なしからの転送に合わせる
     seen, hubs, cands = {top[0]}, [], {}
@@ -433,6 +482,15 @@ def main():
     if todo and len(reached) < len(todo) * 0.3 and "--force" not in args:
         sys.exit("届いた自治体が3割未満。通信の不調を疑い、上書きしない（--force で強制）")
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 届かなかった自治体と理由を残す（次の修正の材料）
+    FAILURES.sort(key=lambda f: (f["pref"], f["city"]))
+    kinds = {}
+    for f in FAILURES:
+        k = f["tried"][0].split(" → ")[-1].split(":")[0] if f["tried"] else "?"
+        kinds[k] = kinds.get(k, 0) + 1
+    for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]):
+        print(f"  届かない理由 {k}: {v}", file=sys.stderr)
+    json.dump({"date": str(today), "reasons": kinds, "sites": FAILURES}, open("data/crawl_failures.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
