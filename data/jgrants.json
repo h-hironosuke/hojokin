@@ -509,6 +509,32 @@
   "employees": null
  },
  {
+  "id": "jg-a0WfQ000004BTqnUAG",
+  "name": "令和８年度在宅医療現場における防犯機器等導入支援事業",
+  "audience": "business",
+  "level": "prefecture",
+  "purposes": [
+   "equipment"
+  ],
+  "summary": "【東京都令和８年度事業】東京都では、在宅医療の現場で医療従事者が患者やその家族から受けるハラスメントの対策として、防犯機器等の導入を支援",
+  "amountText": "上限5万円、補助率 1/2",
+  "caution": "",
+  "agency": "在宅医療現場における防犯機器等導入支援事業",
+  "officialUrl": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004BTqnUAG",
+  "window": "Jグランツから電子申請",
+  "verifiedAt": null,
+  "fetchedAt": "2026-12-20",
+  "source": "jgrants",
+  "prefs": [
+   "東京都"
+  ],
+  "cities": [],
+  "excludeCities": [],
+  "deadline": "2026-12-26",
+  "startAt": "2026-11-24",
+  "employees": null
+ },
+ {
   "id": "jg-a0W2x000007CStEEAW",
   "name": "農林水産物認証取得支援事業（農家認証取得支援事業）補助金",
   "audience": "business",
@@ -21250,33 +21276,5 @@
   "employees": null,
   "status": "ended",
   "lastDeadline": "2026-12-18"
- },
- {
-  "id": "jg-a0WfQ000004BTqnUAG",
-  "name": "令和８年度在宅医療現場における防犯機器等導入支援事業",
-  "audience": "business",
-  "level": "prefecture",
-  "purposes": [
-   "equipment"
-  ],
-  "summary": "【東京都令和８年度事業】東京都では、在宅医療の現場で医療従事者が患者やその家族から受けるハラスメントの対策として、防犯機器等の導入を支援",
-  "amountText": "上限5万円、補助率 1/2",
-  "caution": "",
-  "agency": "在宅医療現場における防犯機器等導入支援事業",
-  "officialUrl": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000004BTqnUAG",
-  "window": "Jグランツから電子申請",
-  "verifiedAt": null,
-  "fetchedAt": "2026-12-20",
-  "source": "jgrants",
-  "prefs": [
-   "東京都"
-  ],
-  "cities": [],
-  "excludeCities": [],
-  "deadline": null,
-  "startAt": "2026-11-24",
-  "employees": null,
-  "status": "ended",
-  "lastDeadline": "2026-12-19"
  }
 ]
