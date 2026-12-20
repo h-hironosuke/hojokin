@@ -108,7 +108,8 @@ export function sanitizeState(raw: unknown): ChatState {
   if (r.answers && typeof r.answers === "object") {
     for (const f of FOLLOWUPS) {
       const a = (r.answers as Record<string, unknown>)[f.id];
-      if (applies(f, s) && typeof a === "string" && f.options.includes(a)) s.answers[f.id] = a;
+      const relevant = f.id === "biz_size" ? s.audience === "business" : applies(f, s);
+      if (relevant && typeof a === "string" && f.options.includes(a)) s.answers[f.id] = a;
     }
   }
   if (typeof r.pending === "string" && FOLLOWUPS.some((f) => f.id === r.pending && applies(f, s))) s.pending = r.pending;
@@ -274,12 +275,14 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     s.audience = purposeById(purpose)!.audience;
   }
   if (previousPurpose !== s.purpose) {
-    s.answers = {};
+    // 目的を初めて選ぶ前に聞いた人数は有効。別目的への切り替えでは回答を破棄する。
+    const size = !previousPurpose && s.audience === "business" && s.answers?.biz_size;
+    s.answers = size ? { biz_size: size } : {};
     s.requested = undefined;
     s.topic = undefined;
   }
   // 事業の説明に人数が含まれる場合や、別の質問の途中で人数を答えた場合も拾う。
-  if (s.audience === "business" && s.purpose && answeredId !== "biz_size") {
+  if (s.audience === "business" && answeredId !== "biz_size") {
     const size = FOLLOWUPS.find((f) => f.id === "biz_size")!;
     const inline = t.match(/従業員(?:数)?(?:は|が)?\s*[0-9０-９]+\s*(?:人|名)(?!以下|以上|未満)/);
     const answer = inline || /人|名/.test(t) ? followupAnswer(size, inline?.[0] ?? t) : undefined;
@@ -298,7 +301,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
       msgs.push(care.note(answer));
     }
   }
-  if (!answered && s.purpose && TOPIC_PURPOSES.includes(s.purpose)) {
+  if (s.purpose && TOPIC_PURPOSES.includes(s.purpose) && (!answered || answeredId === "biz_size")) {
     const topics = TOPICS.filter((item) => item.rx.test(t));
     if (topics.length === 1) s.topic = topics[0].label;
     else if (purpose) s.topic = undefined;
@@ -332,7 +335,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
   const out: ChatReply = { state: s, messages: msgs, cards, quick: [], offers: offersFor(s.purpose), askContact: false };
 
   if (!place) {
-    if (cards.length && !answered) answerQuestion(t, out, today);
+    if (cards.length) answerQuestion(t, out, today);
     if (cards.length) msgs.push(`「${label}」に関連する全国の制度は${cards.length}件です。`);
     msgs.push(s.audience === "business" ? "事業所の都道府県か市区町村を教えてください。" : "お住まいの都道府県か市区町村を教えてください。");
     out.quick = REGION_QUICK;
@@ -356,7 +359,7 @@ export function reply(text: string, prev: unknown = {}): ChatReply {
     out.offers = [];
     return out;
   }
-  const responded = !answered && answerQuestion(t, out, today);
+  const responded = answerQuestion(t, out, today);
 
   // 該当が0件の選択肢は出さない。選べる答えが1つ以下の質問は飛ばす。
   let f = nextFollowup(s);

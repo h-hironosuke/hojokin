@@ -138,3 +138,19 @@ test("設備投資の絞り込み中でも人数を先に受け付け、不明�
   assert.equal(d.state.answers?.biz_size, "6〜20人");
   assert.match(reply("申請の順番を知りたい", d.state).messages.join(""), /交付決定/);
 });
+
+test("相談文に人数と機器名と金額の質問が同居しても、機器名に合う候補で回答する", () => {
+  const a = reply("八尾市で従業員10人のお店のエアコンを買い替えたい。いくら？");
+  assert.equal(a.state.topic, "エアコン");
+  assert.equal(a.state.answers?.biz_size, "6〜20人");
+  assert.ok(a.cards.length > 0);
+  assert.ok(a.cards.every((c) => /空調|エアコン|冷暖房/.test(c.name + c.summary)));
+  assert.ok(a.messages.join("").includes(a.cards[0].name));
+});
+
+test("業種と従業員数を先に答えた場合、目的を選んでも人数を聞き返さない", () => {
+  const a = reply("八尾市で製造業、従業員10人です");
+  const b = reply("省エネ", a.state);
+  assert.equal(b.state.answers?.biz_size, "6〜20人");
+  assert.notEqual(b.state.pending, "biz_size");
+});
