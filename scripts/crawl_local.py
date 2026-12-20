@@ -77,6 +77,19 @@ FAILURES, _flock = [], threading.Lock()
 CONN, ZERO = {}, {}  # (都道府県, 市町村) → 接続の結果 / 制度0件の理由
 
 
+_openers = {}
+
+
+def opener_for(url):
+    """サイトごとにクッキーを保つ。クッキーを渡さないと 302 を繰り返すサイトがある。"""
+    import http.cookiejar
+    host = urllib.parse.urlsplit(url).netloc
+    with _lock:
+        if host not in _openers:
+            _openers[host] = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        return _openers[host]
+
+
 def why(e):
     """例外を短い理由に直す。"""
     if isinstance(e, urllib.error.HTTPError):
@@ -106,7 +119,7 @@ def fetch(url, accept="html"):
         time.sleep(wait)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": {"html": "text/html", "pdf": "application/pdf"}.get(accept, "application/xml,text/xml"), "Accept-Language": "ja"})
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with opener_for(url).open(req, timeout=TIMEOUT) as r:
             ctype = r.headers.get("Content-Type", "")
             if accept not in ctype:
                 LAST_ERR[url] = f"HTML以外（{ctype.split(';')[0] or '不明'}）"
