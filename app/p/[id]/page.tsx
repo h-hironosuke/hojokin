@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Footer, Header } from "../../ui/Site";
 import { notFound } from "next/navigation";
 import { offersFor, programs, purposeById } from "@/lib/catalog";
 import { LeadForm } from "../../ui/LeadForm";
@@ -33,16 +34,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     .slice(0, 8);
   return (
     <>
-      <header className="hero slim">
-        <div className="hero-inner">
-          <Link href="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">補</span>
-            補助金ナビ
-          </Link>
-        </div>
-      </header>
+      <Header />
       <main className="detail">
-        <Link href="/" className="back">← 一覧に戻る</Link>
+        <nav className="crumb" aria-label="パンくず">
+          <Link href="/">補助金ナビTOP</Link> <span>›</span> <Link href="/subsidies">補助金・助成金・給付金を探す</Link> <span>›</span> <b>{p.name}</b>
+        </nav>
         <article className="detail-main">
           <div className="card-tags">
             <span className="tag area">{areaLabel(p)}</span>
@@ -124,6 +120,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           </section>
         )}
       </main>
+      <Footer />
     </>
   );
 }

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChatReply, ChatState } from "@/lib/chat";
 import { REGION_QUICK } from "@/lib/defs";
 import { Avatar } from "./Avatar";
-import { toRegion, type Region } from "./Finder";
+import { toRegion, type Region } from "@/lib/areas";
 import { Icon } from "./Icon";
 import { LeadForm } from "./LeadForm";
 import { Offers } from "./Offers";
