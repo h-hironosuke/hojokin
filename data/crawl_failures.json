@@ -1,19 +1,30 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "reasons": {
-  "HTTP 404": 4,
-  "HTTP 403": 43,
-  "DNS": 1
+  "HTTP 404": 5,
+  "HTTP 403": 2,
+  "DNS": 1,
+  "時間切れ": 1
  },
  "sites": [
   {
-   "pref": "北海道",
-   "city": "厚真町",
-   "url": "https://www.town.atsuma.lg.jp/office/",
+   "pref": "兵庫県",
+   "city": "香美町",
+   "url": "https://www.town.mikata-kami.lg.jp/www/index.html",
    "tried": [
-    "https://www.town.atsuma.lg.jp/office/ → HTTP 404",
-    "https://town.atsuma.lg.jp/office/ → 時間切れ",
-    "http://www.town.atsuma.lg.jp/office/ → HTTP 404"
+    "https://www.town.mikata-kami.lg.jp/www/index.html → HTTP 404",
+    "https://town.mikata-kami.lg.jp/www/index.html → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.mikata-kami.lg.jp/www/index.html → HTTP 404"
+   ]
+  },
+  {
+   "pref": "北海道",
+   "city": "士別市",
+   "url": "https://www.city.shibetsu.lg.jp/www/index.html",
+   "tried": [
+    "https://www.city.shibetsu.lg.jp/www/index.html → HTTP 404",
+    "https://city.shibetsu.lg.jp/www/index.html → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.shibetsu.lg.jp/www/index.html → HTTP 404"
    ]
   },
   {
@@ -27,423 +38,43 @@
    ]
   },
   {
-   "pref": "宮城県",
-   "city": "七ヶ浜町",
-   "url": "https://www.shichigahama.com/",
+   "pref": "富山県",
+   "city": "南砺市",
+   "url": "https://www.city.nanto.toyama.jp/cms-sypher/www/index.jsp",
    "tried": [
-    "https://www.shichigahama.com/ → HTTP 403",
-    "https://shichigahama.com/ → 時間切れ",
-    "http://www.shichigahama.com/ → HTTP 403"
+    "https://www.city.nanto.toyama.jp/cms-sypher/www/index.jsp → HTTP 404",
+    "https://city.nanto.toyama.jp/cms-sypher/www/index.jsp → 時間切れ",
+    "http://www.city.nanto.toyama.jp/cms-sypher/www/index.jsp → HTTP 404"
    ]
   },
   {
-   "pref": "宮城県",
-   "city": "利府町",
-   "url": "https://www.town.rifu.miyagi.jp/",
+   "pref": "広島県",
+   "city": "熊野町",
+   "url": "https://www.town.kumano.hiroshima.jp/",
    "tried": [
-    "https://www.town.rifu.miyagi.jp/ → HTTP 403",
-    "https://town.rifu.miyagi.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.rifu.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "加美町",
-   "url": "https://www.town.kami.miyagi.jp/",
-   "tried": [
-    "https://www.town.kami.miyagi.jp/ → HTTP 403",
-    "https://town.kami.miyagi.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.kami.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "南三陸町",
-   "url": "https://www.town.minamisanriku.miyagi.jp/",
-   "tried": [
-    "https://www.town.minamisanriku.miyagi.jp/ → HTTP 403",
-    "https://town.minamisanriku.miyagi.jp/ → SSL証明書",
-    "http://www.town.minamisanriku.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "大和町",
-   "url": "https://www.town.taiwa.miyagi.jp/",
-   "tried": [
-    "https://www.town.taiwa.miyagi.jp/ → HTTP 403",
-    "https://town.taiwa.miyagi.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.taiwa.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "大衡村",
-   "url": "https://www.village.ohira.miyagi.jp/",
-   "tried": [
-    "https://www.village.ohira.miyagi.jp/ → HTTP 403",
-    "https://village.ohira.miyagi.jp/ → HTTP 403",
-    "http://www.village.ohira.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "山元町",
-   "url": "https://www.town.yamamoto.miyagi.jp/",
-   "tried": [
-    "https://www.town.yamamoto.miyagi.jp/ → HTTP 403",
-    "https://town.yamamoto.miyagi.jp/ → 時間切れ",
-    "http://www.town.yamamoto.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "松島町",
-   "url": "https://www.town.miyagi-matsushima.lg.jp/",
-   "tried": [
-    "https://www.town.miyagi-matsushima.lg.jp/ → HTTP 403",
-    "https://town.miyagi-matsushima.lg.jp/ → 時間切れ",
-    "http://www.town.miyagi-matsushima.lg.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "涌谷町",
-   "url": "https://www.town.wakuya.miyagi.jp/",
-   "tried": [
-    "https://www.town.wakuya.miyagi.jp/ → HTTP 403",
-    "https://town.wakuya.miyagi.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.wakuya.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "宮城県",
-   "city": "色麻町",
-   "url": "https://www.town.shikama.miyagi.jp/",
-   "tried": [
-    "https://www.town.shikama.miyagi.jp/ → HTTP 403",
-    "https://town.shikama.miyagi.jp/ → 時間切れ",
-    "http://www.town.shikama.miyagi.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山口県",
-   "city": "美祢市",
-   "url": "https://www2.city.mine.lg.jp/www/toppage/0000000000000/APM03000.html",
-   "tried": [
-    "https://www2.city.mine.lg.jp/www/toppage/0000000000000/APM03000.html → HTTP 404",
-    "https://www.www2.city.mine.lg.jp/www/toppage/0000000000000/APM03000.html → DNS",
-    "http://www2.city.mine.lg.jp/www/toppage/0000000000000/APM03000.html → HTTP 404"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "三川町",
-   "url": "https://www.town.mikawa.yamagata.jp/",
-   "tried": [
-    "https://www.town.mikawa.yamagata.jp/ → HTTP 403",
-    "https://town.mikawa.yamagata.jp/ → 時間切れ",
-    "http://www.town.mikawa.yamagata.jp/ → 時間切れ"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "上山市",
-   "url": "https://www.city.kaminoyama.yamagata.jp/",
-   "tried": [
-    "https://www.city.kaminoyama.yamagata.jp/ → HTTP 403",
-    "https://city.kaminoyama.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.kaminoyama.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "中山町",
-   "url": "https://www.town.nakayama.yamagata.jp/",
-   "tried": [
-    "https://www.town.nakayama.yamagata.jp/ → HTTP 403",
-    "https://town.nakayama.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.nakayama.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "大石田町",
-   "url": "https://www.town.oishida.yamagata.jp/",
-   "tried": [
-    "https://www.town.oishida.yamagata.jp/ → HTTP 403",
-    "https://town.oishida.yamagata.jp/ → 時間切れ",
-    "http://www.town.oishida.yamagata.jp/ → 時間切れ"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "寒河江市",
-   "url": "https://www.city.sagae.yamagata.jp/",
-   "tried": [
-    "https://www.city.sagae.yamagata.jp/ → HTTP 403",
-    "https://city.sagae.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.sagae.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "山辺町",
-   "url": "https://www.town.yamanobe.yamagata.jp/",
-   "tried": [
-    "https://www.town.yamanobe.yamagata.jp/ → HTTP 403",
-    "https://town.yamanobe.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.yamanobe.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "庄内町",
-   "url": "https://www.town.shonai.lg.jp/",
-   "tried": [
-    "https://www.town.shonai.lg.jp/ → HTTP 403",
-    "https://town.shonai.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.shonai.lg.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "河北町",
-   "url": "https://www.town.kahoku.yamagata.jp/",
-   "tried": [
-    "https://www.town.kahoku.yamagata.jp/ → HTTP 403",
-    "https://town.kahoku.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.kahoku.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "真室川町",
-   "url": "https://www.town.mamurogawa.yamagata.jp/index.html",
-   "tried": [
-    "https://www.town.mamurogawa.yamagata.jp/index.html → HTTP 403",
-    "https://town.mamurogawa.yamagata.jp/index.html → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.mamurogawa.yamagata.jp/index.html → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "米沢市",
-   "url": "https://www.city.yonezawa.yamagata.jp/",
-   "tried": [
-    "https://www.city.yonezawa.yamagata.jp/ → HTTP 403",
-    "https://city.yonezawa.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.yonezawa.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "舟形町",
-   "url": "https://www.town.funagata.yamagata.jp/",
-   "tried": [
-    "https://www.town.funagata.yamagata.jp/ → HTTP 403",
-    "https://town.funagata.yamagata.jp/ → SSL証明書",
-    "http://www.town.funagata.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "西川町",
-   "url": "https://www.town.nishikawa.yamagata.jp/",
-   "tried": [
-    "https://www.town.nishikawa.yamagata.jp/ → HTTP 403",
-    "https://town.nishikawa.yamagata.jp/ → 時間切れ",
-    "http://www.town.nishikawa.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "遊佐町",
-   "url": "https://www.town.yuza.yamagata.jp/",
-   "tried": [
-    "https://www.town.yuza.yamagata.jp/ → HTTP 403",
-    "https://town.yuza.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.yuza.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "長井市",
-   "url": "https://www.city.nagai.yamagata.jp/",
-   "tried": [
-    "https://www.city.nagai.yamagata.jp/ → HTTP 403",
-    "https://city.nagai.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.nagai.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "飯豊町",
-   "url": "https://www.town.iide.yamagata.jp/",
-   "tried": [
-    "https://www.town.iide.yamagata.jp/ → HTTP 403",
-    "https://town.iide.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.iide.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "高畠町",
-   "url": "https://www.town.takahata.yamagata.jp/",
-   "tried": [
-    "https://www.town.takahata.yamagata.jp/ → HTTP 403",
-    "https://town.takahata.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.takahata.yamagata.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "山形県",
-   "city": "鮭川村",
-   "url": "https://www.vill.sakegawa.yamagata.jp/",
-   "tried": [
-    "https://www.vill.sakegawa.yamagata.jp/ → HTTP 403",
-    "https://vill.sakegawa.yamagata.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.vill.sakegawa.yamagata.jp/ → HTTP 403"
+    "https://www.town.kumano.hiroshima.jp/ → DNS",
+    "https://town.kumano.hiroshima.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.kumano.hiroshima.jp/ → DNS"
    ]
   },
   {
    "pref": "熊本県",
-   "city": "高森町",
-   "url": "https://www.town.takamori.kumamoto.jp/",
+   "city": "南小国町",
+   "url": "https://www.town.minamioguni.lg.jp/top.html",
    "tried": [
-    "https://www.town.takamori.kumamoto.jp/ → DNS",
-    "https://town.takamori.kumamoto.jp/ → DNS",
-    "http://www.town.takamori.kumamoto.jp/ → DNS"
+    "https://www.town.minamioguni.lg.jp/top.html → 時間切れ",
+    "https://town.minamioguni.lg.jp/top.html → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.minamioguni.lg.jp/top.html → 時間切れ"
    ]
   },
   {
-   "pref": "石川県",
-   "city": "能登町",
-   "url": "https://www.town.noto.lg.jp/www/total_top.jsp",
+   "pref": "福岡県",
+   "city": "久山町",
+   "url": "https://www.town.hisayama.fukuoka.jp/fullflash/index.html",
    "tried": [
-    "https://www.town.noto.lg.jp/www/total_top.jsp → HTTP 404",
-    "https://town.noto.lg.jp/www/total_top.jsp → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.noto.lg.jp/www/total_top.jsp → HTTP 404"
-   ]
-  },
-  {
-   "pref": "神奈川県",
-   "city": "秦野市",
-   "url": "https://www.city.hadano.kanagawa.jp/www/index.html",
-   "tried": [
-    "https://www.city.hadano.kanagawa.jp/www/index.html → HTTP 404",
-    "https://city.hadano.kanagawa.jp/www/index.html → HTTP 404",
-    "http://www.city.hadano.kanagawa.jp/www/index.html → HTTP 404"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "三島町",
-   "url": "https://www.town.mishima.fukushima.jp/",
-   "tried": [
-    "https://www.town.mishima.fukushima.jp/ → HTTP 403",
-    "https://town.mishima.fukushima.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.mishima.fukushima.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "二本松市",
-   "url": "https://www.city.nihonmatsu.lg.jp/",
-   "tried": [
-    "https://www.city.nihonmatsu.lg.jp/ → HTTP 403",
-    "https://city.nihonmatsu.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.nihonmatsu.lg.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "伊達市",
-   "url": "https://www.city.fukushima-date.lg.jp/",
-   "tried": [
-    "https://www.city.fukushima-date.lg.jp/ → HTTP 403",
-    "https://city.fukushima-date.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.fukushima-date.lg.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "会津若松市",
-   "url": "https://www.city.aizuwakamatsu.fukushima.jp/",
-   "tried": [
-    "https://www.city.aizuwakamatsu.fukushima.jp/ → HTTP 403",
-    "https://city.aizuwakamatsu.fukushima.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.aizuwakamatsu.fukushima.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "平田村",
-   "url": "https://www.vill.hirata.fukushima.jp/",
-   "tried": [
-    "https://www.vill.hirata.fukushima.jp/ → HTTP 403",
-    "https://vill.hirata.fukushima.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.vill.hirata.fukushima.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "白河市",
-   "url": "https://www.city.shirakawa.fukushima.jp/",
-   "tried": [
-    "https://www.city.shirakawa.fukushima.jp/ → HTTP 403",
-    "https://city.shirakawa.fukushima.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.shirakawa.fukushima.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "相馬市",
-   "url": "https://www.city.soma.fukushima.jp/",
-   "tried": [
-    "https://www.city.soma.fukushima.jp/ → HTTP 403",
-    "https://city.soma.fukushima.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.soma.fukushima.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "郡山市",
-   "url": "https://www.city.koriyama.lg.jp/",
-   "tried": [
-    "https://www.city.koriyama.lg.jp/ → HTTP 403",
-    "https://city.koriyama.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.koriyama.lg.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "福島県",
-   "city": "須賀川市",
-   "url": "https://www.city.sukagawa.fukushima.jp/",
-   "tried": [
-    "https://www.city.sukagawa.fukushima.jp/ → HTTP 403",
-    "https://city.sukagawa.fukushima.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.sukagawa.fukushima.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "秋田県",
-   "city": "三種町",
-   "url": "https://www.town.mitane.akita.jp/",
-   "tried": [
-    "https://www.town.mitane.akita.jp/ → HTTP 403",
-    "https://town.mitane.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.mitane.akita.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "秋田県",
-   "city": "井川町",
-   "url": "https://www.town.ikawa.akita.jp/",
-   "tried": [
-    "https://www.town.ikawa.akita.jp/ → HTTP 403",
-    "https://town.ikawa.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.ikawa.akita.jp/ → HTTP 403"
+    "https://www.town.hisayama.fukuoka.jp/fullflash/index.html → HTTP 404",
+    "https://town.hisayama.fukuoka.jp/fullflash/index.html → HTTP 404",
+    "http://www.town.hisayama.fukuoka.jp/fullflash/index.html → HTTP 404"
    ]
   },
   {
@@ -457,101 +88,42 @@
    ]
   },
   {
-   "pref": "秋田県",
-   "city": "小坂町",
-   "url": "https://www.town.kosaka.akita.jp/",
+   "pref": "長野県",
+   "city": "坂城町",
+   "url": "https://www.town.sakaki.nagano.jp/www/index.html",
    "tried": [
-    "https://www.town.kosaka.akita.jp/ → HTTP 403",
-    "https://town.kosaka.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.kosaka.akita.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "秋田県",
-   "city": "羽後町",
-   "url": "https://www.town.ugo.lg.jp/",
-   "tried": [
-    "https://www.town.ugo.lg.jp/ → HTTP 403",
-    "https://town.ugo.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.ugo.lg.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "秋田県",
-   "city": "藤里町",
-   "url": "https://www.town.fujisato.akita.jp/",
-   "tried": [
-    "https://www.town.fujisato.akita.jp/ → HTTP 403",
-    "https://town.fujisato.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.fujisato.akita.jp/ → HTTP 403"
+    "https://www.town.sakaki.nagano.jp/www/index.html → HTTP 404",
+    "https://town.sakaki.nagano.jp/www/index.html → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.sakaki.nagano.jp/www/index.html → HTTP 404"
    ]
   }
  ],
  "stats": {
-  "attempted": 1450,
+  "attempted": 1440,
   "connection": {
-   "first_try_ok": 1378,
-   "recovered_by_retry": 2,
-   "recovered_by_alt_url": 20,
-   "final_fail": 48,
+   "first_try_ok": 1426,
+   "recovered_by_retry": 0,
+   "recovered_by_alt_url": 4,
+   "final_fail": 9,
    "exception": 0
   },
   "final_fail_reasons": {
-   "HTTP 404": 4,
-   "HTTP 403": 43,
-   "DNS": 1
+   "HTTP 404": 5,
+   "HTTP 403": 2,
+   "DNS": 1,
+   "時間切れ": 1
   },
   "reached_zero_items": {
-   "total": 60,
+   "total": 40,
    "by_reason": {
-    "候補はあったが制度として採れない": 39,
-    "制度ページの候補が見つからない": 21
+    "候補はあったが制度として採れない": 20,
+    "制度ページの候補が見つからない": 20
    }
   },
   "lost_since_last": [
    "埼玉県 横瀬町",
-   "宮城県 七ヶ浜町",
-   "宮城県 利府町",
-   "宮城県 加美町",
-   "宮城県 南三陸町",
-   "宮城県 大和町",
-   "宮城県 大衡村",
-   "宮城県 山元町",
-   "宮城県 松島町",
-   "宮城県 涌谷町",
-   "宮城県 色麻町",
-   "山形県 三川町",
-   "山形県 上山市",
-   "山形県 中山町",
-   "山形県 大石田町",
-   "山形県 寒河江市",
-   "山形県 山辺町",
-   "山形県 庄内町",
-   "山形県 河北町",
-   "山形県 真室川町",
-   "山形県 米沢市",
-   "山形県 舟形町",
-   "山形県 西川町",
-   "山形県 遊佐町",
-   "山形県 長井市",
-   "山形県 飯豊町",
-   "山形県 高畠町",
-   "山形県 鮭川村",
-   "福島県 三島町",
-   "福島県 二本松市",
-   "福島県 伊達市",
-   "福島県 会津若松市",
-   "福島県 平田村",
-   "福島県 白河市",
-   "福島県 相馬市",
-   "福島県 郡山市",
-   "福島県 須賀川市",
-   "秋田県 三種町",
-   "秋田県 井川町",
-   "秋田県 北秋田市",
-   "秋田県 小坂町",
-   "秋田県 羽後町",
-   "秋田県 藤里町"
+   "熊本県 南小国町",
+   "秋田県 北秋田市"
   ],
   "excluded": {
    "total": 175,
@@ -582,25 +154,25 @@
    "others": []
   },
   "items": {
-   "total": 10109,
+   "total": 10150,
    "status": {
-    "open": 1312,
-    "upcoming": 78,
-    "ended": 1815,
-    "unknown": 6904
+    "open": 1346,
+    "upcoming": 90,
+    "ended": 1833,
+    "unknown": 6881
    },
    "basisKind": {
-    "none": 5542,
-    "fiscal_year_only": 1383,
+    "none": 5453,
+    "fiscal_year_only": 1428,
     "ended_notice": 1086,
-    "deadline": 1386,
-    "period": 691,
-    "reopened": 21
+    "deadline": 1420,
+    "period": 741,
+    "reopened": 22
    },
-   "deadline_rate": 0.2496,
-   "amount_rate": 0.5762,
-   "open_with_basis": 1312,
-   "fetched_today": 9851
+   "deadline_rate": 0.2553,
+   "amount_rate": 0.5771,
+   "open_with_basis": 1346,
+   "fetched_today": 10123
   }
  }
 }
