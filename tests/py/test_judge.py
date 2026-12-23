@@ -120,3 +120,23 @@ class SecondCheckTest(unittest.TestCase):
     def test_completion_date_is_not_deadline(self):
         r = cl.judge("申請期間 令和8年6月1日から令和9年1月29日まで 注意:令和9年2月26日までに工事を完了すること。", TODAY)
         self.assertEqual(r["deadline"], "2027-01-29", r)
+
+
+class RollingDeadlineTest(unittest.TestCase):
+    """人ごとに期限が決まる制度は受付中。ただし固定の締切や古い年度があれば受付中にしない。"""
+
+    def test_open(self):
+        for text in ["がん患者ウイッグ購入日の翌日から起算して1年以内に申請してください。",
+                     "申請期限 治療が終了した日から起算して6か月以内"]:
+            with self.subTest(text):
+                r = cl.judge(text, TODAY)
+                self.assertEqual(r["status"], "open", r)
+                self.assertTrue(r["rollingDeadline"])
+
+    def test_not_open(self):
+        for text in ["治療の終了日から1年以内で 令和8年2月20日までに申請してください。",
+                     "令和5年度 購入日から1年以内に申請してください。",
+                     "転入から1年以内の方が対象です。",
+                     "購入日から1年以内に申請してください。受付を終了しました。"]:
+            with self.subTest(text):
+                self.assertNotEqual(cl.judge(text, TODAY)["status"], "open")

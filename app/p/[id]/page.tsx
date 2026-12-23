@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const ctx = { audience: p.audience, pref: p.prefs?.length === 1 ? p.prefs[0] : undefined, city: p.cities?.length === 1 ? p.cities[0] : undefined, purpose };
   const area = p.level === "national" ? "全国" : [p.prefs?.join("・"), p.cities?.join("・")].filter(Boolean).join(" ");
   const it = itemOf(p);
-  const j = it ? { stat: it.stat, basis: it.basis } : judge(p, new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10));
+  const j = it ? { stat: it.stat, basis: it.basis, rolling: it.rollingDeadline ?? undefined } : judge(p, new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10));
   const stat = j.stat;
   const av = it ? amountView(it) : { num: "", unit: main };
   // 同じ都道府県か同じ利用目的で、受付中・受付予定のもの
@@ -84,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             </p>
             <p>
               <span>{stat === "ended" ? "前回の締切" : "申請の締切"}</span>
-              <strong>{stat === "ended" ? date(p.lastDeadline ?? p.deadline) || "受付終了" : date(p.deadline) || (stat === "standing" ? "常設（募集期間なし）" : "締切不明")}</strong>
+              <strong>{stat === "ended" ? date(p.lastDeadline ?? p.deadline) || "受付終了" : date(p.deadline) || (stat === "open" && j.rolling ? `人ごとに決まる（${j.rolling}）` : "") || (stat === "standing" ? "常設（募集期間なし）" : "締切不明")}</strong>
               {stat === "ended" && <small>次回の公募は公式サイトで確認</small>}
               {stat === "unknown" && <small>締切を確認できていません。申請前に公式ページで必ず確認してください。</small>}
             </p>

@@ -7,6 +7,8 @@ export type Judgement = {
   stat: Stat;
   /** 判定の根拠（画面にそのまま出す） */
   basis: string;
+  /** 人ごとの申請期限 */
+  rolling?: string;
 };
 
 /** 法令に基づく常設の給付。年度ごとの募集期間がない（期限は個人ごとの申請期限）。 */
@@ -52,12 +54,33 @@ const COND_END = /次第|しましたら|したら|場合|可能性|ときは|�
 const EXAMPLE = /例[:：]|例えば|〈例〉|（例）/;
 const auto = (p: Program) => !p.checkedAt && p.source === "crawl";
 
+// 人ごとに期限が決まる申請（「購入日の翌日から1年以内に申請」「治療終了日から60日以内」）
+const N = "[0-9０-９一二三四五六七八九十]+\\s*(?:か月|ヶ月|ケ月|カ月|箇月|ヵ月|年|日)以内";
+const ROLLING = new RegExp(`[^。、\\s]{1,24}?(?:日|月)(?:の翌日|の翌月|の属する月の翌月)?(?:から|より|以後)(?:起算して)?[、]?${N}(?:に|で)?[、]?(?:申請|提出|請求|申し込|申込)|(?:申請|提出|請求)(?:期限|期間)[^。]{0,30}?(?:日|月)(?:の翌日|の翌月)?(?:から|より|以後)(?:起算して)?[、]?${N}`);
+const OLD_FY = /(?:令和\s*([0-9０-９]+|元)|平成[0-9０-９]+)\s*年度/g;
+
+/** 人ごとの申請期限の記載。前の年度の記載だけのページは対象にしない。 */
+export function rollingTerm(p: Pick<Program, "basis" | "rollingDeadline">, fyNow = 8): string | null {
+  if (p.rollingDeadline) return p.rollingDeadline;
+  const b = (p.basis ?? "").replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  const m = ROLLING.exec(b);
+  if (!m) return null;
+  // 「令和8年2月20日までに申請」のように固定の日付が同じ文にあれば、人ごとの期限とは言えない
+  const sentence = b.slice(Math.max(0, b.lastIndexOf("。", m.index) + 1), (b.indexOf("。", m.index + m[0].length) + 1 || b.length + 1) - 1);
+  if (/(?:令和|平成)?\s*[0-9元]+\s*年\s*[0-9]+\s*月\s*[0-9]+\s*日/.test(sentence)) return null;
+  const years = [...b.matchAll(OLD_FY)].map((x) => (x[1] === undefined ? 0 : x[1] === "元" ? 1 : Number(x[1])));
+  if (years.length && Math.max(...years) < fyNow - 1) return null;
+  return m[0].replace(/^[\s/|・、:：(（]*(?:は、|は)?/, "").replace(/^(?:申請期限|申請期間|提出期限)[は、：:\s]*/, "").trim();
+}
+
 export function judge(p: Program, today: string): Judgement {
   const src = origin(p);
+  const fyNow = Number(today.slice(0, 4)) - (today.slice(5) >= "04-01" ? 2018 : 2019);
+  const rolled = () => { const r = rollingTerm(p, fyNow); return r ? { stat: "open" as const, basis: `申請期限は人ごとに決まる: 「${r}」（${src}）`, rolling: r } : null; };
   if (p.status === "ended" && auto(p) && COND_END.test(p.basis ?? "") && !/終了しました|締め切りました|終了いたしました/.test(p.basis ?? ""))
-    return { stat: "unknown", basis: `終了の予告はあるが、終了したとは確認できない（${src}）` };
+    return rolled() ?? { stat: "unknown", basis: `終了の予告はあるが、終了したとは確認できない（${src}）` };
   if (p.deadline && p.deadline < today && auto(p) && (EXAMPLE.test(p.basis ?? "") || !deadlineTrusted(p)))
-    return { stat: "unknown", basis: `過去の日付はあるが、申請の締切と確認できない（${src}）` };
+    return rolled() ?? { stat: "unknown", basis: `過去の日付はあるが、申請の締切と確認できない（${src}）` };
   if (p.status === "ended") return { stat: "ended", basis: p.basis ?? `受付終了と判定（${src}${p.lastDeadline ? `、締切 ${ymd(p.lastDeadline)}` : ""}）` };
   const cond = (p.conditionalDeadlines ?? []).filter((c) => c.deadline >= today);
   if (p.deadline && p.deadline < today && cond.length) return { stat: "open", basis: `${cond.map((c) => `${c.condition}は ${ymd(c.deadline)} まで`).join("、")}（${src}）` };
@@ -65,6 +88,7 @@ export function judge(p: Program, today: string): Judgement {
   if (ENDED_NAME.test(p.name)) return { stat: "ended", basis: `題名に受付終了の表示がある（${src}）` };
   if (p.startAt && p.startAt > today) return { stat: "upcoming", basis: `受付開始 ${ymd(p.startAt)}（${src}）` };
   if (UPCOMING_NAME.test(p.name)) return { stat: "upcoming", basis: `題名に受付開始前の表示がある（${src}）` };
+  if (!p.deadline && p.status !== "upcoming") { const r = rolled(); if (r) return r; }
   if (p.status === "unknown") return { stat: "unknown", basis: p.basis ? `受付状況を判定できない: ${p.basis}（${src}）` : `締切・受付期間を確認できていない（${src}）` };
   if (p.deadline && !deadlineTrusted(p)) return { stat: "unknown", basis: `締切らしい日付はあるが、申請の締切と確認できない（${src}）` };
   if (p.deadline) return { stat: "open", basis: `締切 ${ymd(p.deadline)}（${src}）` };

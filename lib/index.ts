@@ -33,7 +33,7 @@ export function isProgramPage(p: Program): boolean {
 function enrich(raw: Program, now: string): Item {
   const p = { ...raw, name: raw.name.replace(SITE_SUFFIX, "") };
   const text = `${p.name} ${p.summary ?? ""}`;
-  const { stat, basis } = judge(p, now);
+  const { stat, basis, rolling } = judge(p, now);
   const uses = USES.filter((u) => u.rx.test(text)).map((u) => u.id);
   if (p.audience === "individual") uses.push("individual");
   const industries = p.audience === "business" ? INDUSTRIES.filter((u) => u.rx.test(text)).map((u) => u.id) : [];
@@ -42,6 +42,7 @@ function enrich(raw: Program, now: string): Item {
     ...p,
     stat,
     basis,
+    rollingDeadline: rolling ?? null,
     amountMax: amountMaxOf(p.amountText),
     uses,
     industries,

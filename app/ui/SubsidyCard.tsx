@@ -71,6 +71,7 @@ export function SubsidyCard({ p, isNew }: { p: Item; isNew?: boolean }) {
 /** 申請期間の表示。締切が分からないときに「随時」と書かない。 */
 export function periodText(p: Item) {
   if (p.startAt || p.deadline) return `${ymd(p.startAt)}〜${ymd(p.deadline)}`;
+  if (p.stat === "open" && p.rollingDeadline) return `申請期限は人ごと（${p.rollingDeadline}）`;
   if (p.stat === "ended") return p.lastDeadline ? `〜${ymd(p.lastDeadline)}（終了）` : "受付終了";
   if (p.stat === "standing") return "常設（募集期間なし）";
   return "締切不明・公式で確認";
