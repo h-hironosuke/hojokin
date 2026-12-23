@@ -13,6 +13,7 @@ import hashlib
 import html
 import json
 import re
+import os
 import sys
 import threading
 import time
@@ -107,6 +108,9 @@ def why(e):
     if "reset" in t or "RemoteDisconnected" in t:
         return "切断"
     return f"{type(r).__name__}: {str(r)[:60]}"
+
+
+RETRY_WAIT = int(os.environ.get("CRAWL_RETRY_WAIT", "180"))
 
 
 def fetch(url, accept="html"):
@@ -799,10 +803,19 @@ def main():
         todo = todo[: int(opt("--limit"))]
     print(f"{today} 組{shard}: {len(todo)}自治体を巡回する（全{len(rows)}）", file=sys.stderr)
 
+    # 都道府県を交互に並べ、同じ県のサイトへ同時に行くのは2つまでにする。
+    # 同じ県の自治体は共通のネットワークや防御装置の裏にあることが多く、一斉に行くと 403 で止められる（東北で確認）。
+    by_pref = {}
+    for r in todo:
+        by_pref.setdefault(r.get("pref", ""), []).append(r)
+    todo = [q.pop(0) for _ in range(max(map(len, by_pref.values()), default=0)) for q in by_pref.values() if q]
+    pref_sem = {k: threading.Semaphore(2) for k in by_pref}
+
     results = {}
     def work(lg):
         try:
-            return lg, crawl_site(lg, today)
+            with pref_sem.get(lg.get("pref", ""), threading.Semaphore(2)):
+                return lg, crawl_site(lg, today)
         except Exception as e:  # 1サイトの失敗で全体を止めない
             print(f"error {lg['city']}: {e}", file=sys.stderr)
             note("例外")
@@ -812,6 +825,23 @@ def main():
     with ThreadPoolExecutor(32) as ex:
         for lg, items in ex.map(work, todo):
             results[rkey(lg)] = items
+    # 一時的な拒否・停止・時間切れで届かなかった自治体を、間をあけて1つずつもう一度試す
+    retry = [r for r in todo if CONN.get(rkey(r)) == "final_fail"
+             and any(re.search(r"HTTP (403|429|5\d\d)|時間切れ|切断", t) for f in FAILURES if (f["pref"], f["city"].replace(" ", "")) == rkey(r) for t in f["tried"])]
+    if retry:
+        print(f"再試行: {len(retry)}自治体（{RETRY_WAIT}秒あけてから1つずつ）", file=sys.stderr)
+        time.sleep(RETRY_WAIT)
+        for r in retry:
+            with _flock:
+                FAILURES[:] = [f for f in FAILURES if (f["pref"], f["city"].replace(" ", "")) != rkey(r)]
+                CONN.pop(rkey(r), None)
+            lg, items = work(r)
+            results[rkey(lg)] = items
+            if items is not None:
+                with _flock:
+                    if CONN.get(rkey(lg)) == "first_try_ok":
+                        CONN[rkey(lg)] = "recovered_by_retry"
+            time.sleep(3)
     reached = {c for c, v in results.items() if v is not None}
     found = sum(len(v) for v in results.values() if v)
     # 届いた自治体は今回の結果で置き換える。届かなかった自治体は前回の結果を残す。
