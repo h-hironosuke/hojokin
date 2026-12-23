@@ -17,5 +17,5 @@ test("固定の締切・古い年度・終了の告知があれば公募中に�
   for (const b of ["治療の終了日から1年以内で 令和8年2月20日までに申請", "令和5年度 購入日から1年以内に申請", "転入から1年以内の方が対象"]) {
     assert.notEqual(judge({ ...base, status: "unknown", basis: b }, T).stat, "open", b);
   }
-  assert.equal(judge({ ...base, status: "ended", basis: "購入日から1年以内に申請。受付を終了しました" }, T).stat, "ended");
+  assert.notEqual(judge({ ...base, status: "ended", basis: "購入日から1年以内に申請。受付を終了しました" }, T).stat, "open");
 });

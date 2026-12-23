@@ -23,6 +23,8 @@ export type Program = {
   /** 条件によって締切が違う場合 */
   /** 人ごとに決まる申請期限（「購入日の翌日から1年以内に申請」） */
   rollingDeadline?: string | null;
+  /** 巡回で読んだページの年度（西暦） */
+  fiscalYear?: number | null;
   conditionalDeadlines?: { condition: string; deadline: string }[];
   completionDeadline?: string | null;
   /** 公式リンクが制度のページではなく一覧・トップページ */

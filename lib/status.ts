@@ -30,7 +30,7 @@ const ENDED_NAME = /受付終了|募集終了|受付を終了|終了しました
 const UPCOMING_NAME = /申請開始は|受付開始は|から受付|受付予定|募集予定/;
 
 // 締切に見えて締切ではない日付の文脈（巡回処理の NOT_DEADLINE と同じ）。公式照合で見つかった誤りへの対策
-const NOT_DEADLINE = /歳|満[0-9０-９]|達する|生まれ|出生|有効期限|有効期間|利用可能|使用でき|閉庁|休庁|年末年始|休業|更新|改正|変更|施行|適用|以降|保険証|受給者証|資格|治療|受診|診療|対象期間|事業期間|毎年/;
+const NOT_DEADLINE = /歳|満[0-9０-９]|達する|生まれ|出生|有効期限|有効期間|利用可能|使用でき|閉庁|休庁|年末年始|休業|更新|改正|変更|施行|適用|以降|保険証|受給者証|資格|治療|受診|診療|対象期間|事業期間|毎年|頃|ごろ/;
 const STRONG_APP = /申請|受付|募集|申込|申し込|提出|締切|締め切|〆切|期限/;
 
 /** 自動巡回の締切が、申請の締切として読める根拠を持っているか。 */
@@ -52,6 +52,8 @@ function origin(p: Program): string {
 // 条件付きの終了予告（「予算がなくなり次第終了」「終了する場合があります」）。終了の告知ではない
 const COND_END = /次第|しましたら|したら|場合|可能性|ときは|時点で|際は|予定数|見込み/;
 const EXAMPLE = /例[:：]|例えば|〈例〉|（例）/;
+const END_NOTICE = /(受付|募集|申請|申込)[^。]{0,8}(終了しました|終了いたしました|締め切りました|締切りました|終了しています)|予算[^。]{0,8}(達しました|達したため)|受付を停止|募集を停止|をもって(受付|募集)?を?終了/;
+const PERIOD_LABEL = /申請期間|受付期間|募集期間|申込期間|申請期限|受付期限|募集期限|提出期限|締切|締め切/;
 const auto = (p: Program) => !p.checkedAt && p.source === "crawl";
 
 // 人ごとに期限が決まる申請（「購入日の翌日から1年以内に申請」「治療終了日から60日以内」）
@@ -81,6 +83,24 @@ export function judge(p: Program, today: string): Judgement {
     return rolled() ?? { stat: "unknown", basis: `終了の予告はあるが、終了したとは確認できない（${src}）` };
   if (p.deadline && p.deadline < today && auto(p) && (EXAMPLE.test(p.basis ?? "") || !deadlineTrusted(p)))
     return rolled() ?? { stat: "unknown", basis: `過去の日付はあるが、申請の締切と確認できない（${src}）` };
+  // 自動取得の「公募終了」は、独立した根拠が2つそろったときだけ（受付中を終了と出す誤りを防ぐ）
+  if (auto(p)) {
+    const cond0 = (p.conditionalDeadlines ?? []).some((c) => c.deadline >= today);
+    const b = p.basis ?? "";
+    const last = p.deadline && p.deadline < today ? p.deadline : p.status === "ended" ? p.lastDeadline ?? p.deadline ?? null : null;
+    const sig: string[] = [];
+    if (END_NOTICE.test(b)) sig.push("終了の告知");
+    if (last && last < today && deadlineTrusted(p) && PERIOD_LABEL.test(b)) sig.push(`申請の締切 ${ymd(last)} を過ぎている`);
+    if (ENDED_NAME.test(p.name)) sig.push("題名に終了の表示");
+    // 2つ目の根拠: 今年度の募集の話であること（年度の記載、または締切が今年度内）
+    const fyStart = `${2018 + fyNow}-04-01`;
+    const fyText = new RegExp(`令和\\s*(${fyNow}|${String.fromCharCode(0xff10 + fyNow)})\\s*年度|今年度|本年度`);
+    if (sig.length && (p.fiscalYear === 2018 + fyNow || fyText.test(`${p.name} ${b}`) || (last != null && last >= fyStart))) sig.push("今年度の募集");
+    if (!cond0 && (p.status === "ended" || last || sig.length)) {
+      if (sig.length >= 2) return { stat: "ended", basis: `${sig.join("、")}（${src}）` };
+      return (sig.includes("終了の告知") ? null : rolled()) ?? { stat: "unknown", basis: `終了の根拠が${sig.length ? `1つ（${sig[0]}）` : "確認できず"}で、終了と確定できない（${src}）` };
+    }
+  }
   if (p.status === "ended") return { stat: "ended", basis: p.basis ?? `受付終了と判定（${src}${p.lastDeadline ? `、締切 ${ymd(p.lastDeadline)}` : ""}）` };
   const cond = (p.conditionalDeadlines ?? []).filter((c) => c.deadline >= today);
   if (p.deadline && p.deadline < today && cond.length) return { stat: "open", basis: `${cond.map((c) => `${c.condition}は ${ymd(c.deadline)} まで`).join("、")}（${src}）` };
