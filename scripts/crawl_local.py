@@ -603,7 +603,11 @@ def alt_roots(root):
             v = urllib.parse.urlunsplit((scheme, h, u.path or "/", u.query, ""))
             if v not in out:
                 out.append(v)
-    return out[:3]
+    out = out[:3]
+    # 登録URLのパスが古い（トップページの移転）ときは、同じホストのルートを試す
+    if (u.path or "/") != "/":
+        out.append(urllib.parse.urlunsplit((u.scheme, host, "/", "", "")))
+    return out
 
 
 def crawl_site(lg, today):
