@@ -42992,7 +42992,7 @@
  },
  {
   "id": "lc-2debb8ff0296",
-  "name": "【白老町】小規模事業者経営改善資金利子補給事業のご案内",
+  "name": "【白老町】小規模事業者経営改善資金利子補給事業",
   "audience": "business",
   "level": "municipality",
   "purposes": [
@@ -55894,7 +55894,7 @@
  },
  {
   "id": "lc-489357d2862a",
-  "name": "市川市飼い主のいない猫の不妊等手術費等の助成制度について",
+  "name": "市川市飼い主のいない猫の不妊等手術費等の助成制度",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -81725,14 +81725,15 @@
    "美里町"
   ],
   "fetchedAt": "2026-12-23",
-  "status": "unknown",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "・申請者の口座情報がわかるもの（通帳等） （注意）令和8年4月1日以降に発行された診断書およびその領収書が対象です。 （注意）診断書取得費用を支払った日から1年以内に申請してください。 その他 ・事務手続き省略のため、交付決定通知や振込通知は発行しま",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "（注意）診断書取得費用を支払った日から1年以内に申請"
  },
  {
   "id": "lc-67257277e157",
@@ -88659,7 +88660,7 @@
  },
  {
   "id": "lc-d2e9e868516e",
-  "name": "和泉市保育士等就職支援補助金について",
+  "name": "和泉市保育士等就職支援補助金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -102302,7 +102303,7 @@
   "cities": [
    "七ヶ浜町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102334,7 +102335,7 @@
   "cities": [
    "七ヶ浜町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102366,7 +102367,7 @@
   "cities": [
    "七ヶ浜町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102398,7 +102399,7 @@
   "cities": [
    "七ヶ浜町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102462,7 +102463,7 @@
   "cities": [
    "利府町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102495,15 +102496,16 @@
   "cities": [
    "利府町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "師の指示書（補装具等を製作した場合に必要です。） （注1）同月内、同一医療機関等内（医科・歯科別）での計算となります。 （注2）医療費を支払った日から2年以内に申請しなければ時効となり、助成が受けられません。 その他 医療機関等窓口で10割支払",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "（注2）医療費を支払った日から2年以内に申請"
  },
  {
   "id": "lc-68a27f5b2167",
@@ -102527,7 +102529,7 @@
   "cities": [
    "利府町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102559,7 +102561,7 @@
   "cities": [
    "加美町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102591,7 +102593,7 @@
   "cities": [
    "加美町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102623,7 +102625,7 @@
   "cities": [
    "加美町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102655,7 +102657,7 @@
   "cities": [
    "加美町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102687,7 +102689,7 @@
   "cities": [
    "加美町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102719,7 +102721,7 @@
   "cities": [
    "加美町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102752,7 +102754,7 @@
   "cities": [
    "南三陸町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102784,7 +102786,7 @@
   "cities": [
    "南三陸町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102816,7 +102818,7 @@
   "cities": [
    "南三陸町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102848,7 +102850,7 @@
   "cities": [
    "南三陸町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102880,15 +102882,16 @@
   "cities": [
    "南三陸町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "申請期限:検査終了日 または 検査開始日から1年を経過した日 のいずれか早い日から6か月以内。 申請期限:治療終了日から6か月以内。 申請期限:治療終了日から6か月以内。 南三陸町不妊検査費・不妊治療費助成事業",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "治療終了日から6か月以内"
  },
  {
   "id": "lc-7493c6b8c9da",
@@ -102912,15 +102915,16 @@
   "cities": [
    "南三陸町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "護者に限ります ） 申請者の 本人確認書類の写し （運転免許証、マイナンバーカード（表面のみ）、パスポート等） 申請書の提出期限 子どもが生まれたとき:出生日の翌日から3箇月以内 小学校入学予定児童:支給申請書をお渡しする際に提出期限（1月中旬を予定）をお知",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "子どもが生まれたとき:出生日の翌日から3箇月以内"
  },
  {
   "id": "lc-e5d536485f32",
@@ -102944,7 +102948,7 @@
   "cities": [
    "南三陸町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -102976,7 +102980,7 @@
   "cities": [
    "大和町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103008,7 +103012,7 @@
   "cities": [
    "大和町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103040,7 +103044,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103072,7 +103076,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103104,7 +103108,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-12",
   "startAt": null,
@@ -103136,7 +103140,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103168,7 +103172,40 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-ca850cafa985",
+  "name": "【大衡村】高齢者世帯に物価高騰対策給付金を支給します",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "care"
+  ],
+  "summary": "高齢者世帯物価高騰対策給付金について エネルギー価格高騰の影響を受けている高齢者世帯の皆様を支援するため、国の重点支援地方交付金を活用し、大衡村高齢者世帯物価高騰対策給付金を支給します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "大衡村",
+  "officialUrl": "https://www.village.ohira.miyagi.jp/3/3/2/2493.html",
+  "window": "大衡村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "大衡村"
+  ],
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103200,7 +103237,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-06-01",
   "startAt": null,
@@ -103232,7 +103269,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-12-18",
   "startAt": "2026-05-01",
@@ -103264,7 +103301,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -103296,7 +103333,7 @@
   "cities": [
    "大衡村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -103328,7 +103365,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103360,7 +103397,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2023-01-30",
   "startAt": "2023-01-30",
@@ -103393,7 +103430,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103425,7 +103462,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103457,7 +103494,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103489,7 +103526,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103521,7 +103558,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103554,7 +103591,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103586,7 +103623,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -103618,7 +103655,7 @@
   "cities": [
    "大郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103938,7 +103975,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -103970,7 +104007,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104002,7 +104039,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104035,7 +104072,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104067,7 +104104,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104099,7 +104136,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2028-03-31",
   "startAt": "2026-07-01",
@@ -104131,7 +104168,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104164,7 +104201,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104197,7 +104234,7 @@
   "cities": [
    "山元町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": "2026-04-01",
@@ -104842,7 +104879,7 @@
   "cities": [
    "涌谷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104874,7 +104911,7 @@
   "cities": [
    "涌谷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-12-18",
   "startAt": "2026-05-01",
@@ -104906,7 +104943,7 @@
   "cities": [
    "涌谷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-12-18",
   "startAt": "2026-05-01",
@@ -104938,7 +104975,7 @@
   "cities": [
    "涌谷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -104970,7 +105007,7 @@
   "cities": [
    "涌谷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -105002,7 +105039,7 @@
   "cities": [
    "涌谷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-06-30",
   "startAt": "2026-05-15",
@@ -105034,7 +105071,7 @@
   "cities": [
    "涌谷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -105529,6 +105566,232 @@
   "basisUrl": "https://www.city.tome.miyagi.jp/kosodateshien/documents/kekkonn1.pdf"
  },
  {
+  "id": "lc-bc428fb45097",
+  "name": "【美里町】合併処理浄化槽維持管理の助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "補助金手続等の一切について業者（保守点検業者又は法定検査センター）へ委任することで、金銭のやり取りや事務負担を軽減できます。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "美里町",
+  "officialUrl": "https://www.town.misato.miyagi.jp/07kurashi/gesuidou/2026-0413-1812-53.html",
+  "window": "美里町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "美里町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "ended",
+  "deadline": "2026-05-11",
+  "startAt": null,
+  "basis": "査を受検し、実績報告書を提出できる方です。 ※単独処理浄化槽に係る浄化槽法第11条の受検費用は対象外です。 ◆募集期間 令和8年5月11日より受付を開始します。 ◆ 助成額 助成対象費用 助成額 浄化槽法第11条に規定",
+  "basisKind": "deadline",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-8153073dfc7f",
+  "name": "【美里町】子ども医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "教育・子育て 目次 【医療費助成の対象となるお子さん】 ・美里町に住所を有していること。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "美里町",
+  "officialUrl": "https://www.town.misato.miyagi.jp/06kyoiku/2012-0815-0957-46.html",
+  "window": "美里町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "美里町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": "3.未就学のお子さんがいる家庭で、 令和7年1月1日に美里町に住所を有していなかった方 は、前住所地の市区町村が発行する令和7年度（令和6年分）の課税証明書（所得額・控除額・扶養人数・課税内容の記載のあるもの）",
+  "basisKind": "fiscal_year_only",
+  "fiscalYear": 2025,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-738ea72f2756",
+  "name": "【美里町】浄化槽設置への助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "合併処理浄化槽を設置又は更新する方への助成を実施します。",
+  "amountText": "上限33万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "美里町",
+  "officialUrl": "https://www.town.misato.miyagi.jp/07kurashi/gesuidou/2025-0605-1829-33.html",
+  "window": "美里町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "美里町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "ended",
+  "deadline": "2026-05-11",
+  "startAt": null,
+  "basis": "浄化槽を設置する方で、町が指定した日（2月末日）までに浄化槽の工事を完了し、実績報告書を提出できる方です。 ◆募集期間 令和8年5月11日から受付を開始します。 ◆ 助成限度額 区分 個別処理区域 集合処理区域 （未供",
+  "basisKind": "deadline",
+  "fiscalYear": 2030,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-a43d3082bf37",
+  "name": "美里町ものづくり企業高圧電気料金物価高騰支援補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "補助金の概要 昨今のエネルギー価格が高騰している中、高圧電力の使用により電気料金の経費負担が増大しているものづくり企業に対し、製造業者の事業継続を図るとともに、地域産業の振興および地域経済の活性化を図るため、電気料金の一部を補助する「美里町",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "美里町",
+  "officialUrl": "https://www.town.misato.miyagi.jp/04sigoto/2026-0921-1112-7.html",
+  "window": "美里町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "美里町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "ended",
+  "deadline": "2026-11-16",
+  "startAt": null,
+  "basis": "※「製造業」とは、日本産業分類に掲げる大分類「E製造業」のことです。 補助金額 1事業者につき一律15万円 申請期限 令和8年11月16日（月）まで ※延長しました。 申請の流れ 対象者要件の確認 → 申請書類等の準備",
+  "basisKind": "deadline",
+  "fiscalYear": 2026,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-3728fd10572e",
+  "name": "美里町中小企業リテンション支援補助金【企業の雇用確保を支援します】",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "趣旨 美里町では、新規学卒者および若年労働者を雇用した町内の中小企業等に対して、安定的な雇用の確保、人材の定着化および町内の転入促進を図るため、美里町中小企業リテンション支援補助金を交付します。",
+  "amountText": "上限18万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "美里町",
+  "officialUrl": "https://www.town.misato.miyagi.jp/04sigoto/2024-0529-retention.html",
+  "window": "美里町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "美里町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "ended",
+  "deadline": "2024-12-28",
+  "startAt": null,
+  "basis": "10月 〜 令和7年9月 ⇒ 令和7年度申請 令和7年10月 〜 令和8年9月 ⇒ 令和8年度申請 申請期限 申請年度の12月28日まで（休日の場合は繰り上げ） 必要書類 〇申請 1.交付申請書（様式第1号） (",
+  "basisKind": "deadline",
+  "fiscalYear": 2024,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-c2805b3465dd",
+  "name": "美里町中小企業等物価高騰支援補助金",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "other_biz"
+  ],
+  "summary": "仕事・産業 目次 エネルギー価格の高騰により厳しい経営環境にある中小企業・小規模企業に対し、事業者の活力維持と地域内経済活動の活性化を図るため、「美里町中小企業等物価高騰支援補助金」を交付いたします。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "美里町",
+  "officialUrl": "https://www.town.misato.miyagi.jp/04sigoto/2026-0609-1452-7.html",
+  "window": "美里町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "美里町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "ended",
+  "deadline": "2026-09-30",
+  "startAt": "2026-07-01",
+  "basis": "）上記（1）がない場合は、業種、資本金額、町内の事業所所在地が確認できる書類の写し（法人事業概況説明書など） 申請期間 令和8年7月1日（水）から9月30日（水）まで 申請の手引き 手引きはこちら（令和8年8月28日更新） (586KB",
+  "basisKind": "period",
+  "fiscalYear": 2026,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-d0ddd85b72db",
+  "name": "美里町子育て世帯乳幼児用紙おむつ物価高騰支援補助金の支給について （お知らせ）",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "福祉 目次 子育て世帯の経済的負担軽減のため、標記補助金を下記の支給対象者に支給いたします。",
+  "amountText": "1人あたり5,000円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "美里町",
+  "officialUrl": "https://www.town.misato.miyagi.jp/fukushi/jido/2026-1109-0852-46.html",
+  "window": "美里町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "宮城県"
+  ],
+  "cities": [
+   "美里町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "ended",
+  "deadline": "2026-11-12",
+  "startAt": null,
+  "basis": "。 受給する方の申請は不要ですが、受給を拒否する方につきましては、同封しました「補助金受給拒否の届出書」に記載いただき、令和8年11月12日まで下記あてに提出いただければ支給はいたしません。 なお、補助金は令和8年11月",
+  "basisKind": "deadline",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
   "id": "lc-edd113d1a9f8",
   "name": "【色麻町】乳幼児・児童医療費助成制度",
   "audience": "individual",
@@ -105551,7 +105814,7 @@
   "cities": [
    "色麻町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -105583,7 +105846,7 @@
   "cities": [
    "色麻町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -115585,7 +115848,7 @@
   "cities": [
    "三川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-04-01",
   "startAt": null,
@@ -115617,7 +115880,7 @@
   "cities": [
    "三川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -115650,7 +115913,7 @@
   "cities": [
    "三川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -115682,7 +115945,7 @@
   "cities": [
    "三川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-29",
   "startAt": "2026-04-01",
@@ -115714,7 +115977,7 @@
   "cities": [
    "三川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-29",
   "startAt": "2026-04-01",
@@ -115747,7 +116010,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-01",
   "startAt": "2026-11-16",
@@ -115784,7 +116047,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-10-31",
   "startAt": null,
@@ -115816,7 +116079,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -115848,7 +116111,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -115880,7 +116143,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2026-12-28",
   "startAt": "2026-04-01",
@@ -115912,7 +116175,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -115945,7 +116208,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": "2026-06-16",
@@ -115977,7 +116240,7 @@
   "cities": [
    "上山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116009,7 +116272,7 @@
   "cities": [
    "中山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116041,7 +116304,7 @@
   "cities": [
    "中山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116074,7 +116337,7 @@
   "cities": [
    "中山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-10",
   "startAt": null,
@@ -116106,7 +116369,7 @@
   "cities": [
    "中山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-12",
   "startAt": "2026-04-01",
@@ -116428,7 +116691,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116460,7 +116723,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-06-30",
   "startAt": null,
@@ -116493,7 +116756,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -116525,7 +116788,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2021-03-31",
   "startAt": null,
@@ -116557,7 +116820,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116589,7 +116852,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -116621,7 +116884,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116653,7 +116916,7 @@
   "cities": [
    "大石田町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2027-05-31",
   "startAt": "2027-01-01",
@@ -116781,7 +117044,7 @@
   "cities": [
    "寒河江市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116813,7 +117076,7 @@
   "cities": [
    "寒河江市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-26",
   "startAt": null,
@@ -116846,7 +117109,7 @@
   "cities": [
    "寒河江市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-26",
   "startAt": null,
@@ -116879,7 +117142,7 @@
   "cities": [
    "寒河江市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116911,7 +117174,7 @@
   "cities": [
    "寒河江市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2027-05-31",
   "startAt": "2027-01-01",
@@ -116943,7 +117206,7 @@
   "cities": [
    "小国町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -116975,7 +117238,7 @@
   "cities": [
    "小国町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117007,7 +117270,7 @@
   "cities": [
    "小国町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117039,7 +117302,7 @@
   "cities": [
    "小国町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117366,7 +117629,7 @@
   "cities": [
    "山辺町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117398,7 +117661,7 @@
   "cities": [
    "山辺町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117430,7 +117693,7 @@
   "cities": [
    "山辺町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117462,7 +117725,7 @@
   "cities": [
    "山辺町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -117494,7 +117757,7 @@
   "cities": [
    "山辺町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117654,7 +117917,7 @@
   "cities": [
    "新庄市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117687,7 +117950,7 @@
   "cities": [
    "新庄市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2022-02-28",
   "startAt": null,
@@ -117719,7 +117982,39 @@
   "cities": [
    "新庄市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-c8d5def8427f",
+  "name": "【新庄市】自立支援教育訓練給付金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "work_study"
+  ],
+  "summary": "母子家庭の母または父子家庭の父が、就職に有利な教育訓練を受講する場合、受講料の一部を給付する制度です。",
+  "amountText": "上限20万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "新庄市",
+  "officialUrl": "https://www.city.shinjo.yamagata.jp/s007/070/20160415155415.html",
+  "window": "新庄市の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "新庄市"
+  ],
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117751,7 +118046,7 @@
   "cities": [
    "新庄市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -117943,7 +118238,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-05-31",
   "startAt": null,
@@ -117975,7 +118270,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": "2026-04-01",
@@ -118007,7 +118302,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -118039,7 +118334,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118071,7 +118366,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118103,7 +118398,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118135,7 +118430,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -118167,7 +118462,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -118199,7 +118494,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118231,7 +118526,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118263,7 +118558,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118295,7 +118590,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118327,7 +118622,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118359,7 +118654,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -118391,7 +118686,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -118423,7 +118718,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2027-05-31",
   "startAt": "2027-01-01",
@@ -118455,7 +118750,7 @@
   "cities": [
    "河北町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118616,7 +118911,7 @@
   "cities": [
    "真室川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118648,7 +118943,7 @@
   "cities": [
    "真室川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118680,7 +118975,7 @@
   "cities": [
    "真室川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118712,7 +119007,7 @@
   "cities": [
    "真室川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118744,7 +119039,7 @@
   "cities": [
    "真室川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118776,7 +119071,7 @@
   "cities": [
    "米沢市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118809,7 +119104,7 @@
   "cities": [
    "米沢市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-15",
   "startAt": "2026-10-01",
@@ -118841,7 +119136,7 @@
   "cities": [
    "米沢市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118873,7 +119168,7 @@
   "cities": [
    "米沢市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -118905,7 +119200,7 @@
   "cities": [
    "米沢市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -118937,7 +119232,7 @@
   "cities": [
    "米沢市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-04-01",
   "startAt": null,
@@ -118969,7 +119264,7 @@
   "cities": [
    "米沢市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-26",
   "startAt": "2026-06-01",
@@ -119002,7 +119297,7 @@
   "cities": [
    "舟形町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119034,7 +119329,7 @@
   "cities": [
    "舟形町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119066,15 +119361,16 @@
   "cities": [
    "舟形町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "る意思を有すること。 町民税等を滞納していないこと。 過去に夫婦のいずれかが祝い金の交付を受けていないこと。 申請方法 祝金:婚姻届受理日から90日以内に申請してください 祝品:上記の申請から1年後の月末までに申請してください 申請書は、",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "祝金:婚姻届受理日から90日以内に申請"
  },
  {
   "id": "lc-39deb6e544fe",
@@ -119098,7 +119394,7 @@
   "cities": [
    "舟形町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119130,7 +119426,7 @@
   "cities": [
    "西川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119162,7 +119458,7 @@
   "cities": [
    "西川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119194,7 +119490,7 @@
   "cities": [
    "西川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119226,7 +119522,7 @@
   "cities": [
    "西川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119258,7 +119554,7 @@
   "cities": [
    "西川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119290,7 +119586,7 @@
   "cities": [
    "西川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119322,7 +119618,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -119354,7 +119650,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2027-05-31",
   "startAt": "2027-01-01",
@@ -119386,7 +119682,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119419,7 +119715,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -119452,7 +119748,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -119485,7 +119781,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -119517,7 +119813,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-12",
   "startAt": "2026-08-19",
@@ -119550,7 +119846,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119582,7 +119878,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119614,7 +119910,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -119646,7 +119942,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -119678,7 +119974,7 @@
   "cities": [
    "遊佐町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -120116,6 +120412,263 @@
   "completionDeadline": null
  },
  {
+  "id": "lc-b567ae7f9c4d",
+  "name": "【金山町】常用労働者新規雇用奨励金（産業振興条例）",
+  "audience": "business",
+  "level": "municipality",
+  "purposes": [
+   "employment"
+  ],
+  "summary": "対象者 増員のために常用労働者を1年以上雇用した事業者 （令和10年3月31日までは、増員のためでなくても対象となります。",
+  "amountText": "1人あたり10万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/shigoto_sangyo/kigyoshien/1589.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-90617a06420d",
+  "name": "【金山町】病児預かり保育施設利用料助成金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "病児預かり事業を実施している「オープンハウスこんぺいとう」（新庄市）を利用した際の料金を一部助成します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/kosodate_kyoiku/kosodate/teate_josei/1511.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-f902496817b7",
+  "name": "【金山町】要介護者等移送サービス助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "リフト付き車両による移送サービスの利用料金の一部を助成します。",
+  "amountText": "上限2万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/kenko_fukushi/fukushi/koureisyahukushi/1444.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-6ece0ced633c",
+  "name": "【金山町】認可外保育施設入所者多子負担軽減補助金交付事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "兄弟姉妹が認定こども園と認可外保育施設に同時に通っている場合や、認可外保育施設に2人以上同時に通っている場合に、保育料の補助を行っています。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/kosodate_kyoiku/kosodate/teate_josei/880.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "open",
+  "deadline": "2027-03-31",
+  "startAt": null,
+  "basis": "の数によって、世帯の限度額が異なります 詳細は、担当までお問い合わせください 手続き ●申請書 ●必要な書類 当該年度の3月31日までに、上記書類を添えて役場健康福祉課へ申請してください 提出された書類を確認後",
+  "basisKind": "deadline",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-3d1cf696c214",
+  "name": "【金山町】資格取得支援事業補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "work_study"
+  ],
+  "summary": "求職者や学生の雇用促進と町内事業所に勤務する労働者の技術向上等を支援します。",
+  "amountText": "上限8万円、補助率 2分の1",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/shigoto_sangyo/shuro/4626.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "open",
+  "deadline": "2027-03-31",
+  "startAt": null,
+  "basis": "[PDF] 費 資格取得に必ず要する講習等の受講料（教材費含む）、受験料、資格登録料など ※参考書の購入費や旅費等は除く 申請期限 令和9年3月31日まで 手続き 補助金交付申請書に次の書類を添えてまちづくり課商工観光係へ提出 ・",
+  "basisKind": "deadline",
+  "fiscalYear": 2026,
+  "conditionalDeadlines": [],
+  "completionDeadline": null,
+  "basisUrl": "https://www.town.kaneyama.yamagata.jp/material/files/group/1/R8sikaku.pdf"
+ },
+ {
+  "id": "lc-522b02d85de9",
+  "name": "金山町難聴者補聴器購入助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "聴力の低下により日常生活に支障をきたしている方へ、補聴器購入費用の一部を助成することにより、社会参加の促進、認知症予防及びうつ予防を図ることを目的としています。",
+  "amountText": "上限4万円、補助率 2分の1",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/kenko_fukushi/fukushi/koureisyahukushi/4155.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-2a9c7070e005",
+  "name": "金山町高齢者ハンドル形電動車いす購入助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": ")の購入に対し、費用の一部を助成することにより、高齢者が外出する際の利便性の向上と、社会参加の促進を図ることを目的としています。",
+  "amountText": "補助率 3分の1",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/kenko_fukushi/fukushi/koureisyahukushi/4156.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-6b9690fe727c",
+  "name": "金山町高齢者等エアコン設置助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "高齢者等エアコン設置等の助成を助成します ▼対象世帯・対象エアコン (ア)のいずれか1つに当てはまり、(イ)の3つすべてに該当すると助成がうけられます。",
+  "amountText": "上限5万円、補助率 10/10",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "金山町",
+  "officialUrl": "https://www.town.kaneyama.yamagata.jp/kurashi/kenko_fukushi/fukushi/sonotahukushi/4154.html",
+  "window": "金山町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "山形県"
+  ],
+  "cities": [
+   "金山町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "open",
+  "deadline": "2027-01-31",
+  "startAt": null,
+  "basis": "申請者が助成限度額を超えた差額を支払ったあと、事業者の口座に助成金を振り込みます。 ▼手続きの流れ 1.申請書の提出(令和9年1月末まで) 2.職員が自宅へ訪問しエアコンがないことを確認します。 3.申請者へ決定",
+  "basisKind": "deadline",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
   "id": "lc-385c89c62596",
   "name": "【長井市】令和8年度 猫の不妊去勢手術費用補助事業",
   "audience": "individual",
@@ -120137,7 +120690,7 @@
   "cities": [
    "長井市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": "2026-04-01",
@@ -120169,7 +120722,7 @@
   "cities": [
    "長井市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -120201,7 +120754,7 @@
   "cities": [
    "長井市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-28",
   "startAt": "2026-04-01",
@@ -120233,7 +120786,7 @@
   "cities": [
    "飯豊町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2017-03-31",
   "startAt": null,
@@ -120265,7 +120818,7 @@
   "cities": [
    "飯豊町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -120297,7 +120850,7 @@
   "cities": [
    "飯豊町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-06-30",
   "startAt": "2026-04-01",
@@ -120329,7 +120882,7 @@
   "cities": [
    "飯豊町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -120361,7 +120914,7 @@
   "cities": [
    "高畠町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -120393,7 +120946,7 @@
   "cities": [
    "高畠町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -120426,7 +120979,7 @@
   "cities": [
    "高畠町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-03-31",
   "startAt": "2025-09-01",
@@ -120458,7 +121011,7 @@
   "cities": [
    "高畠町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-05",
   "startAt": null,
@@ -120490,7 +121043,7 @@
   "cities": [
    "高畠町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -120522,7 +121075,7 @@
   "cities": [
    "鮭川村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-10-30",
   "startAt": null,
@@ -120554,7 +121107,7 @@
   "cities": [
    "鮭川村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -151714,7 +152267,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -151746,7 +152299,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -151778,7 +152331,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -151810,7 +152363,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -151842,7 +152395,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -151874,7 +152427,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -151906,7 +152459,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-04-30",
   "startAt": null,
@@ -151938,15 +152491,16 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "3年4月1日以後に、住宅(本人または配偶者所有)の取得または改修を完了した、次の項目のすべてに該当する転入定住者です。 転入した日から4年以内に申請すること。 10年以上の定住を誓約すること。 奨励金交付申請書の提出日において、",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "転入した日から4年以内に申請"
  },
  {
   "id": "lc-e00af217c57e",
@@ -151970,7 +152524,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -152002,7 +152556,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -152034,7 +152588,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -152066,7 +152620,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -152098,7 +152652,7 @@
   "cities": [
    "庄原市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -160147,7 +160701,7 @@
  },
  {
   "id": "lc-06810b956a1b",
-  "name": "内子町障がい者タクシー利用助成事業について",
+  "name": "内子町障がい者タクシー利用助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -244667,15 +245221,17 @@
   "cities": [
    "三島町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "[PDF] 施する期間 ➎ 支給申請書の提出 【事業主】 ➌ 計画書の受理・認定 【労働局・ハローワーク】 ➏ 支給審査・支給決定 ※起業開始日から11か月以内に提出してください。 ※計画期間満了の翌日から2か月以内に提出してください。 計画期間",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "※起業開始日から11か月以内に提出",
+  "basisUrl": "https://www.town.mishima.fukushima.jp/uploaded/attachment/1031.pdf"
  },
  {
   "id": "lc-8abcc4709746",
@@ -244699,7 +245255,7 @@
   "cities": [
    "三島町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -244731,7 +245287,7 @@
   "cities": [
    "三島町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-11-25",
   "startAt": null,
@@ -244763,7 +245319,7 @@
   "cities": [
    "三島町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -244796,7 +245352,7 @@
   "cities": [
    "三島町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -244829,7 +245385,7 @@
   "cities": [
    "三春町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-10-01",
   "startAt": null,
@@ -244861,7 +245417,7 @@
   "cities": [
    "三春町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -244894,15 +245450,16 @@
   "cities": [
    "三春町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "い。また、領収書をお持ちいただければ、医療機関からの証明がなくても申請できますので、子育て支援課までお越しください。 ※申請期間は診療を受けた翌日から起算して5年以内です。5年を過ぎると助成対象になりませんので注意してください。また、保険適用外診",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "診療を受けた翌日から起算して5年以内"
  },
  {
   "id": "lc-3accc54b24e0",
@@ -244926,7 +245483,7 @@
   "cities": [
    "三春町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -244959,7 +245516,7 @@
   "cities": [
    "三春町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -244991,7 +245548,7 @@
   "cities": [
    "三春町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-09-30",
   "startAt": null,
@@ -245023,7 +245580,7 @@
   "cities": [
    "下郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -245055,7 +245612,7 @@
   "cities": [
    "下郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245088,7 +245645,7 @@
   "cities": [
    "下郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245120,7 +245677,7 @@
   "cities": [
    "下郷町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-19",
   "startAt": "2026-04-01",
@@ -245152,7 +245709,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-05-31",
   "startAt": null,
@@ -245185,7 +245742,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245217,7 +245774,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245250,7 +245807,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-02-25",
   "startAt": null,
@@ -245282,7 +245839,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-01",
   "startAt": "2026-04-01",
@@ -245319,7 +245876,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-06-17",
   "startAt": "2026-05-18",
@@ -245351,7 +245908,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-15",
   "startAt": null,
@@ -245384,7 +245941,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245417,7 +245974,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245449,7 +246006,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245481,7 +246038,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245513,7 +246070,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-05-31",
   "startAt": null,
@@ -245546,7 +246103,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245578,7 +246135,7 @@
   "cities": [
    "二本松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-11-30",
   "startAt": "2026-06-01",
@@ -245610,7 +246167,7 @@
   "cities": [
    "伊達市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-29",
   "startAt": null,
@@ -245642,7 +246199,7 @@
   "cities": [
    "伊達市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-05",
   "startAt": null,
@@ -245674,7 +246231,7 @@
   "cities": [
    "伊達市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245706,7 +246263,7 @@
   "cities": [
    "伊達市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -245739,7 +246296,7 @@
   "cities": [
    "会津坂下町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245771,7 +246328,7 @@
   "cities": [
    "会津坂下町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245803,7 +246360,7 @@
   "cities": [
    "会津坂下町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245835,7 +246392,7 @@
   "cities": [
    "会津坂下町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245867,7 +246424,7 @@
   "cities": [
    "会津坂下町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-07-31",
   "startAt": null,
@@ -245899,7 +246456,7 @@
   "cities": [
    "会津坂下町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245931,7 +246488,7 @@
   "cities": [
    "会津坂下町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245964,7 +246521,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -245996,7 +246553,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2028-03-31",
   "startAt": "2027-04-01",
@@ -246028,7 +246585,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -246060,7 +246617,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246092,7 +246649,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246124,7 +246681,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -246157,7 +246714,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": "2026-01-01",
@@ -246189,7 +246746,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246221,7 +246778,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246253,7 +246810,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-11-02",
   "startAt": "2026-05-01",
@@ -246285,7 +246842,7 @@
   "cities": [
    "会津若松市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2026-12-31",
   "startAt": null,
@@ -246317,7 +246874,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246350,7 +246907,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -246382,7 +246939,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246414,7 +246971,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246446,7 +247003,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246478,7 +247035,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246510,7 +247067,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246542,7 +247099,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246574,7 +247131,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -246606,7 +247163,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -246638,7 +247195,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -246670,7 +247227,7 @@
   "cities": [
    "北塩原村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -246703,7 +247260,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246735,7 +247292,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246767,7 +247324,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2027-02-26",
   "startAt": "2027-01-18",
@@ -246799,7 +247356,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246831,7 +247388,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246864,7 +247421,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246897,7 +247454,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246929,7 +247486,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246961,7 +247518,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -246993,7 +247550,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2029-03-31",
   "startAt": "2028-04-01",
@@ -247026,7 +247583,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247058,7 +247615,7 @@
   "cities": [
    "南会津町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247090,15 +247647,16 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "賃 航空賃 車賃 (注意)領収書等により、出発地と到着地が明確なものに限ります。 助成額 助成率 2/3 上限10万円 申請期間 就職活動を行った日から6か月以内 （注意）1人1回限りの申請となります (2)市内転居費用助成金 対象者 市外就",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "就職活動を行った日から6か月以内"
  },
  {
   "id": "lc-01fb38d9fce1",
@@ -247122,7 +247680,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2023-02-28",
   "startAt": null,
@@ -247155,7 +247713,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247187,7 +247745,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247219,15 +247777,16 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": "第3子以降の子を養育している保護者で、次のすべてを満たす方 ・令和8年4月1日以降に第3子以降の子を出生した方、又は、令和8年度に第3子以降の子が小学校へ入学した方 ・市内に住所があり、第3子以降の子と同一世",
-  "basisKind": "fiscal_year_only",
+  "basis": "送またはこども家庭課窓口までご持参ください。 (注意)郵送の際に使う封筒・切手は、恐れ入りますが各自でご準備ください。 提出期限 (1) 第3子以降のお子さまが出生したとき 出生日から30日以内に申請ください。 (2) 第3子以降のお子さまが小学校へ入学したとき 新たに小学",
+  "basisKind": "rolling",
   "fiscalYear": 2026,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "(1) 第3子以降のお子さまが出生したとき 出生日から30日以内"
  },
  {
   "id": "lc-230bc0356211",
@@ -247251,7 +247810,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-10-31",
   "startAt": null,
@@ -247284,7 +247843,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247316,7 +247875,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-10-30",
   "startAt": "2026-10-01",
@@ -247348,7 +247907,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247381,7 +247940,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -247414,7 +247973,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -247446,7 +248005,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-01-30",
   "startAt": null,
@@ -247478,7 +248037,7 @@
   "cities": [
    "南相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247640,7 +248199,7 @@
   "cities": [
    "古殿町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -247673,7 +248232,7 @@
   "cities": [
    "古殿町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248002,7 +248561,7 @@
   "cities": [
    "国見町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248034,7 +248593,7 @@
   "cities": [
    "国見町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248067,7 +248626,7 @@
   "cities": [
    "国見町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248099,7 +248658,7 @@
   "cities": [
    "国見町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248132,7 +248691,7 @@
   "cities": [
    "国見町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248164,7 +248723,7 @@
   "cities": [
    "国見町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2022-04-01",
   "startAt": null,
@@ -248197,7 +248756,7 @@
   "cities": [
    "大玉村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248229,7 +248788,7 @@
   "cities": [
    "大玉村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248262,7 +248821,7 @@
   "cities": [
    "大玉村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248294,7 +248853,7 @@
   "cities": [
    "大玉村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-31",
   "startAt": "2026-04-01",
@@ -248326,7 +248885,7 @@
   "cities": [
    "大玉村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248358,7 +248917,7 @@
   "cities": [
    "大玉村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-19",
   "startAt": null,
@@ -248390,7 +248949,7 @@
   "cities": [
    "大玉村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-31",
   "startAt": null,
@@ -248423,7 +248982,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248455,7 +249014,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248488,7 +249047,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248520,7 +249079,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248552,7 +249111,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248585,7 +249144,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248617,7 +249176,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-10-31",
   "startAt": "2026-04-01",
@@ -248650,7 +249209,7 @@
   "cities": [
    "天栄村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248683,7 +249242,7 @@
   "cities": [
    "富岡町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248716,7 +249275,7 @@
   "cities": [
    "富岡町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248748,7 +249307,7 @@
   "cities": [
    "富岡町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248780,7 +249339,7 @@
   "cities": [
    "富岡町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248812,13 +249371,110 @@
   "cities": [
    "富岡町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-07-15",
   "startAt": null,
   "basis": "KB] 3.提出先 補助金を申請される場合は以下の提出先に、郵送または窓口で提出をお願いします。 提出期限 第1回公募 令和8年7月15日（水曜日） 第2回公募 令和8年9月30日（水曜日） 第3回公募 令和8年12月",
   "basisKind": "deadline",
   "fiscalYear": 2026,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-6d97c7acec11",
+  "name": "「川俣町賃貸空き家改修等支援金」",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform",
+   "moving"
+  ],
+  "summary": "用ページを表示する 掲載日：2026年4月1日更新 川俣町では、定住することを目的として空き家を賃貸し、改修や片付けをする方を支援するため、最大１００万円の支援金を交付します。",
+  "amountText": "上限100万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "川俣町",
+  "officialUrl": "https://www.town.kawamata.lg.jp/site/kurashi-tetsuzuki/chintaiakiyakaishu.html",
+  "window": "川俣町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "川俣町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": "2023-02-15"
+ },
+ {
+  "id": "lc-0152dd7d8488",
+  "name": "【川内村】太陽光発電システム設置費補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "太陽光発電は、「太陽電池」と呼ばれる装置を用いて、太陽の光エネルギーを直接電気に変換できる発電システムです。現在、日本は石油や石炭などのエネルギー資源のほとんどを諸外国からの輸...",
+  "amountText": "上限12.5万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "川内村",
+  "officialUrl": "https://www.kawauchimura.jp/kurashi/sumai-seikatsu/kakushuhojo/page000139.html",
+  "window": "川内村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "川内村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": "「来て かわうち」住宅取得支援事業について 川内村空き家バンク登録促進等事業補助金 川内村若者定住応援交付金について 令和3年度福島県沖地震による住宅の応急修理制度 住まい再建業者検索サイト 光ファイバーBフ",
+  "basisKind": "fiscal_year_only",
+  "fiscalYear": 2021,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-8c099323e888",
+  "name": "川内村空き家バンク登録促進等事業補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "reform"
+  ],
+  "summary": "空き家・空き地バンクへの登録の促進を目的として、対象となる方に対して補助金を交付します。登録促進事業交付対象者空き家バンクへ登録を申し込む方対象事業家屋内の清掃及び家財道具等...",
+  "amountText": "上限15万円、補助率 2分の1",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "川内村",
+  "officialUrl": "https://www.kawauchimura.jp/kurashi/sumai-seikatsu/kakushuhojo/page001046.html",
+  "window": "川内村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "川内村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": "「来て かわうち」住宅取得支援事業について 川内村空き家バンク登録促進等事業補助金 川内村若者定住応援交付金について 令和3年度福島県沖地震による住宅の応急修理制度 住まい再建業者検索サイト 光ファイバーBフ",
+  "basisKind": "fiscal_year_only",
+  "fiscalYear": 2021,
   "conditionalDeadlines": [],
   "completionDeadline": null
  },
@@ -248844,7 +249500,7 @@
   "cities": [
    "平田村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-26",
   "startAt": "2026-04-01",
@@ -248877,7 +249533,7 @@
   "cities": [
    "平田村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248909,7 +249565,7 @@
   "cities": [
    "平田村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2024-01-31",
   "startAt": null,
@@ -248946,7 +249602,7 @@
   "cities": [
    "平田村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -248979,7 +249635,7 @@
   "cities": [
    "平田村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249012,7 +249668,7 @@
   "cities": [
    "平田村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249045,7 +249701,7 @@
   "cities": [
    "広野町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249077,7 +249733,7 @@
   "cities": [
    "広野町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249109,7 +249765,7 @@
   "cities": [
    "広野町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-11-25",
   "startAt": "2026-10-09",
@@ -249141,7 +249797,7 @@
   "cities": [
    "広野町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249173,7 +249829,7 @@
   "cities": [
    "広野町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249206,7 +249862,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249238,7 +249894,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-07-31",
   "startAt": null,
@@ -249270,7 +249926,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2026-12-31",
   "startAt": null,
@@ -249302,7 +249958,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249335,7 +249991,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249367,7 +250023,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249400,7 +250056,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -249432,7 +250088,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-03-31",
   "startAt": null,
@@ -249465,7 +250121,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249497,7 +250153,7 @@
   "cities": [
    "本宮市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249529,7 +250185,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249561,7 +250217,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249594,7 +250250,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249626,7 +250282,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249658,7 +250314,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249691,7 +250347,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-11-30",
   "startAt": null,
@@ -249723,7 +250379,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249755,7 +250411,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249788,7 +250444,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249820,7 +250476,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249852,7 +250508,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249884,7 +250540,7 @@
   "cities": [
    "桑折町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249916,7 +250572,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249949,7 +250605,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -249981,7 +250637,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-09-16",
   "startAt": "2025-09-10",
@@ -250013,7 +250669,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250045,7 +250701,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250077,7 +250733,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250109,7 +250765,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250141,7 +250797,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-09-16",
   "startAt": "2025-09-10",
@@ -250173,7 +250829,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250205,7 +250861,7 @@
   "cities": [
    "棚倉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-09-16",
   "startAt": "2025-09-10",
@@ -250237,7 +250893,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250269,7 +250925,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-31",
   "startAt": null,
@@ -250301,7 +250957,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250333,7 +250989,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250366,7 +251022,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-03-31",
   "startAt": null,
@@ -250398,7 +251054,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250431,7 +251087,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250463,7 +251119,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250496,7 +251152,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250528,7 +251184,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2023-03-10",
   "startAt": null,
@@ -250561,7 +251217,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250594,7 +251250,7 @@
   "cities": [
    "楢葉町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -250627,7 +251283,7 @@
   "cities": [
    "浪江町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-28",
   "startAt": null,
@@ -250659,7 +251315,7 @@
   "cities": [
    "浪江町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250692,7 +251348,7 @@
   "cities": [
    "浪江町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250724,7 +251380,7 @@
   "cities": [
    "浪江町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250757,7 +251413,7 @@
   "cities": [
    "浪江町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250789,7 +251445,7 @@
   "cities": [
    "浪江町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250822,7 +251478,7 @@
   "cities": [
    "浪江町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-26",
   "startAt": null,
@@ -250855,7 +251511,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250887,7 +251543,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250920,7 +251576,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250952,7 +251608,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -250984,7 +251640,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251016,7 +251672,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251048,7 +251704,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251080,7 +251736,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2017-04-10",
   "startAt": null,
@@ -251112,7 +251768,7 @@
   "cities": [
    "猪苗代町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251144,7 +251800,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-15",
   "startAt": null,
@@ -251177,7 +251833,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251210,7 +251866,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251242,7 +251898,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251274,7 +251930,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251307,7 +251963,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251339,7 +251995,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -251371,7 +252027,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-04-30",
   "startAt": null,
@@ -251403,7 +252059,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251435,7 +252091,7 @@
   "cities": [
    "田村市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-05-29",
   "startAt": null,
@@ -251468,7 +252124,7 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": "2026-04-01",
@@ -251501,13 +252157,13 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
-  "fiscalYear": null,
+  "basis": "るキーワード 閲覧ランキング ハローワーク白河求人情報 ごみ収集カレンダー 地域の掲示板 小峰城跡【こみねじょうあと】 令和8年度 休日救急医療当番医 ホーム 子育て・健康・福祉 子育て こども医療費助成 子育",
+  "basisKind": "fiscal_year_only",
+  "fiscalYear": 2026,
   "conditionalDeadlines": [],
   "completionDeadline": null
  },
@@ -251534,7 +252190,7 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251566,13 +252222,13 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
-  "fiscalYear": null,
+  "basis": "るキーワード 閲覧ランキング ハローワーク白河求人情報 ごみ収集カレンダー 地域の掲示板 小峰城跡【こみねじょうあと】 令和8年度 休日救急医療当番医 ホーム 子育て・健康・福祉 子育て 妊産婦医療費助成 子育",
+  "basisKind": "fiscal_year_only",
+  "fiscalYear": 2026,
   "conditionalDeadlines": [],
   "completionDeadline": null
  },
@@ -251598,15 +252254,16 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": "るキーワード 閲覧ランキング ハローワーク白河求人情報 小峰城跡【こみねじょうあと】 ごみ収集カレンダー 地域の掲示板 令和8年度 休日救急医療当番医 ホーム 暮らし・手続き 移住・定住 【移住支援】白河市引越",
-  "basisKind": "fiscal_year_only",
+  "basis": "規定する暴力団及び暴力団員等 である方ではないこと その他市長が補助対象者として不適当と認める方ではないこと 申請方法 申請期限 市内に住民登録をした日から起算して6ヶ月以内 ※申請は、先着順に行い、受け付けた申請に係る補助金の合計が予算の範囲を超えると",
+  "basisKind": "rolling",
   "fiscalYear": 2026,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "市内に住民登録をした日から起算して6ヶ月以内"
  },
  {
   "id": "lc-80b36ed97870",
@@ -251630,7 +252287,7 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "upcoming",
   "deadline": "2027-03-31",
   "startAt": "2027-01-04",
@@ -251662,7 +252319,7 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -251694,13 +252351,13 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
-  "fiscalYear": null,
+  "basis": "るキーワード 閲覧ランキング ハローワーク白河求人情報 ごみ収集カレンダー 地域の掲示板 小峰城跡【こみねじょうあと】 令和8年度 休日救急医療当番医 ホーム 子育て・健康・福祉 子育て 白河市不妊治療費助成事",
+  "basisKind": "fiscal_year_only",
+  "fiscalYear": 2026,
   "conditionalDeadlines": [],
   "completionDeadline": null
  },
@@ -251726,7 +252383,7 @@
   "cities": [
    "白河市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251758,7 +252415,7 @@
   "cities": [
    "相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251791,7 +252448,7 @@
   "cities": [
    "相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251823,7 +252480,7 @@
   "cities": [
    "相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -251855,7 +252512,7 @@
   "cities": [
    "相馬市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-10-30",
   "startAt": "2026-04-15",
@@ -251888,7 +252545,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251921,7 +252578,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -251953,7 +252610,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -251985,7 +252642,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252017,7 +252674,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252049,7 +252706,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252081,7 +252738,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252114,7 +252771,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -252146,7 +252803,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252178,7 +252835,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252210,7 +252867,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -252242,7 +252899,7 @@
   "cities": [
    "矢吹町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252274,7 +252931,7 @@
   "cities": [
    "矢祭町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-11-28",
   "startAt": "2025-10-14",
@@ -252307,7 +252964,7 @@
   "cities": [
    "矢祭町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252340,7 +252997,7 @@
   "cities": [
    "矢祭町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252373,7 +253030,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252405,7 +253062,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252437,7 +253094,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-03-31",
   "startAt": null,
@@ -252469,7 +253126,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-06-03",
   "startAt": null,
@@ -252502,7 +253159,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -252534,7 +253191,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252566,7 +253223,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": "2026-04-01",
@@ -252598,7 +253255,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252630,7 +253287,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252662,7 +253319,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252694,7 +253351,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252726,7 +253383,7 @@
   "cities": [
    "石川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252758,7 +253415,7 @@
   "cities": [
    "磐梯町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252801,6 +253458,458 @@
   "completionDeadline": null
  },
  {
+  "id": "lc-7a6f9c7bd420",
+  "name": "【西郷村】こども医療費助成制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "高校生相当年齢まで（18歳に達した日以降の最初の3月31日まで）のこどもに受給資格証を交付し、病院・薬局などで保険診療を受けた際に支払う自己負担分を助成する制度です。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kosodate_kyoiku/kosodate/josei_hojo/4847.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-da53b5a53197",
+  "name": "【西郷村】にしごう新幹線通学補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "work_study"
+  ],
+  "summary": "学生が卒業した後の地元への定着（定住促進）を図るため、村内から大学等に新幹線通学する大学生等に対し、補助金を交付する制度です。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kosodate_kyoiku/kosodate/josei_hojo/5674.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-e2211241977b",
+  "name": "【西郷村】ひとり親家庭医療費助成",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "marriage_child"
+  ],
+  "summary": "高校生相当年齢まで（18歳に達した日以降の最初の3月31日まで）の児童を監護している配偶者のない父親または母親が治療を受けた場合に、その医療費の一部を助成します。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kosodate_kyoiku/kosodate/josei_hojo/1691.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-826913f3378d",
+  "name": "【西郷村】介護職員初任者研修及び実務者研修支援補助金交付事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "介護資格取得のための費用の一部を補助します。",
+  "amountText": "上限6万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kenko_iryo_fukushi/kaigo/5628.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-a42484947142",
+  "name": "【西郷村】子ども・子育て支援金制度",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "」は、子ども・子育て支援法等の一部を改正する法律（令和6年法律第47号）の施行に伴い、全世代や企業の皆様から支援金を拠出いただき、その財源を活用して子育て世代への給付を拡充し、社会全体でこどもや子育て世代を支えていく仕組みです。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kurashi_tetsuzuki/hoken_nenkin/6147.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": "子ども・子育て支援金制度 Tweet   令和8年度より、子ども・子育て支援金制度が始まります。 子ども・子育て支援金制度とは 令和",
+  "basisKind": "fiscal_year_only",
+  "fiscalYear": 2026,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-3a579fcd94f5",
+  "name": "【西郷村】高齢者にやさしい住まいづくり助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "高齢者にやさしい住まいづくり助成事業 この事業は、高齢者等が住み慣れた住宅で、自立と介護の負担軽減並びに在宅福祉の向上を図るために、住宅改修を実施する者へ改修工事費の一部を助成します。",
+  "amountText": "上限20万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/purpose/hojo_teate/jyuutakukurasi/5676.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-0198361bbf1d",
+  "name": "【西郷村】高齢者世帯冷房器具購入費助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "care"
+  ],
+  "summary": "高齢者世帯冷房器具購入助成事業 熱中症による事故を未然に防ぐために、65歳以上の高齢者世帯を対象に、現在お住いの住宅で冷房器具が未設置の場合に、購入費用の一部を助成します。",
+  "amountText": "上限3万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kenko_iryo_fukushi/koreishafukushi/5103.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-c4e84222fe22",
+  "name": "【西郷村】高齢者補聴器購入費補助金交付事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life",
+   "care"
+  ],
+  "summary": "難聴により日常生活を営むのに支障がある高齢者に対し、補聴器の購入に要した費用の一部を助成します。",
+  "amountText": "上限2.5万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kenko_iryo_fukushi/koreishafukushi/4520.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-e031723186a1",
+  "name": "西郷村こども等の居場所づくり応援補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "こどもの居場所づくり（こども食堂等）への寄付をご希望の方は、こども未来課（子育て支援グループ）までご相談ください。",
+  "amountText": "上限4万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/purpose/hojo_teate/fukushi/5851.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-b3fef681d4cf",
+  "name": "西郷村不妊治療（一般・特定）助成事業",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "西郷村では、一般不妊治療（タイミング法・人工授精）及び特定不妊治療（体外受精・顕微授精）を受けた方の経済的な負担を軽減するため、自己負担の一部を助成します。",
+  "amountText": "上限15万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kosodate_kyoiku/ninshin_shussan/3821.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "open",
+  "deadline": "2027-06-30",
+  "startAt": null,
+  "basis": "当該年度分の治療が 1月までの場合⇒翌年度の4月末日まで 2月までの場合⇒翌年度の5月末日まで 3月までの場合⇒翌年度の6月末日まで とします。 （注釈）期限内に申請できない場合には、こども未来課こども家庭",
+  "basisKind": "deadline",
+  "fiscalYear": 2026,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-b97ed4c4bab4",
+  "name": "西郷村出産祝い金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "marriage_child"
+  ],
+  "summary": "給付事業のご案内 受給資格 出産の日に西郷村の住民基本台帳に登録され、令和4年4月1日以降に誕生した新生児を養育する保護者。",
+  "amountText": "1人あたり3万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kosodate_kyoiku/ninshin_shussan/3748.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-6360ef383654",
+  "name": "西郷村物価高騰対応重点支援水道未契約者支援給付金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "物価高騰により影響を受けている皆さまの生活を支援をするため、水道料金物価高騰臨時支援事業を実施するに当たり、当該事業の対象とならない未給水区域等に住所を有する世帯及び事業者に対し、給付金を支給します。",
+  "amountText": "4,800円を給付",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/kurashi_tetsuzuki/6601.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "open",
+  "deadline": "2027-02-28",
+  "startAt": null,
+  "basis": "水道料金等の基本料金の減免について 2.支援内容 1世帯または1事業所につき、4,800円を給付します。 3.申請期限 令和9年2月28日まで（郵送の場合、当日消印有効） 4.申請方法 (1)電子申請（推奨） 下記の申",
+  "basisKind": "deadline",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-aa701e34b313",
+  "name": "西郷村移住・定住支援事業における移住支援金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "moving"
+  ],
+  "summary": "東京圏から西郷村へ移住する方を支援します。",
+  "amountText": "上限60万円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/purpose/hojo_teate/jyuutakukurasi/4102.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "unknown",
+  "deadline": null,
+  "startAt": null,
+  "basis": null,
+  "basisKind": "none",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-a44cc7b45dfa",
+  "name": "西郷村移住定住住宅補助金",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "moving"
+  ],
+  "summary": "西郷村に新しく住宅を取得され、対象条件をすべて満たした方に補助金を交付しております。",
+  "amountText": null,
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "西郷村",
+  "officialUrl": "https://www.vill.nishigo.fukushima.jp/purpose/hojo_teate/jyuutakukurasi/4101.html",
+  "window": "西郷村の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "福島県"
+  ],
+  "cities": [
+   "西郷村"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "ended",
+  "deadline": "2017-12-28",
+  "startAt": null,
+  "basis": "[PDF] たときは、これを切り捨て るものとする。 （事前相談） 第8条 当該年度に補助金の交付申請を行う予定の者は、その前の年の12月28日までに西 郷村移住定住住宅補助金事前相談票（様式第1号）又は西郷村移住定住住宅補",
+  "basisKind": "deadline",
+  "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null,
+  "basisUrl": "https://www.vill.nishigo.fukushima.jp/material/files/group/3/ijyuuteijyuujyuujtakuyoukou.pdf"
+ },
+ {
   "id": "lc-49f0c38cce6e",
   "name": "【受付終了】令和7年度郡山市食料品等物価高騰支援給付金(1万5千円)",
   "audience": "individual",
@@ -252822,7 +253931,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-08-31",
   "startAt": null,
@@ -252855,7 +253964,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252888,7 +253997,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252921,7 +254030,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252954,7 +254063,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -252987,7 +254096,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253020,7 +254129,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253052,7 +254161,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253084,7 +254193,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253117,7 +254226,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253149,7 +254258,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-11-30",
   "startAt": null,
@@ -253181,7 +254290,7 @@
   "cities": [
    "郡山市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-11-30",
   "startAt": null,
@@ -253214,7 +254323,7 @@
   "cities": [
    "金山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253247,7 +254356,7 @@
   "cities": [
    "金山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253279,15 +254388,16 @@
   "cities": [
    "金山町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "ただし、 （1）補助金の上限は50,000円です。 （2）1,000円未満の端数は切り捨てます。 補助金を受ける手続き 購入した日から6か月以内に申請してください。以下の3点を役場保健係に提出してください。 （1）申請書兼請求書",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "購入した日から6か月以内に申請"
  },
  {
   "id": "lc-838f93d55418",
@@ -253311,7 +254421,7 @@
   "cities": [
    "金山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253343,7 +254453,7 @@
   "cities": [
    "金山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253375,7 +254485,7 @@
   "cities": [
    "金山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253407,7 +254517,7 @@
   "cities": [
    "金山町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-02-24",
   "startAt": null,
@@ -253440,7 +254550,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253473,7 +254583,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253505,7 +254615,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253538,7 +254648,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253570,7 +254680,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-05-29",
   "startAt": null,
@@ -253602,7 +254712,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-08-31",
   "startAt": null,
@@ -253634,7 +254744,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253666,7 +254776,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253698,7 +254808,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253730,7 +254840,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253762,7 +254872,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253795,7 +254905,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253827,7 +254937,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253859,7 +254969,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253892,7 +255002,7 @@
   "cities": [
    "鏡石町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253925,7 +255035,7 @@
   "cities": [
    "須賀川市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -253957,7 +255067,7 @@
   "cities": [
    "鮫川村"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -253989,7 +255099,7 @@
   "cities": [
    "三種町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254021,7 +255131,7 @@
   "cities": [
    "三種町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254053,7 +255163,7 @@
   "cities": [
    "三種町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254085,7 +255195,7 @@
   "cities": [
    "三種町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254117,7 +255227,7 @@
   "cities": [
    "三種町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2023-04-01",
   "startAt": null,
@@ -254149,7 +255259,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254181,7 +255291,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2023-09-30",
   "startAt": null,
@@ -254213,7 +255323,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254245,13 +255355,45 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
   "basis": null,
   "basisKind": "none",
   "fiscalYear": null,
+  "conditionalDeadlines": [],
+  "completionDeadline": null
+ },
+ {
+  "id": "lc-acbd1d08550d",
+  "name": "【井川町】灯油購入費助成金(物価高騰対策対応重点地方創生臨時交付金)",
+  "audience": "individual",
+  "level": "municipality",
+  "purposes": [
+   "medical_life"
+  ],
+  "summary": "灯油価格の高騰が低所得者世帯の家計を圧迫していることから、冬期の採暖に必要な灯油購入費の一部を助成します。",
+  "amountText": "1人あたり6,200円",
+  "caution": "自治体の公式ページから自動で収集した情報です。金額・締切・対象は公式ページで確認してください。",
+  "agency": "井川町",
+  "officialUrl": "https://www.town.ikawa.akita.jp/page/4985.html",
+  "window": "井川町の担当課（公式ページに記載）",
+  "verifiedAt": null,
+  "source": "crawl",
+  "prefs": [
+   "秋田県"
+  ],
+  "cities": [
+   "井川町"
+  ],
+  "fetchedAt": "2026-12-23",
+  "status": "open",
+  "deadline": "2027-03-12",
+  "startAt": null,
+  "basis": "書を送付します。 なお、申請者が高齢等の理由により自ら申請できない場合は、委任を受けた代理者が申請できます。 申請期間 3月12日(金曜日)まで 支給方法 これまでに実施した給付金の振込口座になりますが、振込口",
+  "basisKind": "deadline",
+  "fiscalYear": 2026,
   "conditionalDeadlines": [],
   "completionDeadline": null
  },
@@ -254277,7 +255419,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254309,7 +255451,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254341,7 +255483,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254373,7 +255515,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254405,7 +255547,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254437,7 +255579,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254469,7 +255611,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2025-03-31",
   "startAt": null,
@@ -254501,7 +255643,7 @@
   "cities": [
    "井川町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254895,7 +256037,7 @@
   "cities": [
    "小坂町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254927,7 +256069,7 @@
   "cities": [
    "小坂町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254959,7 +256101,7 @@
   "cities": [
    "小坂町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -254991,15 +256133,16 @@
   "cities": [
    "小坂町"
   ],
-  "fetchedAt": "2026-12-22",
-  "status": "unknown",
+  "fetchedAt": "2026-12-23",
+  "status": "open",
   "deadline": null,
   "startAt": null,
-  "basis": null,
-  "basisKind": "none",
+  "basis": "1年度につき上限15万円（助成期間は初回の助成を受けてから5年です。） 申請方法 申請先 小坂町 福祉課まるごと支援班 申請期限 治療を終了した日から9か月以内 申請書類 ・小坂町特定不妊治療・一般不妊治療・不育症治療費助成金交付申請書 ・",
+  "basisKind": "rolling",
   "fiscalYear": null,
   "conditionalDeadlines": [],
-  "completionDeadline": null
+  "completionDeadline": null,
+  "rollingDeadline": "治療を終了した日から9か月以内"
  },
  {
   "id": "lc-95d14132d324",
@@ -255023,7 +256166,7 @@
   "cities": [
    "小坂町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255087,7 +256230,7 @@
   "cities": [
    "秋田市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": null,
   "startAt": null,
@@ -255119,7 +256262,7 @@
   "cities": [
    "秋田市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255152,7 +256295,7 @@
   "cities": [
    "秋田市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-15",
   "startAt": "2026-06-15",
@@ -255184,7 +256327,7 @@
   "cities": [
    "秋田市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255216,7 +256359,7 @@
   "cities": [
    "秋田市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255249,7 +256392,7 @@
   "cities": [
    "秋田市"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-15",
   "startAt": "2026-06-15",
@@ -255281,7 +256424,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-11-30",
   "startAt": "2026-04-01",
@@ -255313,7 +256456,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255345,7 +256488,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-01-31",
   "startAt": "2026-04-01",
@@ -255378,7 +256521,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255411,7 +256554,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "ended",
   "deadline": "2026-12-14",
   "startAt": null,
@@ -255443,7 +256586,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2028-01-31",
   "startAt": null,
@@ -255475,7 +256618,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255507,7 +256650,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255539,7 +256682,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255571,7 +256714,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-03-31",
   "startAt": null,
@@ -255608,7 +256751,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "open",
   "deadline": "2027-02-28",
   "startAt": "2026-04-01",
@@ -255640,7 +256783,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255672,7 +256815,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255704,7 +256847,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255736,7 +256879,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255768,7 +256911,7 @@
   "cities": [
    "羽後町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -255800,7 +256943,7 @@
   "cities": [
    "藤里町"
   ],
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "status": "unknown",
   "deadline": null,
   "startAt": null,
@@ -271219,7 +272362,7 @@
  },
  {
   "id": "lc-6dc159842053",
-  "name": "「阿見町人材育成海外留学奨学補助金」について",
+  "name": "「阿見町人材育成海外留学奨学補助金」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -271251,7 +272394,7 @@
  },
  {
   "id": "lc-2c3fd5ca8f15",
-  "name": "「阿見町奨学金返還支援補助金」について",
+  "name": "「阿見町奨学金返還支援補助金」",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -271443,7 +272586,7 @@
  },
  {
   "id": "lc-7a04d6663a5e",
-  "name": "阿見町第3子以降出産祝金について",
+  "name": "阿見町第3子以降出産祝金",
   "audience": "individual",
   "level": "municipality",
   "purposes": [
@@ -323938,7 +325081,7 @@
  },
  {
   "id": "lc-1613082cdded",
-  "name": "【東串良町】不妊治療費助成事業について",
+  "name": "【東串良町】不妊治療費助成事業",
   "audience": "individual",
   "level": "municipality",
   "purposes": [

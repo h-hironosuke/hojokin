@@ -92,56 +92,6 @@
   "employees": "100名以下"
  },
  {
-  "id": "jg-a0WfQ000003cAFxUAM",
-  "name": "交通システムの省CO2 化に向けた設備整備事業（鉄道事業等におけるネットワーク型低炭素化促進事業）（三次公募）",
-  "audience": "business",
-  "level": "national",
-  "purposes": [
-   "equipment",
-   "energy"
-  ],
-  "summary": "鉄道（回生電力・車両省エネ・先進省エネ）",
-  "amountText": null,
-  "caution": "",
-  "agency": "二酸化炭素排出抑制対策事業費等補助金",
-  "officialUrl": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003cAFxUAM",
-  "window": "Jグランツから電子申請",
-  "verifiedAt": null,
-  "fetchedAt": "2026-12-23",
-  "source": "jgrants",
-  "prefs": [],
-  "cities": [],
-  "excludeCities": [],
-  "deadline": "2026-12-23",
-  "startAt": "2026-10-05",
-  "employees": null
- },
- {
-  "id": "jg-a0WfQ000003rYGLUA2",
-  "name": "令和８年度_グリーンスローモビリティ等導入促進事業（三次公募）",
-  "audience": "business",
-  "level": "national",
-  "purposes": [
-   "equipment",
-   "energy"
-  ],
-  "summary": "グリスロ",
-  "amountText": null,
-  "caution": "",
-  "agency": "二酸化炭素排出抑制対策事業費等補助金",
-  "officialUrl": "https://www.jgrants-portal.go.jp/subsidy/a0WfQ000003rYGLUA2",
-  "window": "Jグランツから電子申請",
-  "verifiedAt": null,
-  "fetchedAt": "2026-12-23",
-  "source": "jgrants",
-  "prefs": [],
-  "cities": [],
-  "excludeCities": [],
-  "deadline": "2026-12-23",
-  "startAt": "2026-10-27",
-  "employees": null
- },
- {
   "id": "jg-a0WJ200000CDa1bMAD",
   "name": "令和８年度 脱炭素成長型経済構造移行推進対策費補助金 （業務用建築物の脱炭素改修加速化事業）",
   "audience": "business",
@@ -26215,6 +26165,33 @@
   "lastDeadline": "2026-08-25"
  },
  {
+  "id": "jg-a0WJ200000CDeVtMAL",
+  "name": "令和８年度_グリーンスローモビリティ等導入促進事業",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "equipment",
+   "energy"
+  ],
+  "summary": "グリスロ",
+  "amountText": null,
+  "caution": "",
+  "agency": "二酸化炭素排出抑制対策事業費等補助金",
+  "officialUrl": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDeVtMAL",
+  "window": "Jグランツから電子申請",
+  "verifiedAt": null,
+  "fetchedAt": "2026-12-23",
+  "source": "jgrants",
+  "prefs": [],
+  "cities": [],
+  "excludeCities": [],
+  "deadline": null,
+  "startAt": "2026-07-10",
+  "employees": null,
+  "status": "ended",
+  "lastDeadline": "2026-08-25"
+ },
+ {
   "id": "jg-a0WJ200000CDdP1MAL",
   "name": "令和８年度カーボンニュートラルコンビナート構築促進補助金",
   "audience": "business",
@@ -26625,6 +26602,33 @@
   "employees": null,
   "status": "ended",
   "lastDeadline": "2026-09-11"
+ },
+ {
+  "id": "jg-a0WJ200000CDO8eMAH",
+  "name": "交通システムの省CO2 化に向けた設備整備事業（鉄道事業等におけるネットワーク型低炭素化促進事業）（二次公募）",
+  "audience": "business",
+  "level": "national",
+  "purposes": [
+   "equipment",
+   "energy"
+  ],
+  "summary": "鉄道（回生電力・車両省エネ・先進省エネ）",
+  "amountText": null,
+  "caution": "",
+  "agency": "二酸化炭素排出抑制対策事業費等補助金",
+  "officialUrl": "https://www.jgrants-portal.go.jp/subsidy/a0WJ200000CDO8eMAH",
+  "window": "Jグランツから電子申請",
+  "verifiedAt": null,
+  "fetchedAt": "2026-12-23",
+  "source": "jgrants",
+  "prefs": [],
+  "cities": [],
+  "excludeCities": [],
+  "deadline": null,
+  "startAt": "2026-08-17",
+  "employees": null,
+  "status": "ended",
+  "lastDeadline": "2026-09-14"
  },
  {
   "id": "jg-a0WJ200000CDYUSMA5",
