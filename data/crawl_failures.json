@@ -1,31 +1,9 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "reasons": {
-  "SSL証明書": 4,
-  "HTTP 404": 4,
-  "HTTP 403": 2
+  "HTTP 403": 3
  },
  "sites": [
-  {
-   "pref": "兵庫県",
-   "city": "多可町",
-   "url": "https://www.town.taka.lg.jp/",
-   "tried": [
-    "https://www.town.taka.lg.jp/ → SSL証明書",
-    "https://town.taka.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.taka.lg.jp/ → SSL証明書"
-   ]
-  },
-  {
-   "pref": "千葉県",
-   "city": "勝浦市",
-   "url": "https://www.city.katsuura.lg.jp/forms/top/top.aspx",
-   "tried": [
-    "https://www.city.katsuura.lg.jp/forms/top/top.aspx → HTTP 404",
-    "https://city.katsuura.lg.jp/forms/top/top.aspx → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.katsuura.lg.jp/forms/top/top.aspx → HTTP 404"
-   ]
-  },
   {
    "pref": "埼玉県",
    "city": "横瀬町",
@@ -37,53 +15,13 @@
    ]
   },
   {
-   "pref": "埼玉県",
-   "city": "毛呂山町",
-   "url": "https://www.town.moroyama.saitama.jp/www/index.html",
+   "pref": "東京都",
+   "city": "東村山市",
+   "url": "https://www.city.higashimurayama.tokyo.jp/",
    "tried": [
-    "https://www.town.moroyama.saitama.jp/www/index.html → HTTP 404",
-    "https://town.moroyama.saitama.jp/www/index.html → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.moroyama.saitama.jp/www/index.html → HTTP 404"
-   ]
-  },
-  {
-   "pref": "富山県",
-   "city": "立山町",
-   "url": "https://www.town.tateyama.toyama.jp/pub/",
-   "tried": [
-    "https://www.town.tateyama.toyama.jp/pub/ → HTTP 404",
-    "https://town.tateyama.toyama.jp/pub/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.tateyama.toyama.jp/pub/ → HTTP 404"
-   ]
-  },
-  {
-   "pref": "山口県",
-   "city": "下関市",
-   "url": "https://www.city.shimonoseki.lg.jp/www/toppage/0000000000000/APM03000.html",
-   "tried": [
-    "https://www.city.shimonoseki.lg.jp/www/toppage/0000000000000/APM03000.html → HTTP 404",
-    "https://city.shimonoseki.lg.jp/www/toppage/0000000000000/APM03000.html → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.shimonoseki.lg.jp/www/toppage/0000000000000/APM03000.html → HTTP 404"
-   ]
-  },
-  {
-   "pref": "岐阜県",
-   "city": "坂祝町",
-   "url": "https://www.town.sakahogi.gifu.jp/",
-   "tried": [
-    "https://www.town.sakahogi.gifu.jp/ → SSL証明書",
-    "https://town.sakahogi.gifu.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.sakahogi.gifu.jp/ → SSL証明書"
-   ]
-  },
-  {
-   "pref": "岩手県",
-   "city": "久慈市",
-   "url": "https://www.city.kuji.iwate.jp/index.html",
-   "tried": [
-    "https://www.city.kuji.iwate.jp/index.html → SSL証明書",
-    "https://city.kuji.iwate.jp/index.html → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.kuji.iwate.jp/index.html → SSL証明書"
+    "https://www.city.higashimurayama.tokyo.jp/ → HTTP 403",
+    "https://city.higashimurayama.tokyo.jp/ → 時間切れ",
+    "http://www.city.higashimurayama.tokyo.jp/ → HTTP 403"
    ]
   },
   {
@@ -95,36 +33,25 @@
     "https://city.kitaakita.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
     "http://www.city.kitaakita.akita.jp/ → HTTP 403"
    ]
-  },
-  {
-   "pref": "群馬県",
-   "city": "富岡市",
-   "url": "https://www.city.tomioka.lg.jp/www/index.html",
-   "tried": [
-    "https://www.city.tomioka.lg.jp/www/index.html → SSL証明書",
-    "https://city.tomioka.lg.jp/www/index.html → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.tomioka.lg.jp/www/index.html → SSL証明書"
-   ]
   }
  ],
  "stats": {
-  "attempted": 90,
+  "attempted": 1424,
   "connection": {
-   "first_try_ok": 80,
-   "recovered_by_retry": 0,
-   "recovered_by_alt_url": 0,
-   "final_fail": 10,
+   "first_try_ok": 1406,
+   "recovered_by_retry": 3,
+   "recovered_by_alt_url": 9,
+   "final_fail": 3,
    "exception": 0
   },
   "final_fail_reasons": {
-   "SSL証明書": 4,
-   "HTTP 404": 4,
-   "HTTP 403": 2
+   "HTTP 403": 3
   },
   "reached_zero_items": {
-   "total": 1,
+   "total": 34,
    "by_reason": {
-    "制度ページの候補が見つからない": 1
+    "制度ページの候補が見つからない": 18,
+    "候補はあったが制度として採れない": 16
    }
   },
   "lost_since_last": [
@@ -160,26 +87,26 @@
    "others": []
   },
   "items": {
-   "total": 10129,
+   "total": 10259,
    "status": {
-    "open": 1354,
-    "upcoming": 87,
-    "ended": 1848,
-    "unknown": 6840
+    "open": 1861,
+    "upcoming": 93,
+    "ended": 1878,
+    "unknown": 6427
    },
    "basisKind": {
-    "none": 5402,
-    "fiscal_year_only": 1438,
-    "ended_notice": 1095,
-    "deadline": 1432,
-    "period": 724,
-    "reopened": 25,
-    "rolling": 13
+    "none": 5048,
+    "rolling": 491,
+    "fiscal_year_only": 1379,
+    "ended_notice": 1125,
+    "deadline": 1450,
+    "period": 740,
+    "reopened": 26
    },
-   "deadline_rate": 0.255,
-   "amount_rate": 0.5763,
-   "open_with_basis": 1354,
-   "fetched_today": 10108
+   "deadline_rate": 0.2572,
+   "amount_rate": 0.5767,
+   "open_with_basis": 1861,
+   "fetched_today": 10238
   }
  }
 }
