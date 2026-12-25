@@ -1,9 +1,32 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "reasons": {
-  "HTTP 403": 3
+  "HTTP 503": 1,
+  "DNS": 1,
+  "HTTP 403": 2
  },
  "sites": [
+  {
+   "pref": "北海道",
+   "city": "利尻町",
+   "url": "https://www.town.rishiri.hokkaido.jp/2s_index.htm",
+   "tried": [
+    "https://www.town.rishiri.hokkaido.jp/2s_index.htm → HTTP 503",
+    "https://town.rishiri.hokkaido.jp/2s_index.htm → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.rishiri.hokkaido.jp/2s_index.htm → HTTP 503",
+    "https://www.town.rishiri.hokkaido.jp/ → HTTP 503"
+   ]
+  },
+  {
+   "pref": "千葉県",
+   "city": "八千代市",
+   "url": "https://www.city.yachiyo.chiba.jp/",
+   "tried": [
+    "https://www.city.yachiyo.chiba.jp/ → DNS",
+    "https://city.yachiyo.chiba.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.yachiyo.chiba.jp/ → DNS"
+   ]
+  },
   {
    "pref": "埼玉県",
    "city": "横瀬町",
@@ -12,16 +35,6 @@
     "https://www.town.yokoze.saitama.jp/ → HTTP 403",
     "https://town.yokoze.saitama.jp/ → gaierror: [Errno -5] No address associated with hostname",
     "http://www.town.yokoze.saitama.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "東京都",
-   "city": "東村山市",
-   "url": "https://www.city.higashimurayama.tokyo.jp/",
-   "tried": [
-    "https://www.city.higashimurayama.tokyo.jp/ → HTTP 403",
-    "https://city.higashimurayama.tokyo.jp/ → 時間切れ",
-    "http://www.city.higashimurayama.tokyo.jp/ → HTTP 403"
    ]
   },
   {
@@ -36,22 +49,24 @@
   }
  ],
  "stats": {
-  "attempted": 1424,
+  "attempted": 1447,
   "connection": {
-   "first_try_ok": 1406,
+   "first_try_ok": 1427,
    "recovered_by_retry": 3,
-   "recovered_by_alt_url": 9,
-   "final_fail": 3,
+   "recovered_by_alt_url": 12,
+   "final_fail": 4,
    "exception": 0
   },
   "final_fail_reasons": {
-   "HTTP 403": 3
+   "HTTP 503": 1,
+   "DNS": 1,
+   "HTTP 403": 2
   },
   "reached_zero_items": {
-   "total": 34,
+   "total": 39,
    "by_reason": {
-    "制度ページの候補が見つからない": 18,
-    "候補はあったが制度として採れない": 16
+    "候補はあったが制度として採れない": 11,
+    "制度ページの候補が見つからない": 28
    }
   },
   "lost_since_last": [
@@ -87,26 +102,26 @@
    "others": []
   },
   "items": {
-   "total": 10259,
+   "total": 10363,
    "status": {
-    "open": 1861,
-    "upcoming": 93,
-    "ended": 1878,
-    "unknown": 6427
+    "open": 1864,
+    "upcoming": 100,
+    "ended": 1885,
+    "unknown": 6514
    },
    "basisKind": {
-    "none": 5048,
-    "rolling": 491,
-    "fiscal_year_only": 1379,
+    "none": 5120,
+    "rolling": 494,
+    "fiscal_year_only": 1394,
     "ended_notice": 1125,
-    "deadline": 1450,
-    "period": 740,
+    "deadline": 1458,
+    "period": 746,
     "reopened": 26
    },
-   "deadline_rate": 0.2572,
-   "amount_rate": 0.5767,
-   "open_with_basis": 1861,
-   "fetched_today": 10238
+   "deadline_rate": 0.2563,
+   "amount_rate": 0.5761,
+   "open_with_basis": 1864,
+   "fetched_today": 10342
   }
  }
 }
