@@ -1,32 +1,10 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "reasons": {
-  "HTTP 503": 1,
-  "DNS": 1,
-  "HTTP 403": 2
+  "HTTP 403": 3,
+  "時間切れ": 2
  },
  "sites": [
-  {
-   "pref": "北海道",
-   "city": "利尻町",
-   "url": "https://www.town.rishiri.hokkaido.jp/2s_index.htm",
-   "tried": [
-    "https://www.town.rishiri.hokkaido.jp/2s_index.htm → HTTP 503",
-    "https://town.rishiri.hokkaido.jp/2s_index.htm → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.rishiri.hokkaido.jp/2s_index.htm → HTTP 503",
-    "https://www.town.rishiri.hokkaido.jp/ → HTTP 503"
-   ]
-  },
-  {
-   "pref": "千葉県",
-   "city": "八千代市",
-   "url": "https://www.city.yachiyo.chiba.jp/",
-   "tried": [
-    "https://www.city.yachiyo.chiba.jp/ → DNS",
-    "https://city.yachiyo.chiba.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.yachiyo.chiba.jp/ → DNS"
-   ]
-  },
   {
    "pref": "埼玉県",
    "city": "横瀬町",
@@ -38,6 +16,16 @@
    ]
   },
   {
+   "pref": "山梨県",
+   "city": "大月市",
+   "url": "https://www.city.otsuki.yamanashi.jp/",
+   "tried": [
+    "https://www.city.otsuki.yamanashi.jp/ → 時間切れ",
+    "https://city.otsuki.yamanashi.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.otsuki.yamanashi.jp/ → 時間切れ"
+   ]
+  },
+  {
    "pref": "秋田県",
    "city": "北秋田市",
    "url": "https://www.city.kitaakita.akita.jp/",
@@ -46,32 +34,53 @@
     "https://city.kitaakita.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
     "http://www.city.kitaakita.akita.jp/ → HTTP 403"
    ]
+  },
+  {
+   "pref": "青森県",
+   "city": "鶴田町",
+   "url": "https://www.town.tsuruta.lg.jp/",
+   "tried": [
+    "https://www.town.tsuruta.lg.jp/ → 時間切れ",
+    "https://town.tsuruta.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.tsuruta.lg.jp/ → 時間切れ"
+   ]
+  },
+  {
+   "pref": "静岡県",
+   "city": "御殿場市",
+   "url": "https://www.city.gotemba.lg.jp/",
+   "tried": [
+    "https://www.city.gotemba.lg.jp/ → HTTP 403",
+    "https://city.gotemba.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.gotemba.lg.jp/ → HTTP 403"
+   ]
   }
  ],
  "stats": {
-  "attempted": 1447,
+  "attempted": 1472,
   "connection": {
-   "first_try_ok": 1427,
-   "recovered_by_retry": 3,
-   "recovered_by_alt_url": 12,
-   "final_fail": 4,
+   "first_try_ok": 1448,
+   "recovered_by_retry": 0,
+   "recovered_by_alt_url": 18,
+   "final_fail": 5,
    "exception": 0
   },
   "final_fail_reasons": {
-   "HTTP 503": 1,
-   "DNS": 1,
-   "HTTP 403": 2
+   "HTTP 403": 3,
+   "時間切れ": 2
   },
   "reached_zero_items": {
-   "total": 39,
+   "total": 57,
    "by_reason": {
-    "候補はあったが制度として採れない": 11,
-    "制度ページの候補が見つからない": 28
+    "制度ページの候補が見つからない": 29,
+    "候補はあったが制度として採れない": 28
    }
   },
   "lost_since_last": [
    "埼玉県 横瀬町",
-   "秋田県 北秋田市"
+   "山梨県 大月市",
+   "秋田県 北秋田市",
+   "静岡県 御殿場市"
   ],
   "excluded": {
    "total": 175,
@@ -102,26 +111,26 @@
    "others": []
   },
   "items": {
-   "total": 10363,
+   "total": 10310,
    "status": {
-    "open": 1864,
-    "upcoming": 100,
-    "ended": 1885,
-    "unknown": 6514
+    "open": 1821,
+    "upcoming": 96,
+    "ended": 1916,
+    "unknown": 6477
    },
    "basisKind": {
-    "none": 5120,
-    "rolling": 494,
-    "fiscal_year_only": 1394,
-    "ended_notice": 1125,
-    "deadline": 1458,
-    "period": 746,
-    "reopened": 26
+    "none": 5072,
+    "rolling": 492,
+    "fiscal_year_only": 1405,
+    "ended_notice": 1137,
+    "deadline": 1445,
+    "period": 732,
+    "reopened": 27
    },
-   "deadline_rate": 0.2563,
-   "amount_rate": 0.5761,
-   "open_with_basis": 1864,
-   "fetched_today": 10342
+   "deadline_rate": 0.2554,
+   "amount_rate": 0.5772,
+   "open_with_basis": 1821,
+   "fetched_today": 10258
   }
  }
 }
