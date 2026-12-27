@@ -1,8 +1,7 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "reasons": {
-  "HTTP 403": 3,
-  "時間切れ": 2
+  "HTTP 403": 3
  },
  "sites": [
   {
@@ -16,16 +15,6 @@
    ]
   },
   {
-   "pref": "山梨県",
-   "city": "大月市",
-   "url": "https://www.city.otsuki.yamanashi.jp/",
-   "tried": [
-    "https://www.city.otsuki.yamanashi.jp/ → 時間切れ",
-    "https://city.otsuki.yamanashi.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.otsuki.yamanashi.jp/ → 時間切れ"
-   ]
-  },
-  {
    "pref": "秋田県",
    "city": "北秋田市",
    "url": "https://www.city.kitaakita.akita.jp/",
@@ -33,16 +22,6 @@
     "https://www.city.kitaakita.akita.jp/ → HTTP 403",
     "https://city.kitaakita.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
     "http://www.city.kitaakita.akita.jp/ → HTTP 403"
-   ]
-  },
-  {
-   "pref": "青森県",
-   "city": "鶴田町",
-   "url": "https://www.town.tsuruta.lg.jp/",
-   "tried": [
-    "https://www.town.tsuruta.lg.jp/ → 時間切れ",
-    "https://town.tsuruta.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.tsuruta.lg.jp/ → 時間切れ"
    ]
   },
   {
@@ -57,28 +36,26 @@
   }
  ],
  "stats": {
-  "attempted": 1472,
+  "attempted": 1461,
   "connection": {
-   "first_try_ok": 1448,
-   "recovered_by_retry": 0,
-   "recovered_by_alt_url": 18,
-   "final_fail": 5,
+   "first_try_ok": 1435,
+   "recovered_by_retry": 1,
+   "recovered_by_alt_url": 22,
+   "final_fail": 3,
    "exception": 0
   },
   "final_fail_reasons": {
-   "HTTP 403": 3,
-   "時間切れ": 2
+   "HTTP 403": 3
   },
   "reached_zero_items": {
-   "total": 57,
+   "total": 37,
    "by_reason": {
-    "制度ページの候補が見つからない": 29,
-    "候補はあったが制度として採れない": 28
+    "候補はあったが制度として採れない": 15,
+    "制度ページの候補が見つからない": 22
    }
   },
   "lost_since_last": [
    "埼玉県 横瀬町",
-   "山梨県 大月市",
    "秋田県 北秋田市",
    "静岡県 御殿場市"
   ],
@@ -111,26 +88,26 @@
    "others": []
   },
   "items": {
-   "total": 10310,
+   "total": 10449,
    "status": {
-    "open": 1821,
-    "upcoming": 96,
-    "ended": 1916,
-    "unknown": 6477
+    "open": 1847,
+    "upcoming": 99,
+    "ended": 1943,
+    "unknown": 6560
    },
    "basisKind": {
-    "none": 5072,
-    "rolling": 492,
-    "fiscal_year_only": 1405,
-    "ended_notice": 1137,
-    "deadline": 1445,
-    "period": 732,
+    "none": 5110,
+    "rolling": 501,
+    "fiscal_year_only": 1450,
+    "ended_notice": 1158,
+    "deadline": 1462,
+    "period": 741,
     "reopened": 27
    },
-   "deadline_rate": 0.2554,
-   "amount_rate": 0.5772,
-   "open_with_basis": 1821,
-   "fetched_today": 10258
+   "deadline_rate": 0.2557,
+   "amount_rate": 0.5783,
+   "open_with_basis": 1847,
+   "fetched_today": 10406
   }
  }
 }
