@@ -1,9 +1,52 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "reasons": {
-  "HTTP 403": 3
+  "時間切れ": 4,
+  "HTTP 503": 1,
+  "HTTP 403": 3,
+  "DNS": 1
  },
  "sites": [
+  {
+   "pref": "三重県",
+   "city": "玉城町",
+   "url": "https://kizuna.town.tamaki.mie.jp/",
+   "tried": [
+    "https://kizuna.town.tamaki.mie.jp/ → 時間切れ",
+    "https://www.kizuna.town.tamaki.mie.jp/ → 時間切れ",
+    "http://kizuna.town.tamaki.mie.jp/ → 時間切れ"
+   ]
+  },
+  {
+   "pref": "佐賀県",
+   "city": "みやき町",
+   "url": "https://www.town.miyaki.lg.jp/",
+   "tried": [
+    "https://www.town.miyaki.lg.jp/ → 時間切れ",
+    "https://town.miyaki.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.miyaki.lg.jp/ → 時間切れ"
+   ]
+  },
+  {
+   "pref": "佐賀県",
+   "city": "太良町",
+   "url": "https://www.town.tara.lg.jp/",
+   "tried": [
+    "https://www.town.tara.lg.jp/ → 時間切れ",
+    "https://town.tara.lg.jp/ → 時間切れ",
+    "http://www.town.tara.lg.jp/ → 時間切れ"
+   ]
+  },
+  {
+   "pref": "佐賀県",
+   "city": "嬉野市",
+   "url": "https://www.city.ureshino.lg.jp/",
+   "tried": [
+    "https://www.city.ureshino.lg.jp/ → HTTP 503",
+    "https://city.ureshino.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.ureshino.lg.jp/ → HTTP 503"
+   ]
+  },
   {
    "pref": "埼玉県",
    "city": "横瀬町",
@@ -12,6 +55,26 @@
     "https://www.town.yokoze.saitama.jp/ → HTTP 403",
     "https://town.yokoze.saitama.jp/ → gaierror: [Errno -5] No address associated with hostname",
     "http://www.town.yokoze.saitama.jp/ → HTTP 403"
+   ]
+  },
+  {
+   "pref": "宮城県",
+   "city": "女川町",
+   "url": "https://www.town.onagawa.miyagi.jp/",
+   "tried": [
+    "https://www.town.onagawa.miyagi.jp/ → 時間切れ",
+    "https://town.onagawa.miyagi.jp/ → 時間切れ",
+    "http://www.town.onagawa.miyagi.jp/ → 時間切れ"
+   ]
+  },
+  {
+   "pref": "熊本県",
+   "city": "高森町",
+   "url": "https://www.town.takamori.kumamoto.jp/",
+   "tried": [
+    "https://www.town.takamori.kumamoto.jp/ → DNS",
+    "https://town.takamori.kumamoto.jp/ → DNS",
+    "http://www.town.takamori.kumamoto.jp/ → DNS"
    ]
   },
   {
@@ -36,26 +99,34 @@
   }
  ],
  "stats": {
-  "attempted": 1461,
+  "attempted": 1469,
   "connection": {
-   "first_try_ok": 1435,
+   "first_try_ok": 1433,
    "recovered_by_retry": 1,
-   "recovered_by_alt_url": 22,
-   "final_fail": 3,
+   "recovered_by_alt_url": 24,
+   "final_fail": 9,
    "exception": 0
   },
   "final_fail_reasons": {
-   "HTTP 403": 3
+   "時間切れ": 4,
+   "HTTP 503": 1,
+   "HTTP 403": 3,
+   "DNS": 1
   },
   "reached_zero_items": {
-   "total": 37,
+   "total": 35,
    "by_reason": {
-    "候補はあったが制度として採れない": 15,
-    "制度ページの候補が見つからない": 22
+    "制度ページの候補が見つからない": 21,
+    "候補はあったが制度として採れない": 14
    }
   },
   "lost_since_last": [
+   "三重県 玉城町",
+   "佐賀県 みやき町",
+   "佐賀県 太良町",
+   "佐賀県 嬉野市",
    "埼玉県 横瀬町",
+   "宮城県 女川町",
    "秋田県 北秋田市",
    "静岡県 御殿場市"
   ],
@@ -88,26 +159,26 @@
    "others": []
   },
   "items": {
-   "total": 10449,
+   "total": 10552,
    "status": {
-    "open": 1847,
-    "upcoming": 99,
-    "ended": 1943,
-    "unknown": 6560
+    "open": 1864,
+    "upcoming": 103,
+    "ended": 1971,
+    "unknown": 6614
    },
    "basisKind": {
-    "none": 5110,
-    "rolling": 501,
+    "none": 5164,
+    "rolling": 504,
     "fiscal_year_only": 1450,
-    "ended_notice": 1158,
-    "deadline": 1462,
-    "period": 741,
-    "reopened": 27
+    "ended_notice": 1173,
+    "deadline": 1481,
+    "period": 754,
+    "reopened": 26
    },
-   "deadline_rate": 0.2557,
-   "amount_rate": 0.5783,
-   "open_with_basis": 1847,
-   "fetched_today": 10406
+   "deadline_rate": 0.2582,
+   "amount_rate": 0.5791,
+   "open_with_basis": 1864,
+   "fetched_today": 10472
   }
  }
 }
