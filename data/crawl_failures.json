@@ -1,52 +1,12 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "reasons": {
-  "時間切れ": 4,
-  "HTTP 503": 1,
   "HTTP 403": 3,
-  "DNS": 1
+  "DNS": 1,
+  "HTTP 404": 1,
+  "HTTP 503": 1
  },
  "sites": [
-  {
-   "pref": "三重県",
-   "city": "玉城町",
-   "url": "https://kizuna.town.tamaki.mie.jp/",
-   "tried": [
-    "https://kizuna.town.tamaki.mie.jp/ → 時間切れ",
-    "https://www.kizuna.town.tamaki.mie.jp/ → 時間切れ",
-    "http://kizuna.town.tamaki.mie.jp/ → 時間切れ"
-   ]
-  },
-  {
-   "pref": "佐賀県",
-   "city": "みやき町",
-   "url": "https://www.town.miyaki.lg.jp/",
-   "tried": [
-    "https://www.town.miyaki.lg.jp/ → 時間切れ",
-    "https://town.miyaki.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.miyaki.lg.jp/ → 時間切れ"
-   ]
-  },
-  {
-   "pref": "佐賀県",
-   "city": "太良町",
-   "url": "https://www.town.tara.lg.jp/",
-   "tried": [
-    "https://www.town.tara.lg.jp/ → 時間切れ",
-    "https://town.tara.lg.jp/ → 時間切れ",
-    "http://www.town.tara.lg.jp/ → 時間切れ"
-   ]
-  },
-  {
-   "pref": "佐賀県",
-   "city": "嬉野市",
-   "url": "https://www.city.ureshino.lg.jp/",
-   "tried": [
-    "https://www.city.ureshino.lg.jp/ → HTTP 503",
-    "https://city.ureshino.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.ureshino.lg.jp/ → HTTP 503"
-   ]
-  },
   {
    "pref": "埼玉県",
    "city": "横瀬町",
@@ -58,23 +18,34 @@
    ]
   },
   {
-   "pref": "宮城県",
-   "city": "女川町",
-   "url": "https://www.town.onagawa.miyagi.jp/",
+   "pref": "広島県",
+   "city": "熊野町",
+   "url": "https://www.town.kumano.hiroshima.jp/",
    "tried": [
-    "https://www.town.onagawa.miyagi.jp/ → 時間切れ",
-    "https://town.onagawa.miyagi.jp/ → 時間切れ",
-    "http://www.town.onagawa.miyagi.jp/ → 時間切れ"
+    "https://www.town.kumano.hiroshima.jp/ → DNS",
+    "https://town.kumano.hiroshima.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.kumano.hiroshima.jp/ → DNS"
    ]
   },
   {
-   "pref": "熊本県",
-   "city": "高森町",
-   "url": "https://www.town.takamori.kumamoto.jp/",
+   "pref": "沖縄県",
+   "city": "東村",
+   "url": "https://www.vill.higashi.okinawa.jp/index.jsp",
    "tried": [
-    "https://www.town.takamori.kumamoto.jp/ → DNS",
-    "https://town.takamori.kumamoto.jp/ → DNS",
-    "http://www.town.takamori.kumamoto.jp/ → DNS"
+    "https://www.vill.higashi.okinawa.jp/index.jsp → HTTP 404",
+    "https://vill.higashi.okinawa.jp/index.jsp → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.vill.higashi.okinawa.jp/index.jsp → HTTP 404",
+    "https://www.vill.higashi.okinawa.jp/ → HTTP 403"
+   ]
+  },
+  {
+   "pref": "福岡県",
+   "city": "筑後市",
+   "url": "https://www.city.chikugo.lg.jp/",
+   "tried": [
+    "https://www.city.chikugo.lg.jp/ → HTTP 503",
+    "https://city.chikugo.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.chikugo.lg.jp/ → HTTP 503"
    ]
   },
   {
@@ -99,34 +70,31 @@
   }
  ],
  "stats": {
-  "attempted": 1469,
+  "attempted": 1482,
   "connection": {
-   "first_try_ok": 1433,
-   "recovered_by_retry": 1,
-   "recovered_by_alt_url": 24,
-   "final_fail": 9,
+   "first_try_ok": 1447,
+   "recovered_by_retry": 0,
+   "recovered_by_alt_url": 28,
+   "final_fail": 6,
    "exception": 0
   },
   "final_fail_reasons": {
-   "時間切れ": 4,
-   "HTTP 503": 1,
    "HTTP 403": 3,
-   "DNS": 1
+   "DNS": 1,
+   "HTTP 404": 1,
+   "HTTP 503": 1
   },
   "reached_zero_items": {
-   "total": 35,
+   "total": 39,
    "by_reason": {
     "制度ページの候補が見つからない": 21,
-    "候補はあったが制度として採れない": 14
+    "候補はあったが制度として採れない": 18
    }
   },
   "lost_since_last": [
-   "三重県 玉城町",
-   "佐賀県 みやき町",
-   "佐賀県 太良町",
-   "佐賀県 嬉野市",
    "埼玉県 横瀬町",
-   "宮城県 女川町",
+   "沖縄県 東村",
+   "福岡県 筑後市",
    "秋田県 北秋田市",
    "静岡県 御殿場市"
   ],
@@ -159,26 +127,26 @@
    "others": []
   },
   "items": {
-   "total": 10552,
+   "total": 10601,
    "status": {
-    "open": 1864,
-    "upcoming": 103,
-    "ended": 1971,
-    "unknown": 6614
+    "open": 1806,
+    "upcoming": 89,
+    "ended": 2054,
+    "unknown": 6652
    },
    "basisKind": {
-    "none": 5164,
-    "rolling": 504,
-    "fiscal_year_only": 1450,
-    "ended_notice": 1173,
-    "deadline": 1481,
-    "period": 754,
-    "reopened": 26
+    "none": 5205,
+    "rolling": 512,
+    "fiscal_year_only": 1447,
+    "ended_notice": 1196,
+    "deadline": 1475,
+    "period": 742,
+    "reopened": 24
    },
-   "deadline_rate": 0.2582,
-   "amount_rate": 0.5791,
-   "open_with_basis": 1864,
-   "fetched_today": 10472
+   "deadline_rate": 0.2553,
+   "amount_rate": 0.58,
+   "open_with_basis": 1806,
+   "fetched_today": 10547
   }
  }
 }
