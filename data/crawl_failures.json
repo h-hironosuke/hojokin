@@ -1,12 +1,22 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "reasons": {
+  "SSL証明書": 4,
   "HTTP 403": 3,
-  "DNS": 1,
   "HTTP 404": 1,
   "HTTP 503": 1
  },
  "sites": [
+  {
+   "pref": "兵庫県",
+   "city": "多可町",
+   "url": "https://www.town.taka.lg.jp/",
+   "tried": [
+    "https://www.town.taka.lg.jp/ → SSL証明書",
+    "https://town.taka.lg.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.taka.lg.jp/ → SSL証明書"
+   ]
+  },
   {
    "pref": "埼玉県",
    "city": "横瀬町",
@@ -18,13 +28,24 @@
    ]
   },
   {
-   "pref": "広島県",
-   "city": "熊野町",
-   "url": "https://www.town.kumano.hiroshima.jp/",
+   "pref": "岐阜県",
+   "city": "坂祝町",
+   "url": "https://www.town.sakahogi.gifu.jp/",
    "tried": [
-    "https://www.town.kumano.hiroshima.jp/ → DNS",
-    "https://town.kumano.hiroshima.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.kumano.hiroshima.jp/ → DNS"
+    "https://www.town.sakahogi.gifu.jp/ → SSL証明書",
+    "https://town.sakahogi.gifu.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.sakahogi.gifu.jp/ → SSL証明書"
+   ]
+  },
+  {
+   "pref": "岩手県",
+   "city": "久慈市",
+   "url": "https://www.city.kuji.iwate.jp/index.html",
+   "tried": [
+    "https://www.city.kuji.iwate.jp/index.html → SSL証明書",
+    "https://city.kuji.iwate.jp/index.html → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.kuji.iwate.jp/index.html → SSL証明書",
+    "https://www.city.kuji.iwate.jp/ → SSL証明書"
    ]
   },
   {
@@ -59,6 +80,17 @@
    ]
   },
   {
+   "pref": "群馬県",
+   "city": "富岡市",
+   "url": "https://www.city.tomioka.lg.jp/www/index.html",
+   "tried": [
+    "https://www.city.tomioka.lg.jp/www/index.html → SSL証明書",
+    "https://city.tomioka.lg.jp/www/index.html → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.tomioka.lg.jp/www/index.html → SSL証明書",
+    "https://www.city.tomioka.lg.jp/ → SSL証明書"
+   ]
+  },
+  {
    "pref": "静岡県",
    "city": "御殿場市",
    "url": "https://www.city.gotemba.lg.jp/",
@@ -70,25 +102,25 @@
   }
  ],
  "stats": {
-  "attempted": 1482,
+  "attempted": 1495,
   "connection": {
-   "first_try_ok": 1447,
+   "first_try_ok": 1450,
    "recovered_by_retry": 0,
-   "recovered_by_alt_url": 28,
-   "final_fail": 6,
+   "recovered_by_alt_url": 34,
+   "final_fail": 9,
    "exception": 0
   },
   "final_fail_reasons": {
+   "SSL証明書": 4,
    "HTTP 403": 3,
-   "DNS": 1,
    "HTTP 404": 1,
    "HTTP 503": 1
   },
   "reached_zero_items": {
-   "total": 39,
+   "total": 35,
    "by_reason": {
-    "制度ページの候補が見つからない": 21,
-    "候補はあったが制度として採れない": 18
+    "候補はあったが制度として採れない": 18,
+    "制度ページの候補が見つからない": 17
    }
   },
   "lost_since_last": [
@@ -127,26 +159,26 @@
    "others": []
   },
   "items": {
-   "total": 10601,
+   "total": 10734,
    "status": {
-    "open": 1806,
-    "upcoming": 89,
-    "ended": 2054,
-    "unknown": 6652
+    "open": 1826,
+    "upcoming": 90,
+    "ended": 2072,
+    "unknown": 6746
    },
    "basisKind": {
-    "none": 5205,
-    "rolling": 512,
-    "fiscal_year_only": 1447,
-    "ended_notice": 1196,
-    "deadline": 1475,
-    "period": 742,
+    "none": 5280,
+    "rolling": 510,
+    "fiscal_year_only": 1466,
+    "ended_notice": 1212,
+    "deadline": 1494,
+    "period": 748,
     "reopened": 24
    },
-   "deadline_rate": 0.2553,
-   "amount_rate": 0.58,
-   "open_with_basis": 1806,
-   "fetched_today": 10547
+   "deadline_rate": 0.2548,
+   "amount_rate": 0.5808,
+   "open_with_basis": 1826,
+   "fetched_today": 10680
   }
  }
 }
