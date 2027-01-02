@@ -1,11 +1,11 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "reasons": {
-  "時間切れ": 5,
-  "HTTP 503": 4,
-  "DNS": 1,
-  "HTTP 404": 1,
-  "HTTP 403": 1
+  "時間切れ": 4,
+  "HTTP 503": 3,
+  "HTTP 403": 3,
+  "切断": 1,
+  "HTTP 404": 1
  },
  "sites": [
   {
@@ -30,17 +30,6 @@
   },
   {
    "pref": "北海道",
-   "city": "利尻町",
-   "url": "https://www.town.rishiri.hokkaido.jp/2s_index.htm",
-   "tried": [
-    "https://www.town.rishiri.hokkaido.jp/2s_index.htm → HTTP 503",
-    "https://town.rishiri.hokkaido.jp/2s_index.htm → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.town.rishiri.hokkaido.jp/2s_index.htm → HTTP 503",
-    "https://www.town.rishiri.hokkaido.jp/ → HTTP 503"
-   ]
-  },
-  {
-   "pref": "北海道",
    "city": "苫前町",
    "url": "http://www.town.tomamae.lg.jp/",
    "tried": [
@@ -50,13 +39,13 @@
    ]
   },
   {
-   "pref": "千葉県",
-   "city": "八千代市",
-   "url": "https://www.city.yachiyo.chiba.jp/",
+   "pref": "埼玉県",
+   "city": "横瀬町",
+   "url": "https://www.town.yokoze.saitama.jp/",
    "tried": [
-    "https://www.city.yachiyo.chiba.jp/ → DNS",
-    "https://city.yachiyo.chiba.jp/ → gaierror: [Errno -5] No address associated with hostname",
-    "http://www.city.yachiyo.chiba.jp/ → DNS"
+    "https://www.town.yokoze.saitama.jp/ → HTTP 403",
+    "https://town.yokoze.saitama.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.town.yokoze.saitama.jp/ → HTTP 403"
    ]
   },
   {
@@ -80,13 +69,13 @@
    ]
   },
   {
-   "pref": "岩手県",
-   "city": "岩手町",
-   "url": "https://town.iwate.iwate.jp/",
+   "pref": "岐阜県",
+   "city": "東白川村",
+   "url": "https://www.vill.higashishirakawa.gifu.jp/",
    "tried": [
-    "https://town.iwate.iwate.jp/ → 時間切れ",
-    "https://www.town.iwate.iwate.jp/ → 時間切れ",
-    "http://town.iwate.iwate.jp/ → 時間切れ"
+    "https://www.vill.higashishirakawa.gifu.jp/ → 切断",
+    "https://vill.higashishirakawa.gifu.jp/ → 時間切れ",
+    "http://www.vill.higashishirakawa.gifu.jp/ → 切断"
    ]
   },
   {
@@ -121,6 +110,16 @@
    ]
   },
   {
+   "pref": "秋田県",
+   "city": "北秋田市",
+   "url": "https://www.city.kitaakita.akita.jp/",
+   "tried": [
+    "https://www.city.kitaakita.akita.jp/ → HTTP 403",
+    "https://city.kitaakita.akita.jp/ → gaierror: [Errno -5] No address associated with hostname",
+    "http://www.city.kitaakita.akita.jp/ → HTTP 403"
+   ]
+  },
+  {
    "pref": "静岡県",
    "city": "御殿場市",
    "url": "https://www.city.gotemba.lg.jp/",
@@ -132,37 +131,39 @@
   }
  ],
  "stats": {
-  "attempted": 1505,
+  "attempted": 1517,
   "connection": {
-   "first_try_ok": 1458,
-   "recovered_by_retry": 0,
-   "recovered_by_alt_url": 34,
+   "first_try_ok": 1469,
+   "recovered_by_retry": 3,
+   "recovered_by_alt_url": 32,
    "final_fail": 12,
    "exception": 0
   },
   "final_fail_reasons": {
-   "時間切れ": 5,
-   "HTTP 503": 4,
-   "DNS": 1,
-   "HTTP 404": 1,
-   "HTTP 403": 1
+   "時間切れ": 4,
+   "HTTP 503": 3,
+   "HTTP 403": 3,
+   "切断": 1,
+   "HTTP 404": 1
   },
   "reached_zero_items": {
-   "total": 39,
+   "total": 49,
    "by_reason": {
-    "候補はあったが制度として採れない": 10,
-    "制度ページの候補が見つからない": 29
+    "制度ページの候補が見つからない": 27,
+    "候補はあったが制度として採れない": 22
    }
   },
   "lost_since_last": [
    "三重県 玉城町",
    "北海道 上川町",
    "北海道 苫前町",
+   "埼玉県 横瀬町",
    "宮城県 女川町",
    "宮城県 涌谷町",
    "沖縄県 東村",
    "福岡県 川崎町",
    "福岡県 筑後市",
+   "秋田県 北秋田市",
    "静岡県 御殿場市"
   ],
   "excluded": {
@@ -194,26 +195,26 @@
    "others": []
   },
   "items": {
-   "total": 10888,
+   "total": 10879,
    "status": {
-    "open": 1849,
-    "upcoming": 83,
-    "ended": 2108,
-    "unknown": 6848
+    "open": 1842,
+    "upcoming": 81,
+    "ended": 2114,
+    "unknown": 6842
    },
    "basisKind": {
-    "none": 5357,
-    "rolling": 523,
-    "fiscal_year_only": 1491,
-    "ended_notice": 1211,
-    "deadline": 1519,
+    "none": 5350,
+    "rolling": 518,
+    "fiscal_year_only": 1492,
+    "ended_notice": 1214,
+    "deadline": 1518,
     "period": 763,
     "reopened": 24
    },
-   "deadline_rate": 0.2556,
-   "amount_rate": 0.58,
-   "open_with_basis": 1849,
-   "fetched_today": 10799
+   "deadline_rate": 0.256,
+   "amount_rate": 0.5796,
+   "open_with_basis": 1842,
+   "fetched_today": 10761
   }
  }
 }
